@@ -68,7 +68,7 @@ The three frameworks are linked. When a technique links to one in another framew
 **Watch the short film.** It shows what is inside, in 42 seconds, with sound.
 
 <p align="center">
-  <a href="media/osint-framework-2-short.mp4"><img src="media/osint-framework-2-short.png" width="100%" alt="The title from the short film, OSINT Framework 2.0, with small drawings of the tree, the mind map, the search box and the three frameworks around it."></a>
+  <a href="media/osint-framework-2-short.mp4"><img src="media/osint-framework-2-short.gif" width="100%" alt="A short silent preview of the film: the title, the 723 tools, a branch of the tree opening, and the three frameworks side by side."></a>
   <br>
   <a href="media/osint-framework-2-short.mp4">Play the short film</a>
 </p>
