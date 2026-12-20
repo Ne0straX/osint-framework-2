@@ -199,7 +199,7 @@ The Credits panel on the OSINT Framework 2.0 page reads:
 
 > Everything here is what I have gathered over years of studying, researching and practising OSINT. My reads and favourite books are all in the [Learn OSINT](https://neostrax.com/osint-framework-2/learn/) page, for you to have a look.
 >
-> The tree, the search, the panels and the layout of this page are adapted from the code of the [OSINT Framework](https://osintframework.com/) by Justin Nordine ([its source](https://github.com/lockfale/OSINT-Framework)), used under the MIT licence ([licence notices](THIRD-PARTY-NOTICES.txt)). The techniques and everything written about them are my own. This is my own project and is not affiliated with or endorsed by the OSINT Framework.
+> The tree, the search, the panels and the layout of this page are adapted from the [OSINT Framework](https://osintframework.com/) by Justin Nordine ([its source](https://github.com/lockfale/OSINT-Framework)), used under the MIT licence ([licence notices](THIRD-PARTY-NOTICES.txt)). The techniques and everything written about them are my own. This is my own project and is not affiliated with or endorsed by the OSINT Framework.
 >
 > The tree and the mind map are drawn with [D3](https://d3js.org/) by Mike Bostock ([its source](https://github.com/d3/d3)), used under the ISC licence ([licence notices](THIRD-PARTY-NOTICES.txt)).
 >
