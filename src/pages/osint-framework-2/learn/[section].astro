@@ -1,0 +1,9 @@
+---
+// One section of Learn OSINT on its own page: /osint-framework-2/learn/training/, ctfs/, reading/ and papers/.
+import LearnPage from '../../../components/LearnPage.astro';
+import { learnSections } from '../../../lib/learnPages';
+export function getStaticPaths() {
+  return learnSections().sections.map((s) => ({ params: { section: s.slug } }));
+}
+---
+<LearnPage section={Astro.params.section} />

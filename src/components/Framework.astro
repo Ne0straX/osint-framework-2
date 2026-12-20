@@ -1,0 +1,324 @@
+---
+// A framework page: the tree of one field's techniques that opens branch by branch, with a details panel for each
+// one, and the same techniques as a mind map. Used by OSINT Framework 2.0 (src/pages/osint-framework-2) and its two
+// sister frameworks; each page names its field. The records are in src/data/osint-framework; the script
+// (src/scripts/framework.ts) loads the field's tree from /osint-framework-2/data/tree-<field>.json. Without scripts the
+// page still lists every technique.
+//
+// The page's parts and their order follow the OSINT Framework's index.html. Copyright (c) 2017 Justin Nordine,
+// MIT licence: public/licences/osint-framework.txt.
+import Base from '../layouts/Base.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import MadeWith from './MadeWith.astro';
+import SuggestChange from './SuggestChange.astro';
+import '../styles/framework.css';
+import { techniques, fieldTrees } from '../lib/frameworkSource';
+import { FRAMEWORKS, LIBRARY, PIVOT, frameworkOf, type TreeItem } from '../lib/frameworkData';
+import { ACTIVE_BADGE, ACTIVE_MEANS, GREY_BADGE, KIND_MEANS, KIND_WORD, PRICE_UNKNOWN, STATUS_MEANS, STATUS_WORD, TOOL_FORM, TOOL_PRICE, priceLook } from '../lib/frameworkText';
+
+interface Props { field: string }
+const fw = frameworkOf(Astro.props.field);
+const hasTools = fw.field === 'osint';
+// Learn has its own page: a pill to it on OSINT only, the one framework with things to learn from yet
+const learnPage = fw.field === 'osint' ? '/osint-framework-2/learn/' : '';
+
+const kids = new Map<string, typeof techniques>();
+for (const m of techniques) { const k = m.parent ?? ''; kids.set(k, [...(kids.get(k) ?? []), m]); }
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const under = (id: string): number => (kids.get(id) ?? []).reduce((n, k) => n + 1 + under(k.id), 0);
+const list = (id: string): string => {
+  const ks = kids.get(id) ?? [];
+  return ks.length ? `<ul>${ks.map((k) => `<li>${esc(k.title)}${list(k.id)}</li>`).join('')}</ul>` : '';
+};
+// this framework's field only: its groups are listed for readers without scripts
+const groups = kids.get(fw.field) ?? [];
+// One rule for the Key on all three pages (keep it consistent): it names every kind and label that is
+// on this page and nothing that is not, in the same order and the same words. Start needs no label.
+const onPage = new Set<string>();
+(function walk(n: TreeItem) {
+  onPage.add(n.kind);
+  if (n.active) onPage.add('active');
+  if (n.grey) onPage.add('grey');
+  if (n.status) onPage.add(n.status);
+  n.children?.forEach(walk);
+})(fieldTrees[fw.field]);
+const statuses = ['disputed'].filter((s) => onPage.has(s));
+const kindKeys = Object.keys(KIND_WORD).filter((k) => k !== 'root' && onPage.has(k));
+const prices = Object.values(TOOL_PRICE);
+const forms = Object.values(TOOL_FORM);
+---
+<Base title={fw.name} description={fw.about} bare>
+  <section class="fw" data-framework data-field={fw.field} data-src={`/osint-framework-2/data/tree-${fw.field}.json`} data-details="/osint-framework-2/data/details-" data-trees="/osint-framework-2/data/tree-" data-tools={hasTools ? `/osint-framework-2/data/tools-${fw.field}.json` : undefined} data-library={hasTools ? '/osint-framework-2/data/library.json' : undefined} aria-label={fw.name}>
+    <div class="fw-head">
+      {/* the site's header is hidden here, so the way home and the theme switch sit in the framework's own head */}
+      <a class="fw-home" href="/" aria-label="Neostrax home">&larr; Neostrax</a>
+      <h1 class="fw-title">{fw.name}</h1>
+      <nav class="fw-sisters" aria-label="Frameworks">
+        {FRAMEWORKS.map((f) => <a href={f.path} aria-current={f.field === fw.field ? 'page' : undefined}>{f.short}</a>)}
+      </nav>
+      <div class="fw-actions">
+        <ThemeToggle />
+      </div>
+    </div>
+    <div class="fw-search" role="search">
+      <input type="search" class="fw-q" data-search placeholder="Search techniques..." autocomplete="off" spellcheck="false" aria-label="Search techniques" />
+      <div class="fw-results" data-results hidden></div>
+      <p class="fw-also" data-also aria-live="polite" hidden></p>
+      {hasTools && <p class="fw-start">Have a username, email or photo? Try the <a href={PIVOT}>Pivot finder</a>.<span class="fw-start-more"> Looking for one tool? It may be in the <a href={LIBRARY}>Library</a>.</span></p>}
+    </div>
+    <p class="fw-said" data-said role="status"></p>
+    <p class="sr-only" data-announce role="status"></p>
+
+    <div class="fw-stage" data-stage>
+      <div class="fw-static" data-static>
+        {groups.map((g) => (
+          <details>
+            <summary>{g.title} <span class="fw-count">{under(g.id)}</span></summary>
+            <Fragment set:html={list(g.id)} />
+          </details>
+        ))}
+      </div>
+
+      <!-- nearer, further, everything -->
+      <div class="fw-zoom" role="group" aria-label="Zoom and turn">
+        <button type="button" class="fw-zoom-btn" data-zoom-in aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" class="fw-zoom-btn" data-zoom-out aria-label="Zoom out" title="Zoom out">&#x2212;</button>
+        <button type="button" class="fw-zoom-btn" data-turn="-1" aria-label="Turn the map left" title="Turn the map left (or drag with the right mouse button)">&#x21BA;</button>
+        <button type="button" class="fw-zoom-btn" data-turn="1" aria-label="Turn the map right" title="Turn the map right (or drag with the right mouse button)">&#x21BB;</button>
+        <button type="button" class="fw-zoom-btn fw-spin" data-spin aria-label="Pause turning" aria-pressed="false" title="Pause the slow turn"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="fw-spin-pause" d="M3,2h2v8h-2zM7,2h2v8h-2z" /><path class="fw-spin-play" d="M3,1.5L10.5,6L3,10.5z" /></svg></button>
+        <button type="button" class="fw-zoom-btn fw-zoom-fit" data-zoom-fit aria-label="Fit everything open in the window" title="Fit everything open in the window">Fit</button>
+        <button type="button" class="fw-zoom-btn fw-zoom-fit" data-reset hidden aria-label="Reset: close every branch and start again" title="Close every branch and start again">Reset</button>
+      </div>
+
+      <!-- how a mouse moves the mind map, for those who have one: drag with the left button, turn with the right -->
+      <p class="fw-map-hint" aria-hidden="true"><span class="fw-hint-left"><svg viewBox="0 0 12 16"><path class="fw-mouse-lit" d="M6,1A5,5 0 0 0 1,6V7H6Z" /><rect class="fw-mouse" x="1" y="1" width="10" height="14" rx="5" /><path class="fw-mouse" d="M1,7H11M6,1V7" /></svg>move</span><span class="fw-hint-right"><svg viewBox="0 0 12 16"><path class="fw-mouse-lit" d="M6,1A5,5 0 0 1 11,6V7H6Z" /><rect class="fw-mouse" x="1" y="1" width="10" height="14" rx="5" /><path class="fw-mouse" d="M1,7H11M6,1V7" /></svg>turn</span></p>
+
+      <!-- the same techniques drawn two ways -->
+      <div class="fw-view" role="group" aria-label="View">
+        <button type="button" class="fw-view-btn" data-view="tree" aria-pressed="true">Tree</button>
+        <button type="button" class="fw-view-btn" data-view="map" aria-pressed="false">Mind map</button>
+        <button type="button" class="fw-view-btn fw-keybtn" data-key-open aria-expanded="false" aria-controls="fw-keybox">Key</button>
+      </div>
+      {learnPage && <a class="fw-learn-pill" href={learnPage}><span>Learn OSINT</span></a>}
+      <!-- the Key: what the marks and labels mean, in three columns so all of it shows at once; opened by the Key button in the view switch, closed to begin with. On a phone it is a full-screen sheet with its own close button. -->
+      <div class="fw-keybox" id="fw-keybox" data-key-box role="dialog" aria-label="Key" hidden>
+        <button type="button" class="fw-x fw-keyx" data-key-close aria-label="Close the Key">&#x2715;</button>
+        <div class="fw-keycol">
+          <div class="fw-keytree">
+            <h2 class="fw-keyh">In the tree</h2>
+            <ul class="fw-keylist">
+              <li><svg class="fw-key" viewBox="0 0 16 16" aria-hidden="true"><circle class="is-closed" cx="8" cy="8" r="6" /></svg> A filled circle has more inside. Select it to open the branch.</li>
+              <li><svg class="fw-key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /></svg> A hollow circle is open already, or has nothing under it.</li>
+              {hasTools && <li><svg class="fw-key" viewBox="0 0 16 16" aria-hidden="true"><g class="fw-node is-tool"><rect class="fw-tool-mark" x="4.5" y="4.5" width="7" height="7" rx="1.5" /></g></svg> A small square is a tool from the library.</li>}
+            </ul>
+          </div>
+          <div class="fw-keymap">
+            <h2 class="fw-keyh">In the mind map</h2>
+            <ul class="fw-map-key" aria-label="What the colours and lines of the mind map mean">
+              <li><svg viewBox="0 0 30 10" aria-hidden="true"><circle class={`fw-key-${fw.field}`} cx="9" cy="5" r="4.5" /><circle class={`fw-key-${fw.field}`} cx="21" cy="5" r="3" /></svg> a group or a technique; the more links, the larger</li>
+              <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="fw-mline is-tree" d="M1,5H29" /></svg> sits under</li>
+              <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="fw-mline is-lineage" d="M1,5H24" /><path class="fw-key-head" d="M22,1.5L29,5L22,8.5z" /></svg> grew out of, and its older roots</li>
+              <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="fw-mline is-related" d="M1,5H29" /></svg> the same idea elsewhere in this framework</li>
+              <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="fw-mline is-away" d="M1,5H14" /></svg> a link to another framework</li>
+              <li><svg viewBox="0 0 30 10" aria-hidden="true"><path class="fw-mline is-counter" d="M1,5H29" /></svg> spots or counters</li>
+              <li><svg viewBox="0 0 30 10" aria-hidden="true"><circle class={`fw-key-${fw.field}`} cx="9" cy="5" r="4" /><circle class="fw-key-variant" cx="19" cy="2.5" r="1.8" /><circle class="fw-key-variant" cx="21" cy="8" r="1.8" /></svg> a technique and its variants</li>
+              {hasTools && <li><svg viewBox="0 0 30 10" aria-hidden="true"><circle class="fw-key-variant" cx="5" cy="5" r="2.5" /><circle class="fw-key-tool" cx="15" cy="5" r="1.6" /><circle class="fw-key-tool" cx="21" cy="5" r="1.6" /><circle class="fw-key-tool" cx="27" cy="5" r="1.6" /></svg> tools in the library that do the technique you picked</li>}
+            </ul>
+          </div>
+        </div>
+        <div class="fw-keycol">
+          <h2 class="fw-keyh">What each entry is</h2>
+          <ul class="fw-keylist fw-keylabels">
+            {kindKeys.map((k) => <li><span class="fw-pill">{KIND_WORD[k]}</span> {KIND_MEANS[k]}</li>)}
+          </ul>
+        </div>
+        <div class="fw-keycol">
+          <h2 class="fw-keyh">Labels</h2>
+          <ul class="fw-keylist fw-keylabels">
+            {statuses.map((x) => <li><span class={`fw-pill is-${x}`}>{STATUS_WORD[x]}</span> {STATUS_MEANS[x]}</li>)}
+            {hasTools && <li class="fw-keyflow"><span class="fw-keycap">Price</span>{prices.map((w) => <span class={`fw-pill ${priceLook(w)}`}>{w}</span>)}</li>}
+            {hasTools && <li><span class="fw-pill is-price is-unknown">{PRICE_UNKNOWN}</span> the price is not checked yet</li>}
+            {onPage.has('active') && <li><span class="fw-pill is-grey">{ACTIVE_BADGE}</span> {ACTIVE_MEANS}</li>}
+            {onPage.has('grey') && <li><svg class="fw-key" viewBox="0 0 16 16" aria-hidden="true"><g class="fw-node is-grey"><circle cx="8" cy="8" r="6" /></g></svg><span class="fw-pill is-grey">{GREY_BADGE}</span></li>}
+            {hasTools && <li class="fw-keyflow"><span class="fw-keycap">Form</span>{forms.map((w) => <span class="fw-pill">{w}</span>)}</li>}
+          </ul>
+        </div>
+        <!-- getting around, as one short line of chips that look like the page's own buttons -->
+        <p class="fw-keyget">
+          <span class="fw-keygo"><span class="fw-pill">Search</span> finds and opens</span>
+          <span class="fw-keygo"><span class="fw-pill">Tree</span><span class="fw-pill">Mind map</span> switch the view</span>
+          <span class="fw-keygo"><span class="fw-pill">&larr; Back</span> returns you to the same spot</span>
+        </p>
+      </div>
+
+      <!-- the details panel -->
+      <aside class="fw-panel" data-panel aria-label="Details">
+        <!-- a phone only: the handle that opens the sheet out, and brings it back -->
+        <button type="button" class="fw-grow" data-panel-grow aria-expanded="false" aria-label="Show more of the details"><svg viewBox="0 0 24 8" aria-hidden="true"><path d="M4,6.5L12,1.5L20,6.5" /></svg></button>
+        <div class="fw-panel-head">
+          <div class="fw-panel-head-text">
+            <h2 class="fw-panel-title" data-p="title" tabindex="-1"></h2>
+            <div class="fw-crumb" data-p="crumb" hidden></div>
+          </div>
+          <button type="button" class="fw-copy" data-panel-copy>Copy link</button>
+          <button type="button" class="fw-x" data-panel-close aria-label="Close details">&#x2715;</button>
+        </div>
+        <div class="fw-panel-body" data-p="body">
+          <!-- an entry: description, led to, similar and tools, in that order, then the rest -->
+          <div class="fw-entry" data-p="entry">
+            <div class="fw-cta" data-p="cta" hidden>
+              <a class="btn btn-main" data-p="open" target="_blank" rel="noopener noreferrer"></a>
+              <span class="fw-host" data-p="host"></span>
+            </div>
+
+            <hr class="fw-rule" />
+
+            <div class="fw-badges" data-p="badges"></div>
+
+            <div class="fw-part">
+              <h3 class="fw-lbl">Description</h3>
+              <span data-p="desc"></span>
+            </div>
+
+            <div class="fw-part" data-p="to-s" hidden>
+              <h3 class="fw-lbl">Led to</h3>
+              <span class="fw-how" data-p="to-how"></span>
+              <ul class="fw-links" data-p="to"></ul>
+            </div>
+
+            <div class="fw-part" data-p="related-s" hidden>
+              <h3 class="fw-lbl">Similar</h3>
+              <ul class="fw-links" data-p="related"></ul>
+            </div>
+
+            <div class="fw-part" data-p="tools-s" hidden>
+              <h3 class="fw-lbl" data-p="tools-lbl">Tools in the library</h3>
+              <ul class="fw-links fw-tools" data-p="tools"></ul>
+              <p class="fw-onward" data-p="more-in" hidden></p>
+              <p class="fw-onward" data-p="pivot" hidden></p>
+            </div>
+
+            <div class="fw-part" data-p="why-s" hidden>
+              <h3 class="fw-lbl">What sets it apart</h3>
+              <span data-p="why"></span>
+            </div>
+
+            <div class="fw-part" data-p="steps-s" hidden>
+              <h3 class="fw-lbl">How it works</h3>
+              <ol class="fw-steps" data-p="steps"></ol>
+              <a class="fw-cite" data-p="steps-src" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+
+            <div class="fw-part" data-p="origin-s" hidden>
+              <h3 class="fw-lbl">Where it came from</h3>
+              <dl class="fw-facts">
+                <div data-p="when-s" hidden><dt>When</dt><dd data-p="when"></dd></div>
+                <div data-p="who-s" hidden><dt>Who</dt><dd data-p="who"></dd></div>
+                <div data-p="roots-s" hidden><dt>Older roots</dt><dd data-p="roots"></dd></div>
+              </dl>
+              <p data-p="origin-p" hidden><span data-p="origin"></span></p>
+            </div>
+
+            <div class="fw-part" data-p="from-s" hidden>
+              <h3 class="fw-lbl">Grew out of</h3>
+              <ul class="fw-links" data-p="from"></ul>
+            </div>
+
+            <div class="fw-part" data-p="headed-s" hidden>
+              <h3 class="fw-lbl">What became of it</h3>
+              <span data-p="headed"></span>
+              <a class="fw-cite" data-p="headed-src" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+
+            <div class="fw-part" data-p="counter-s" hidden>
+              <h3 class="fw-lbl">Spotting or countering it</h3>
+              <div data-p="countered-by-s" hidden>
+                <h4 class="fw-sublbl">Spotted or countered by</h4>
+                <ul class="fw-links" data-p="countered-by"></ul>
+              </div>
+              <div data-p="counters-s" hidden>
+                <h4 class="fw-sublbl">Spots or counters</h4>
+                <ul class="fw-links" data-p="counters"></ul>
+              </div>
+            </div>
+
+            <div class="fw-part" data-p="rare-s" hidden>
+              <h3 class="fw-lbl">Little-known facts</h3>
+              <ul class="fw-links fw-extras" data-p="rare"></ul>
+            </div>
+
+            <div class="fw-part" data-p="more-s" hidden>
+              <h3 class="fw-lbl">Further reading</h3>
+              <ul class="fw-links fw-extras" data-p="more"></ul>
+            </div>
+
+            <div class="fw-part" data-p="practice-s" hidden>
+              <h3 class="fw-lbl">Practise it</h3>
+              <ul class="fw-links fw-extras" data-p="practice"></ul>
+            </div>
+          </div>
+
+          <!-- a tool: its own panel, with a way back to the entry and one button to the tool's own site -->
+          <div class="fw-tool" data-p="tool" hidden>
+            <button type="button" class="fw-back" data-p="t-back"></button>
+
+            <div class="fw-cta fw-tool-cta" data-p="t-cta" hidden>
+              <a class="btn btn-main" data-p="t-open" target="_blank" rel="noopener noreferrer">Open the tool</a>
+              <span class="fw-host" data-p="t-host"></span>
+            </div>
+
+            <a class="fw-cite fw-library" data-p="t-library">See it in the tool library</a>
+
+            <div class="fw-badges" data-p="t-badges"></div>
+
+            <div class="fw-part" data-p="t-desc-s" hidden>
+              <h3 class="fw-lbl">Description</h3>
+              <span data-p="t-desc"></span>
+            </div>
+
+            <div class="fw-part" data-p="t-use-s" hidden>
+              <h3 class="fw-lbl">What it does</h3>
+              <span data-p="t-use"></span>
+            </div>
+
+            <div class="fw-part" data-p="t-marks-s" hidden>
+              <dl class="fw-facts">
+                <div data-p="t-form-s" hidden><dt>Form</dt><dd data-p="t-form"></dd></div>
+                <div data-p="t-access-s" hidden><dt>Access</dt><dd data-p="t-access"></dd></div>
+              </dl>
+            </div>
+
+            <div class="fw-part" data-p="t-also-s" hidden>
+              <h3 class="fw-lbl" data-p="t-also-lbl"></h3>
+              <ul class="fw-links fw-tools" data-p="t-also"></ul>
+            </div>
+
+          </div>
+
+          <SuggestChange class="is-panel" where={fw.name} />
+        </div>
+      </aside>
+    </div>
+
+
+    <!-- the foot of the page: a thin strip with the Credits button, the sign-off and, on the right, Suggest a change; each button opens its box upward over the tree -->
+    <div class="fw-foot">
+      <div class="fw-strip">
+        <button type="button" class="fw-credits-open" data-credits-open aria-expanded="false" aria-controls="fw-credits">Credits</button>
+        <MadeWith />
+        <button type="button" class="fw-credits-open fw-suggest-open" data-suggest-open aria-expanded="false" aria-controls="fw-suggest">Suggest a change</button>
+      </div>
+      <div class="fw-credits-box fw-suggest-box" id="fw-suggest" data-suggest-box role="region" aria-label="Suggest a change" tabindex="0">
+        <SuggestChange where={fw.name} />
+      </div>
+      <div class="fw-credits-box" id="fw-credits" data-credits role="region" aria-label="Credits" tabindex="0">
+        <h2 class="fw-credits-title">Credits</h2>
+        {fw.field === 'osint' && <p class="fw-credit is-own">Everything here is what I have gathered over years of studying, researching and practising OSINT. My reads and favourite books are all in the <a href="/osint-framework-2/learn/">Learn OSINT</a> page, for you to have a look.</p>}
+        <p class="fw-credit">The tree, the search, the panels and the layout of this page are adapted from the code of the <a href="https://osintframework.com/" rel="noopener noreferrer">OSINT Framework</a> by Justin Nordine (<a href="https://github.com/lockfale/OSINT-Framework" rel="noopener noreferrer">its source</a>), used under the MIT licence (<a href="/licences/osint-framework.txt">licence notices</a>). The techniques and everything written about them are my own. This is my own project and is not affiliated with or endorsed by the OSINT Framework.</p>
+        <p class="fw-credit">The tree and the mind map are drawn with <a href="https://d3js.org/" rel="noopener noreferrer">D3</a> by Mike Bostock (<a href="https://github.com/d3/d3" rel="noopener noreferrer">its source</a>), used under the ISC licence (<a href="/licences/osint-framework.txt">licence notices</a>).</p>
+        <p class="fw-credit">Each technique's sources are in its panel.</p>
+        <SuggestChange class="fw-credit" where={fw.name} />
+      </div>
+    </div>
+  </section>
+</Base>

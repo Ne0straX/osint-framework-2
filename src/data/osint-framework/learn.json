@@ -1,0 +1,675 @@
+[
+ {
+  "kind": "training",
+  "title": "IntelTechniques Online OSINT Video Training",
+  "by": "Michael Bazzell, Jason Edison",
+  "link": "https://inteltechniques.com/training.html",
+  "free": false,
+  "note": "Over 110 hours of recorded OSINT lessons, with an optional OSIP certification exam."
+ },
+ {
+  "kind": "training",
+  "title": "My OSINT Training",
+  "by": "Micah Hoffman, Griffin Glynn",
+  "link": "https://www.myosint.training/",
+  "free": false,
+  "note": "Self-paced OSINT courses, from the OSINT Immersion bundle to the full course library, with a page of free resources too."
+ },
+ {
+  "kind": "ctf",
+  "title": "Trace Labs CTF",
+  "by": "Trace Labs",
+  "link": "https://www.tracelabs.org/discord",
+  "free": true,
+  "note": "Weekly OSINT CTFs on their Discord, which this link opens. They also run Search Party, a bigger ticketed event where teams look for new leads on real missing people."
+ },
+ {
+  "kind": "ctf",
+  "title": "TryHackMe OSINT CTFs",
+  "by": "TryHackMe",
+  "link": "https://tryhackme.com/topics/osint",
+  "free": "part",
+  "note": "OSINT rooms you solve in your browser, such as OhSINT, Sakura and Google Dorking. You need an account."
+ },
+ {
+  "kind": "ctf",
+  "title": "Bellingcat CTF",
+  "by": "Bellingcat",
+  "link": "https://challenge.bellingcat.com/",
+  "free": true,
+  "note": "Find where a photo was taken, or work out what it shows, then check your answer on the page."
+ },
+ {
+  "kind": "ctf",
+  "title": "OSINT Newsletter CTF",
+  "by": "The OSINT Newsletter",
+  "link": "https://ctf.osintnewsletter.com/",
+  "note": "A new challenge with each issue of the newsletter, and a walkthrough a week later. You need an account."
+ },
+ {
+  "kind": "ctf",
+  "title": "OSINT Industries CTF",
+  "by": "OSINT Industries",
+  "link": "https://ctf.osint.industries/",
+  "note": "OSINT challenges with a public leaderboard, and a Discord server to talk them through. You need an account."
+ },
+ {
+  "kind": "ctf",
+  "title": "Maltego CTF",
+  "by": "Maltego",
+  "link": "https://www.maltego.com/community-ctf",
+  "note": "A team championship, with timed qualifying rounds and a final."
+ },
+ {
+  "kind": "ctf",
+  "title": "DIVER CTF",
+  "by": "DIVER OSINT CTF",
+  "link": "https://diverctf.org/en",
+  "note": "A weekend OSINT CTF run by volunteers, for teams of up to six."
+ },
+ {
+  "kind": "ctf",
+  "title": "Kase Scenarios",
+  "by": "Kase Scenarios",
+  "link": "https://kasescenarios.com/osint-training/",
+  "free": "part",
+  "note": "OSINT cases told as stories, where you follow the clues yourself. Most are paid, and one is free."
+ },
+ {
+  "kind": "ctf",
+  "title": "Gralhix OSINT exercises",
+  "by": "Sofia Santos",
+  "link": "https://gralhix.com/list-of-osint-exercises/",
+  "free": true,
+  "note": "Short exercises to work through at your own pace, each with a video showing how it was solved."
+ },
+ {
+  "kind": "ctf",
+  "title": "Gralhix on YouTube",
+  "by": "Sofia Santos",
+  "link": "https://www.youtube.com/@gralhix",
+  "free": true,
+  "note": "Clear videos on OSINT, including walkthroughs of the Gralhix exercises."
+ },
+ {
+  "kind": "ctf",
+  "title": "Mrs. OSINT",
+  "by": "Mrs. OSINT",
+  "link": "https://www.mrsosint.com/where-in-the-world-is-mrs-osint/",
+  "free": true,
+  "note": "Made-up cases to solve, mostly working out where a picture was taken."
+ },
+ {
+  "kind": "ctf",
+  "title": "GeoGuessr",
+  "by": "GeoGuessr",
+  "link": "https://www.geoguessr.com/",
+  "free": "part",
+  "note": "You are dropped somewhere on Street View and have to work out where you are. You need an account, and the free plan covers the daily challenge."
+ },
+ {
+  "kind": "ctf",
+  "title": "OpenGuessr",
+  "by": "OpenGuessr",
+  "link": "https://openguessr.com/",
+  "free": true,
+  "note": "Guess the place from Street View, with no account needed."
+ },
+ {
+  "kind": "ctf",
+  "title": "Geotastic",
+  "by": "Geotastic",
+  "link": "https://geotastic.net/",
+  "free": "part",
+  "note": "A geography guessing game you can play with other people, with a free version. You need an account."
+ },
+ {
+  "kind": "reading",
+  "title": "My OSINT Training free resources",
+  "by": "Micah Hoffman, Griffin Glynn",
+  "link": "https://www.myosint.training/pages/free-resources",
+  "free": true,
+  "note": "Their free page: the Ultimate OSINT Collection of books, blogs, podcasts and forums, a search operator reference table, free training videos and their bookmarklet tools."
+ },
+ {
+  "kind": "reading",
+  "title": "OSINT Techniques: Resources for Uncovering Online Information (11th edition)",
+  "by": "Michael Bazzell, Jason Edison",
+  "year": "2024",
+  "link": "https://inteltechniques.com/book1.html",
+  "free": false,
+  "note": "Bazzell's main OSINT textbook: self-hosted tools, virtual machines and search techniques. Paperback and digital."
+ },
+ {
+  "kind": "reading",
+  "title": "Extreme Privacy: What It Takes to Disappear (5th edition)",
+  "by": "Michael Bazzell",
+  "year": "2024",
+  "link": "https://inteltechniques.com/book7.html",
+  "free": false,
+  "note": "A step-by-step guide to starting over with a private life, from legal paperwork to daily habits."
+ },
+ {
+  "kind": "reading",
+  "title": "The OSINT Handbook: A Practical Guide to Gathering and Analyzing Online Information",
+  "by": "Dale Meredith (foreword Greg Shields)",
+  "year": "2024",
+  "link": "https://www.packtpub.com/en-us/product/the-osint-handbook-9781837638277",
+  "free": false,
+  "note": "A hands-on guide to collecting and analysing online information, with tools and worked examples."
+ },
+ {
+  "kind": "reading",
+  "title": "Deep Dive: Exploring the Real-world Value of Open Source Intelligence",
+  "by": "Rae L. Baker",
+  "year": "2023",
+  "link": "https://www.wiley.com/en-us/Deep+Dive:+Exploring+the+Real-world+Value+of+Open+Source+Intelligence-p-9781119933243",
+  "free": false,
+  "note": "Covers the intelligence cycle, people, business, maritime and crypto research, with practical tradecraft and ethics."
+ },
+ {
+  "kind": "reading",
+  "title": "Open Source Intelligence Methods and Tools: A Practical Guide to Online Intelligence",
+  "by": "Nihad A. Hassan, Rami Hijazi",
+  "year": "2018",
+  "link": "https://link.springer.com/book/10.1007/978-1-4842-3213-2",
+  "free": false,
+  "note": "Apress guide to online search, social media, dark web and anonymity tools for open source research."
+ },
+ {
+  "kind": "reading",
+  "title": "OSINT: The Authoritative Guide to Due Diligence (3rd edition)",
+  "by": "Cynthia Hetherington",
+  "year": "2024",
+  "link": "https://www.barnesandnoble.com/w/?ean=9781960299420",
+  "free": false,
+  "note": "Business-focused guide to open source due diligence, from sources and law to writing reports."
+ },
+ {
+  "kind": "reading",
+  "title": "Open Source Intelligence (OSINT) - A Practical Introduction: A Field Manual",
+  "by": "Varin Khera, Anand R. Prasad, Suksit Kwanoran",
+  "year": "2024",
+  "link": "https://www.riverpublishers.com/book_details.php?book_id=1168",
+  "free": false,
+  "note": "A short field manual on online tracking, privacy, social media, the dark web and digital forensics."
+ },
+ {
+  "kind": "reading",
+  "title": "A Practical Approach to Open Source Intelligence (OSINT), Volume 1",
+  "by": "Akashdeep Bhardwaj",
+  "year": "2025",
+  "link": "https://www.routledge.com/A-Practical-Approach-to-Open-Source-Intelligence-OSINT---Volume-1/Bhardwaj/p/book/9781032805962",
+  "free": false,
+  "note": "CRC Press guide to practical OSINT methods and tools. The first of two volumes."
+ },
+ {
+  "kind": "reading",
+  "title": "The OSINT Codebook: Cracking Open Source Intelligence Strategies",
+  "by": "Alexandre DeGarmo",
+  "year": "2023",
+  "link": "https://www.waterstones.com/book/the-osint-codebook/alexandre-degarmo/9798223202868",
+  "free": false,
+  "note": "A self-published guide to open source search strategies and techniques."
+ },
+ {
+  "kind": "reading",
+  "title": "How to Find Out Anything: From Extreme Google Searches to Scouring Government Documents",
+  "by": "Don MacLeod",
+  "year": "2012",
+  "link": "https://www.penguinrandomhouse.com/books/309462/how-to-find-out-anything-by-don-macleod",
+  "free": false,
+  "note": "A law librarian's guide to finding facts quickly, using search engines, public records and experts."
+ },
+ {
+  "kind": "reading",
+  "title": "We Are Bellingcat: An Intelligence Agency for the People",
+  "by": "Eliot Higgins",
+  "year": "2022",
+  "link": "https://www.bloomsbury.com/uk/we-are-bellingcat-9781526615718/",
+  "free": false,
+  "note": "The story of how Bellingcat grew and how its volunteers use open sources to uncover the truth."
+ },
+ {
+  "kind": "reading",
+  "title": "Ethical Hacking: A Hands-on Introduction to Breaking In",
+  "by": "Daniel G. Graham",
+  "year": "2021",
+  "link": "https://nostarch.com/ethical-hacking",
+  "free": false,
+  "note": "A beginner-friendly book on testing systems in a lab, including some reconnaissance work."
+ },
+ {
+  "kind": "reading",
+  "title": "Hash Crack: Password Cracking Manual",
+  "by": "Joshua Picolet",
+  "year": "2017",
+  "link": "https://www.barnesandnoble.com/w/hash-crack-joshua-picolet/1125205954",
+  "free": false,
+  "note": "A reference for password recovery methods and tools. The author now sells a newer fourth version."
+ },
+ {
+  "kind": "reading",
+  "title": "Operator Handbook: Red Team + OSINT + Blue Team Reference",
+  "by": "Joshua Picolet (Netmux)",
+  "year": "2020",
+  "link": "https://www.amazon.com/dp/B085RR67H5",
+  "free": false,
+  "note": "123 cheat sheets covering red team, OSINT and blue team tools and techniques."
+ },
+ {
+  "kind": "reading",
+  "title": "Psychology of Intelligence Analysis",
+  "by": "Richards J. Heuer, Jr.",
+  "year": "1999",
+  "link": "https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/",
+  "free": true,
+  "note": "A classic on how analysts think, with biases, mindsets and the analysis of competing hypotheses."
+ },
+ {
+  "kind": "reading",
+  "title": "Berkeley Protocol on Digital Open Source Investigations",
+  "by": "UN OHCHR and UC Berkeley Human Rights Center",
+  "year": "2020",
+  "link": "https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source",
+  "free": true,
+  "note": "The international standard for finding, handling and preserving online material in human rights and war crimes work."
+ },
+ {
+  "kind": "reading",
+  "title": "Verification Handbook (1): A definitive guide to verifying digital content for emergency coverage",
+  "by": "Craig Silverman (ed.)",
+  "link": "https://datajournalism.com/read/handbook/verification-1",
+  "free": true,
+  "note": "Free guide to checking social media content and sources during emergencies, from BBC, Storyful and others."
+ },
+ {
+  "kind": "reading",
+  "title": "Verification Handbook (2): For Investigative Reporting",
+  "by": "Craig Silverman (ed.)",
+  "link": "https://datajournalism.com/read/handbook/verification-2",
+  "free": true,
+  "note": "Free guide to using open source information and user-generated content in investigations."
+ },
+ {
+  "kind": "reading",
+  "title": "Verification Handbook (3): For Disinformation and Media Manipulation",
+  "by": "Craig Silverman (ed.)",
+  "link": "https://datajournalism.com/read/handbook/verification-3",
+  "free": true,
+  "note": "Free guide to spotting and checking disinformation and media manipulation online."
+ },
+ {
+  "kind": "reading",
+  "title": "Open Source Intelligence Tools and Resources Handbook",
+  "by": "i-intelligence",
+  "year": "2020",
+  "link": "https://i-intelligence.eu/resources/osint-toolkit",
+  "free": true,
+  "note": "A free, vetted list of OSINT tools by category. The page now offers the revised 2025 edition."
+ },
+ {
+  "kind": "reading",
+  "title": "Enabling Open Source Intelligence (OSINT) in Private Social Networks",
+  "by": "Benjamin Robert Holland",
+  "year": "2012",
+  "link": "https://dr.lib.iastate.edu/entities/publication/541e8e27-b8f9-4946-9cb5-a00a72fad03b",
+  "free": true,
+  "note": "A master's thesis on finding private friends on social networks with a search method."
+ },
+ {
+  "kind": "reading",
+  "title": "Leveraging Social Media Intelligence and Open-Source Intelligence for AI-Driven Predictive Analytics in Irregular Warfare",
+  "by": "Troy C. Troublefield, Michael M. Lovera",
+  "year": "2026",
+  "link": "https://www.jsou.edu/Press/PublicationDashboard/305",
+  "free": true,
+  "note": "A Joint Special Operations University paper on social media and open source intelligence in irregular conflict."
+ },
+ {
+  "kind": "reading",
+  "title": "OSINT-Based Threat Intelligence: Investigating Leaked Data on the Dark Web",
+  "by": "Mukesh Patidar, Vignesh Kumar Kasani",
+  "year": "2025",
+  "link": "https://doi.org/10.13140/RG.2.2.33056.90884",
+  "free": true,
+  "note": "A research paper on using open sources to study leaked data on the dark web."
+ },
+ {
+  "kind": "reading",
+  "title": "Techniques and tools for OSINT-based threat analysis (DiSIEM deliverable)",
+  "by": "Pedro Ferreira (ed.), DiSIEM project",
+  "year": "2020",
+  "link": "https://cordis.europa.eu/project/id/700692/results",
+  "free": true,
+  "note": "A European research project report on collecting threat information from open sources."
+ },
+ {
+  "kind": "reading",
+  "title": "Linux for OSINT: 21-Day Course for Beginners",
+  "by": "cyb_detective (cipher387)",
+  "year": "2023",
+  "link": "https://github.com/cipher387/linux-for-OSINT-21-day",
+  "free": true,
+  "note": "A free course on Linux command-line skills for OSINT, with practice files and a PDF."
+ },
+ {
+  "kind": "reading",
+  "title": "The OSINT Newsletter",
+  "by": "Jake Creps",
+  "link": "https://osintnewsletter.com/",
+  "free": "part",
+  "note": "Newsletter. Tools, techniques and OSINT news, about once a week."
+ },
+ {
+  "kind": "reading",
+  "title": "Indicator",
+  "by": "Alexios Mantzarlis and Craig Silverman",
+  "link": "https://indicator.media/",
+  "free": "part",
+  "note": "Newsletter. How deception works online and how to look into it, with a free briefing every Friday."
+ },
+ {
+  "kind": "reading",
+  "title": "OSINT Field Notes",
+  "by": "Benjamin Strick",
+  "link": "https://osintfieldnotes.substack.com/",
+  "free": "part",
+  "note": "Newsletter. Comes out monthly. The newest one is free, and past ones are for paid subscribers."
+ },
+ {
+  "kind": "reading",
+  "title": "The Friday 5",
+  "by": "Forensic OSINT",
+  "link": "https://www.forensicosint.com/newsletter",
+  "free": true,
+  "note": "Newsletter. A short OSINT read every Friday."
+ },
+ {
+  "kind": "reading",
+  "title": "The Weekly OSINT Newsletter",
+  "by": "OSINT-jobs.com",
+  "link": "https://www.osintnewsletter.osint-jobs.com/",
+  "free": "part",
+  "note": "Newsletter. A weekly OSINT round-up, sent on Sundays. Most recent issues are for paid subscribers."
+ },
+ {
+  "kind": "reading",
+  "title": "Cyb_detective",
+  "by": "Cyb_detective",
+  "link": "https://cybdetective.substack.com/",
+  "free": true,
+  "note": "Newsletter. OSINT tools and tips, a few times a year."
+ },
+ {
+  "kind": "reading",
+  "title": "Bellingcat Challenge Newsletter",
+  "by": "Bellingcat",
+  "link": "https://bellingcat-challenges.beehiiv.com/",
+  "free": true,
+  "note": "Newsletter. Monthly news about the Bellingcat challenges."
+ },
+ {
+  "kind": "reading",
+  "title": "UNREDACTED Magazine",
+  "by": "IntelTechniques (Michael Bazzell)",
+  "link": "https://unredactedmagazine.com/",
+  "free": "part",
+  "note": "Magazine. Privacy, security and OSINT. New issues are paid, and the first seven are free."
+ },
+ {
+  "kind": "reading",
+  "title": "Your Security Plan",
+  "by": "Electronic Frontier Foundation",
+  "link": "https://ssd.eff.org/module/your-security-plan",
+  "free": true,
+  "note": "Guide. Six questions that help you decide what to protect, and from whom, before you start."
+ },
+ {
+  "kind": "reading",
+  "title": "Holistic Security",
+  "by": "Tactical Tech",
+  "link": "https://tacticaltech.org/projects/holistic-security/",
+  "free": true,
+  "note": "Guide. Written for human rights defenders, it treats wellbeing, digital security and physical safety as one thing."
+ },
+ {
+  "kind": "reading",
+  "title": "Online Harassment Field Manual",
+  "by": "PEN America",
+  "link": "https://onlineharassmentfieldmanual.pen.org/",
+  "free": true,
+  "note": "Guide. How to prepare for online abuse, respond to it and support someone going through it."
+ },
+ {
+  "kind": "reading",
+  "title": "Working with Traumatic Imagery",
+  "by": "Dart Center",
+  "year": "2014",
+  "link": "https://web.archive.org/web/20160113063257/http://dartcenter.org/content/working-with-traumatic-imagery",
+  "free": true,
+  "note": "Guide. Six practical steps for looking after yourself when you have to view distressing material. This is an archived copy."
+ },
+ {
+  "kind": "reading",
+  "title": "Resilience",
+  "by": "Berkeley Human Rights Center",
+  "link": "https://humanrights.berkeley.edu/projects/resilience/",
+  "free": true,
+  "note": "Guide. Vicarious trauma, and how people doing research online can look after themselves."
+ },
+ {
+  "kind": "reading",
+  "title": "Vicarious trauma guide",
+  "by": "First Draft",
+  "year": "2017",
+  "link": "https://firstdraftnews.org/articles/vicarious-trauma-guide/",
+  "free": true,
+  "note": "Guide. How journalists and newsrooms can deal with distressing material from social media."
+ },
+ {
+  "kind": "reading",
+  "title": "Google Hacking for Penetration Testers",
+  "by": "Johnny Long",
+  "year": "2004",
+  "link": "https://shop.elsevier.com/books/google-hacking-for-penetration-testers/long/978-1-931836-36-4",
+  "free": false,
+  "note": "Book. The one that introduced Google dorking to the security world."
+ },
+ {
+  "kind": "reading",
+  "title": "Bellingcat guides and resources",
+  "by": "Bellingcat",
+  "link": "https://www.bellingcat.com/category/resources/",
+  "free": true,
+  "note": "Guides. How the Bellingcat team and its community do their research, step by step."
+ },
+ {
+  "kind": "reading",
+  "title": "OSINT Framework",
+  "by": "Justin Nordine",
+  "link": "https://osintframework.com/",
+  "free": true,
+  "note": "Directory. A well-known collection of links to OSINT tools, sorted by what you are looking for."
+ },
+ {
+  "kind": "reading",
+  "title": "Preparing for the 21st Century: An Appraisal of U.S. Intelligence",
+  "by": "Aspin-Brown Commission",
+  "year": "1996",
+  "link": "https://donohueintellaw.ll.georgetown.edu/sites/default/files/assets/GPO-INTELLIGENCE-3.pdf",
+  "free": true,
+  "note": "Report. The US commission that called for much more use of open sources."
+ },
+ {
+  "kind": "paper",
+  "title": "Words of Estimative Probability",
+  "by": "Sherman Kent",
+  "year": "1964",
+  "link": "https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-8-no-4/words-of-estimative-probability/",
+  "free": true,
+  "note": "Why analysts should tie words like “probable” to real odds, so readers know how sure a judgement is."
+ },
+ {
+  "kind": "paper",
+  "title": "The importance of open source intelligence to the military",
+  "by": "Robert D. Steele",
+  "year": "1995",
+  "link": "https://doi.org/10.1080/08850609508435298",
+  "free": false,
+  "note": "An early, forceful case from a former intelligence officer for treating open sources as a core intelligence discipline rather than an afterthought."
+ },
+ {
+  "kind": "paper",
+  "title": "The Downside of Open Source Intelligence",
+  "by": "Arthur S. Hulnick",
+  "year": "2002",
+  "link": "https://doi.org/10.1080/08850600290101767",
+  "free": false,
+  "note": "A seasoned practitioner's warning that open sources bring overload, unreliable material and deception, and still need careful tradecraft."
+ },
+ {
+  "kind": "paper",
+  "title": "Sailing the Sea of OSINT in the Information Age",
+  "by": "Stephen C. Mercado",
+  "year": "2004",
+  "link": "https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-48-no-3/sailing-the-sea-of-osint-in-the-information-age",
+  "free": true,
+  "note": "A short, readable history of open source intelligence and a case that analysts should use it far more than they do."
+ },
+ {
+  "kind": "paper",
+  "title": "IM2GPS: estimating geographic information from a single image",
+  "by": "James Hays and Alexei A. Efros",
+  "year": "2008",
+  "link": "https://graphics.cs.cmu.edu/projects/im2gps/",
+  "free": true,
+  "note": "The classic computer vision paper on guessing where a photo was taken from its pixels alone, and an ancestor of automated image geolocation."
+ },
+ {
+  "kind": "paper",
+  "title": "Introducing Social Media Intelligence (SOCMINT)",
+  "by": "David Omand, Jamie Bartlett and Carl Miller",
+  "year": "2012",
+  "link": "https://doi.org/10.1080/02684527.2012.716965",
+  "free": false,
+  "note": "Proposes social media intelligence as a new intelligence source, and sets out the tests it must pass, including methods and ethics."
+ },
+ {
+  "kind": "paper",
+  "title": "Intelligence in the internet age: The emergence and evolution of Open Source Intelligence (OSINT)",
+  "by": "Michael Glassman and Min Ju Kang",
+  "year": "2012",
+  "link": "https://doi.org/10.1016/j.chb.2011.11.014",
+  "free": false,
+  "note": "Describes how open source intelligence grew from a niche practice into one shaped by the internet, and what that changes for analysts."
+ },
+ {
+  "kind": "paper",
+  "title": "OSINT: A “Grey Zone”?",
+  "by": "Gašper Hribar, Iztok Podbregar and Teodora Ivanuša",
+  "year": "2014",
+  "link": "https://doi.org/10.1080/08850607.2014.900295",
+  "free": false,
+  "note": "Asks where the legal and ethical lines sit when collecting publicly available information, and why \"open\" does not mean \"free to use\"."
+ },
+ {
+  "kind": "paper",
+  "title": "Fusing algorithms and analysts: open-source intelligence in the age of ‘Big Data’",
+  "by": "Christopher Eldridge, Christopher Hobbs and Matthew Moran",
+  "year": "2017",
+  "link": "https://doi.org/10.1080/02684527.2017.1406677",
+  "free": false,
+  "note": "Looks at how automated tools and human analysts can work together when open source data is too large to read by hand."
+ },
+ {
+  "kind": "paper",
+  "title": "Defining Second Generation Open Source Intelligence (OSINT) for the Defense Enterprise",
+  "by": "Heather J. Williams and Ilana Blum",
+  "year": "2018",
+  "link": "https://www.rand.org/pubs/research_reports/RR1964.html",
+  "free": true,
+  "note": "A RAND report that defines modern OSINT, walks through the OSINT cycle, and explains how social media changed the work."
+ },
+ {
+  "kind": "paper",
+  "title": "Digital Evidence and War Crimes Prosecutions: The Impact of Digital Technologies on International Criminal Investigations and Trials",
+  "by": "Lindsay Freeman",
+  "year": "2018",
+  "link": "https://ir.lawnet.fordham.edu/ilj/vol41/iss2/1",
+  "free": true,
+  "note": "Explains how videos, satellite images and social media posts are being tested as evidence in war crimes cases, and what makes them reliable."
+ },
+ {
+  "kind": "paper",
+  "title": "The Not Yet Exploited Goldmine of OSINT: Opportunities, Open Challenges and Future Trends",
+  "by": "Javier Pastor-Galindo, Pantaleone Nespoli, Félix Gómez Mármol and Gregorio Martínez Pérez",
+  "year": "2020",
+  "link": "https://doi.org/10.1109/ACCESS.2020.2965257",
+  "free": true,
+  "note": "A broad survey of OSINT workflows, collection techniques and tools, with a look at what still needs solving."
+ },
+ {
+  "kind": "paper",
+  "title": "Open source intelligence and AI: a systematic review of the GELSI literature",
+  "by": "Riccardo Ghioni, Mariarosaria Taddeo and Luciano Floridi",
+  "year": "2023",
+  "link": "https://doi.org/10.1007/s00146-023-01628-x",
+  "free": true,
+  "note": "Reviews 571 publications on AI-powered OSINT and maps the open questions on governance, ethics, law and society."
+ },
+ {
+  "kind": "paper",
+  "title": "The long history of OSINT",
+  "by": "Ludo Block",
+  "year": "2023",
+  "link": "https://doi.org/10.1080/16161262.2023.2224091",
+  "free": true,
+  "note": "Traces open source intelligence back well before the internet, and shows why today's boom is a change in scale rather than a new idea."
+ },
+ {
+  "kind": "paper",
+  "title": "Reflexive Control as a Risk Factor for Using OSINT: Insights from the Russia–Ukraine Conflict",
+  "by": "Illia Varzhanskyi",
+  "year": "2023",
+  "link": "https://doi.org/10.1080/08850607.2023.2228489",
+  "free": true,
+  "note": "Looks at how planted or manipulated open source material can steer decisions, with examples from the war in Ukraine."
+ },
+ {
+  "kind": "paper",
+  "title": "The rise of open-source intelligence",
+  "by": "Damien Van Puyvelde and Fernando Tabárez Rienzi",
+  "year": "2025",
+  "link": "https://doi.org/10.1017/eis.2024.61",
+  "free": true,
+  "note": "A recent, clear account of how OSINT fits into traditional intelligence work, and of its core problems: overload, reliability, law and ethics."
+ },
+ {
+  "kind": "paper",
+  "title": "In Ictu Oculi: Exposing AI Generated Fake Face Videos by Detecting Eye Blinking",
+  "by": "Yuezun Li, Ming-Ching Chang and Siwei Lyu",
+  "year": "2018",
+  "link": "https://arxiv.org/abs/1806.02877",
+  "free": true,
+  "note": "Early generated faces rarely blinked properly. This paper used that to spot them."
+ },
+ {
+  "kind": "paper",
+  "title": "Exposing DeepFake Videos By Detecting Face Warping Artifacts",
+  "by": "Yuezun Li and Siwei Lyu",
+  "year": "2018",
+  "link": "https://arxiv.org/abs/1811.00656",
+  "free": true,
+  "note": "Spots a fake by the marks left when a generated face is stretched to fit the video."
+ },
+ {
+  "kind": "paper",
+  "title": "ASVspoof 2015: the first automatic speaker verification spoofing and countermeasures challenge",
+  "by": "Zhizheng Wu and others",
+  "year": "2015",
+  "link": "https://www.isca-archive.org/interspeech_2015/wu15e_interspeech.html",
+  "free": true,
+  "note": "The first shared test for telling fake speech from a real voice."
+ }
+]

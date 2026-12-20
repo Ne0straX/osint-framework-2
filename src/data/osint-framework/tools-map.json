@@ -1,0 +1,1062 @@
+{
+  "address-clustering": [
+    "wallet-explorer"
+  ],
+  "ai-image-detection": [
+    "is-it-ai",
+    "isgen-ai",
+    "sightengine"
+  ],
+  "air-band-listening": [
+    "liveatc-net"
+  ],
+  "aircraft-registers": [
+    "airfleets-net",
+    "airframes-org",
+    "airport-data",
+    "canadian-civil-aircraft-register",
+    "faa-aircraft-registry-n-number-inquiry",
+    "faa-aircraft-registry-name-inquiry",
+    "faa-serial-number-inquiry",
+    "helicopter-database",
+    "skytrack"
+  ],
+  "aircraft-tracking": [
+    "360radar",
+    "airnav-radar",
+    "flight-radar-eu",
+    "flight-radar-live",
+    "flightaware",
+    "flightradar24",
+    "flightview",
+    "freedar-virtual-radar",
+    "glidertracker",
+    "opensky-network",
+    "plane-finder",
+    "radarvirtuel"
+  ],
+  "aleph-document-search": [
+    "occrp-aleph"
+  ],
+  "amass": [
+    "amass"
+  ],
+  "analytics-id-pivoting": [
+    "hacker-target-reverse-analytics"
+  ],
+  "archie": [
+    "filesearch-ru",
+    "freewareweb-ftp-search",
+    "mamoht",
+    "napalm-ftp"
+  ],
+  "archive-catalogues": [
+    "discovery-the-national-archives",
+    "national-archives-catalog-search"
+  ],
+  "area-code-lookup": [
+    "allareacodes"
+  ],
+  "audio-metadata-tags": [
+    "mediainfo"
+  ],
+  "auto-archiver": [
+    "mass-archive-script"
+  ],
+  "bhdb-shdb": [
+    "searchdiggity"
+  ],
+  "bic-swift-code-lookup": [
+    "swift-codes-info",
+    "swift-online-bic-search"
+  ],
+  "block-explorers": [
+    "beaconcha-in",
+    "bitref",
+    "blockchain-com-explorer",
+    "blockchair",
+    "blockexplorer",
+    "etherscan",
+    "monero-blocks",
+    "oyo-cash",
+    "sochain",
+    "xmrchain"
+  ],
+  "breach-lookup": [
+    "breachdirectory",
+    "cybernews-leak-checker",
+    "h8mail",
+    "hackcheck",
+    "have-i-been-pwned",
+    "hpi-identity-leak-checker",
+    "intelligence-x",
+    "leak-lookup",
+    "leakcheck",
+    "leakpeek",
+    "mozilla-monitor",
+    "passdb-frontend",
+    "predicta",
+    "snusbase",
+    "trustfull",
+    "whatbreach"
+  ],
+  "breach-search-engines": [
+    "dehashed"
+  ],
+  "builtwith-wappalyzer": [
+    "builtwith",
+    "genelify-technology-lookup",
+    "netcraft-site-report",
+    "sucuri-sitecheck",
+    "urlscan-io",
+    "w3techs",
+    "wappalyzer",
+    "what-wordpress-theme-is-that"
+  ],
+  "business-directories": [
+    "bizeurope",
+    "buzzfile",
+    "canadian-company-capabilities",
+    "crunchbase",
+    "europages",
+    "hotfrog",
+    "kompass",
+    "manta",
+    "owler",
+    "superpages",
+    "thomasnet"
+  ],
+  "caller-id-apps": [
+    "800notes",
+    "callapp",
+    "callersmart",
+    "getcontact",
+    "okcaller",
+    "tellows",
+    "truecaller",
+    "whocallsme",
+    "whoscall"
+  ],
+  "card-bin-lookup": [
+    "binbase",
+    "bindb",
+    "binlist-net"
+  ],
+  "carrier-lookup": [
+    "apeiron",
+    "aql-network-lookup",
+    "carrier-lookup",
+    "fonefinder",
+    "free-carrier-lookup",
+    "phonevalidator",
+    "scout",
+    "telnyx",
+    "textmagic-carrier-lookup",
+    "twilio-lookup"
+  ],
+  "cell-tower-databases": [
+    "antennasearch",
+    "cellmapper",
+    "opencellid",
+    "tower-maps"
+  ],
+  "cemetery-and-burial-records": [
+    "deceased-online",
+    "find-a-grave",
+    "grave-info",
+    "interment-net"
+  ],
+  "census-records": [
+    "ancestry",
+    "national-records-of-scotland"
+  ],
+  "cloud-storage-discovery": [
+    "cloudscraper",
+    "grayhat-warfare"
+  ],
+  "code-search-engines": [
+    "livegrep",
+    "nerdydata",
+    "publicwww"
+  ],
+  "company-registries": [
+    "asic-connect",
+    "companiesintheuk",
+    "list-org",
+    "national-enterprise-credit-information-publicity-system-necips",
+    "pennsylvania-department-of-state-business-entity-search",
+    "russian-federal-tax-registry-egrul",
+    "uk-companies-house",
+    "zauba-corp"
+  ],
+  "conflict-event-datasets": [
+    "acled",
+    "uppsala-conflict-data-program"
+  ],
+  "coordinate-formats-grid-references": [
+    "dominoc925-mapplets",
+    "earth-point-convert-coordinates",
+    "geoplaner",
+    "gps-visualizer",
+    "grid-reference-finder",
+    "what3words"
+  ],
+  "court-hearing-lists": [
+    "case-tracker-justice-uk",
+    "courtserve",
+    "xhibit-crown-court-lists"
+  ],
+  "court-judgments": [
+    "asianlii",
+    "austlii",
+    "bailii",
+    "canlii",
+    "commonlii",
+    "cylaw",
+    "de-rechtspraak",
+    "droit-org",
+    "hklii",
+    "jersey-legal-information-board",
+    "kenya-law",
+    "lawphil",
+    "lii-of-india",
+    "malawilii",
+    "nzlii",
+    "openjur",
+    "paclii",
+    "saflii",
+    "ulii",
+    "worldlii"
+  ],
+  "court-records": [
+    "casecheck",
+    "classaction-org",
+    "court-listener",
+    "judy-records",
+    "oyez",
+    "pacer-public-access-to-court-electronic-records",
+    "pacermonitor",
+    "recap",
+    "sqoop",
+    "stanford-securities-class-action-clearinghouse",
+    "the-law-pages",
+    "trustonline",
+    "unicourt"
+  ],
+  "criminal-record-checks": [
+    "ny-courts-records-search"
+  ],
+  "criss-cross-directories": [
+    "411-com",
+    "addresses-com",
+    "canada411",
+    "free-people-directory",
+    "neighbor-report",
+    "peoplefinder",
+    "search-ch",
+    "searchbug",
+    "searchyellowdirectory",
+    "usa-people-search",
+    "usphonebook",
+    "yellowpages-people-search"
+  ],
+  "cross-border-register-aggregation": [
+    "dato-capital",
+    "north-data",
+    "opencorporates",
+    "opencorporates-cli"
+  ],
+  "crowdsourced-street-imagery": [
+    "hivemapper",
+    "kartaview",
+    "mapillary"
+  ],
+  "ct-search-monitoring": [
+    "crt-sh",
+    "sslmate-certificate-transparency-search-api"
+  ],
+  "customs-bill-of-lading-records": [
+    "importgenius",
+    "panjiva"
+  ],
+  "declassified-recon-imagery": [
+    "corona-cast"
+  ],
+  "deleted-content-tracking": [
+    "4plebs",
+    "altcensored",
+    "reveddit",
+    "twayback-machine"
+  ],
+  "dns-record-lookup": [
+    "dnsutils-dig",
+    "gdns"
+  ],
+  "email-hash-avatar": [
+    "gravatar"
+  ],
+  "email-pivot": [
+    "buster",
+    "epieos",
+    "eyes",
+    "gmail-osint",
+    "holehe",
+    "iky"
+  ],
+  "email-reputation": [
+    "emailrep-io"
+  ],
+  "enforcement-misconduct-records": [
+    "good-jobs-first-violation-tracker"
+  ],
+  "error-level-analysis": [
+    "error-level-analysis",
+    "forensically",
+    "fotoforensics",
+    "sherloq"
+  ],
+  "exif-metadata": [
+    "exif-hound",
+    "exif-pilot",
+    "exif-tools",
+    "exif-viewer",
+    "exifdata-com",
+    "exiflooter",
+    "exifread",
+    "exiftool",
+    "geosetter",
+    "imago-forensics",
+    "jeffrey-s-image-metadata-viewer",
+    "jimpl-exif-viewer",
+    "jpegsnoop",
+    "metadata-extraction-tool",
+    "metadata-extractor",
+    "photome",
+    "photosint",
+    "pic2map",
+    "pngmeta",
+    "stolen-camera-finder",
+    "verexif"
+  ],
+  "exploit-database-search": [
+    "cxsecurity"
+  ],
+  "face-search": [
+    "facecheck",
+    "pimeyes",
+    "social-finder",
+    "social-mapper",
+    "wwww"
+  ],
+  "facebook-graph-search": [],
+  "feed-monitoring": [
+    "politepaul",
+    "rss-app",
+    "rss-bridge"
+  ],
+  "foia-requests": [
+    "asktheeu-org"
+  ],
+  "genealogy-record-databases": [
+    "familysearch",
+    "the-genealogist"
+  ],
+  "geotagged-social-search": [
+    "flickr",
+    "loc-alize-us",
+    "mw-geofind",
+    "snap-map",
+    "snapchat-map-scraper",
+    "twipho",
+    "vk-geosearch",
+    "youtube-geo-search-tool"
+  ],
+  "google-dorks": [
+    "0xdork",
+    "dorks-collections-list",
+    "fast-google-dorks-scan",
+    "pydork"
+  ],
+  "google-operators": [
+    "google-advanced-search"
+  ],
+  "google-search-by-image": [
+    "google-images"
+  ],
+  "grey-literature": [
+    "refworld"
+  ],
+  "hidden-wiki": [
+    "dark-fail"
+  ],
+  "historical-imagery": [
+    "earthexplorer",
+    "google-earth-engine",
+    "historic-aerials",
+    "planet-explorer",
+    "world-imagery-wayback"
+  ],
+  "humanitarian-situation-reports": [
+    "reliefweb-maps"
+  ],
+  "iban-structure": [
+    "iban-calculator",
+    "iban-check",
+    "iban-checker"
+  ],
+  "identity-verification": [
+    "social-catfish"
+  ],
+  "indicator-enrichment": [
+    "ibm-x-force-exchange",
+    "intelowl",
+    "kaspersky-opentip",
+    "pulsedive",
+    "virustotal"
+  ],
+  "infrastructure-hunting": [
+    "mihari"
+  ],
+  "intellectual-property-registers": [
+    "dpma-ip-search",
+    "j-platpat",
+    "norwegian-patent-office-search",
+    "swissreg"
+  ],
+  "interlock-network-mapping": [
+    "littlesis"
+  ],
+  "internet-census": [
+    "exfiltrated",
+    "rapid7-sonar-data"
+  ],
+  "investigation-capture-tools": [
+    "archivebox",
+    "conifer",
+    "hunchly",
+    "osirt-browser",
+    "singlefile",
+    "webrecorder"
+  ],
+  "ip-reputation-lookup": [
+    "abuseipdb",
+    "greynoise",
+    "honeydb",
+    "nerd",
+    "opentext-url-ip-lookup",
+    "project-honey-pot",
+    "scamalytics"
+  ],
+  "kakao-roadview": [
+    "kakao-map"
+  ],
+  "landmark-feature-matching": [
+    "google-maps"
+  ],
+  "leaks-databases": [
+    "offshore-leaks-database"
+  ],
+  "library-collections": [
+    "trove"
+  ],
+  "licence-plate-design-identification": [
+    "license-plate-mania",
+    "world-license-plates"
+  ],
+  "licence-records": [
+    "atf-fflezcheck",
+    "finra-brokercheck",
+    "florida-health-license-search",
+    "new-york-office-of-the-professions-license-search"
+  ],
+  "link-analysis": [
+    "lampyre",
+    "maltego"
+  ],
+  "live-incident-maps": [
+    "act-incident-map",
+    "liveuamap"
+  ],
+  "malware-sample-search": [
+    "team-cymru-malware-hash-registry"
+  ],
+  "media-monitoring": [
+    "webz-io"
+  ],
+  "messaging-account-checks": [
+    "check-wa",
+    "checkleaked-whatsapp",
+    "whatsfoto"
+  ],
+  "metagoofil": [
+    "foca",
+    "metadetective",
+    "metafinder",
+    "metagoofil",
+    "pymeta",
+    "spiderpig"
+  ],
+  "military-service-records": [
+    "fold3"
+  ],
+  "multi-map-comparison": [
+    "bbbike-map-compare",
+    "dual-maps",
+    "satellites-pro",
+    "topoquest"
+  ],
+  "name-alteration-permutation": [
+    "altdns"
+  ],
+  "nasa-firms": [
+    "nasa-firms-fire-information-for-resource-management-system"
+  ],
+  "national-archives": [
+    "the-national-archives"
+  ],
+  "national-map-portals": [
+    "actmapi",
+    "linz-data-service",
+    "norsk-petroleum-interactive-map",
+    "u-s-energy-information-administration-eia-energy-atlas"
+  ],
+  "newspaper-and-obituary-archives": [
+    "chronicling-america",
+    "newspaper-archive",
+    "newspapers-com",
+    "old-fulton",
+    "proquest"
+  ],
+  "non-western-platform-research": [
+    "lyzem"
+  ],
+  "nonprofit-filings": [
+    "benefacts",
+    "candid-990-finder",
+    "citizenaudit",
+    "irs-tax-exempt-organization-search",
+    "massachusetts-ag-charities-search",
+    "propublica-nonprofits-explorer"
+  ],
+  "notam-airspace-closures": [
+    "faa-notam-search",
+    "safetofly-no-uas-norway"
+  ],
+  "number-plate-reading": [
+    "plate-recognizer-try-it-out"
+  ],
+  "ocr-translation-of-image-text": [
+    "google-cloud-vision"
+  ],
+  "ofac-sanctions-list-search": [
+    "ofac-specially-designated-nationals-sdn-list"
+  ],
+  "off-chain-address-corroboration": [
+    "bitcoin-abuse",
+    "bitcoin-who-s-who",
+    "scam-search"
+  ],
+  "offender-registry-lookups": [
+    "federal-bureau-of-prisons-inmate-locator",
+    "kansas-registered-offender-registry",
+    "national-sex-offender-public-website-nsopw"
+  ],
+  "onion-crawlers": [
+    "freshonions-torscraper",
+    "onioningestor",
+    "torbot"
+  ],
+  "onion-search-engines": [
+    "ahmia",
+    "onion-search-engine",
+    "onionland-search",
+    "onionsearch",
+    "tor-link"
+  ],
+  "open-satellite-data": [
+    "nasa-earth-observatory",
+    "soar-earth",
+    "vito-satellite-imagery"
+  ],
+  "origin-server-discovery": [
+    "cloudfail",
+    "fav-up"
+  ],
+  "osm-overpass-queries": [
+    "overpass-turbo"
+  ],
+  "other-transport-tracking": [
+    "anytrip",
+    "asm-amtrak-status-maps",
+    "geops-live-transit-map",
+    "junat-kartalla",
+    "realtime-trains",
+    "spoorkaart",
+    "track-trace-train-radar"
+  ],
+  "other-visual-search": [
+    "baidu-images",
+    "bing-images"
+  ],
+  "page-change-detection": [
+    "browse-ai",
+    "changedetection-io",
+    "changeflow",
+    "changetower",
+    "deltafeed",
+    "fluxguard",
+    "follow-that-page",
+    "infominder",
+    "onwebchange",
+    "pageprobe",
+    "pagescreen",
+    "sken-io",
+    "urlwatch",
+    "versionista",
+    "visual-ping",
+    "wachete",
+    "website-watcher"
+  ],
+  "passive-dns": [
+    "completedns",
+    "mnemonic-passive-dns",
+    "securitytrails"
+  ],
+  "pastebin": [
+    "pastebin"
+  ],
+  "patent-classification-pivoting": [
+    "common-citation-document"
+  ],
+  "patent-record-search": [
+    "auspat",
+    "bpp-eregister",
+    "espacenet-patent-search",
+    "freepatentsonline",
+    "google-patents",
+    "search-for-a-patent-uk-ipo",
+    "uspto-patent-search",
+    "wipo-patentscope"
+  ],
+  "people-search-engines": [
+    "beenverified",
+    "idcrawl",
+    "idicore",
+    "instant-checkmate",
+    "littlebrother",
+    "peoplelooker",
+    "peoplewhiz",
+    "spokeo",
+    "staterecords-org",
+    "that-sthem",
+    "truepeoplesearch",
+    "truthfinder-deep-web",
+    "ufind",
+    "webmii",
+    "yasni"
+  ],
+  "phishing-url-lookup": [
+    "checkphish",
+    "isitphishing",
+    "phishtank"
+  ],
+  "phone-numbering-plans": [
+    "codelook",
+    "international-numbering-plans",
+    "phoneowner"
+  ],
+  "phone-pivot": [
+    "america-phonebook",
+    "callercenter",
+    "confidential-phone-lookup",
+    "everycaller",
+    "free-phone-tracer",
+    "infobel",
+    "national-cellular-directory",
+    "numberguru",
+    "phoneinfoga",
+    "phonelookup",
+    "revealphoneowner",
+    "reversephonelookup",
+    "spy-dialer",
+    "sync-me",
+    "valid-number",
+    "whoseno",
+    "zlookup"
+  ],
+  "platform-search-operators": [
+    "hacker-news-search"
+  ],
+  "political-finance-filings": [
+    "federal-election-commission-fec-disclosure-database",
+    "followthemoney-org",
+    "opensecrets"
+  ],
+  "property-records": [
+    "acris",
+    "batchleads",
+    "blockshopper",
+    "courthousedirect-com",
+    "dc-real-property-tax-database",
+    "ownerly",
+    "propertyshark",
+    "qpublic",
+    "us-realty-records",
+    "us-title-records",
+    "zillow"
+  ],
+  "public-procurement-records": [
+    "bid-detail",
+    "buy-nsw",
+    "cwc-tenders",
+    "dgmarket",
+    "doubletrade",
+    "fedvendor",
+    "global-tenders",
+    "global-tenders-and-bids-company",
+    "merx",
+    "sa-tenders-contracts",
+    "sam-gov-system-for-award-management",
+    "ted",
+    "tender-detail",
+    "tenderdirect",
+    "tenderio",
+    "tenders-info",
+    "tenders-net",
+    "tenders-on-time",
+    "tenders-page",
+    "tendersgo",
+    "undp-procurement-notices",
+    "ungm-notices",
+    "usaspending-gov"
+  ],
+  "public-safety-scanner-feeds": [
+    "broadcastify",
+    "cop-crawler",
+    "radioreference-com"
+  ],
+  "reconnaissance-frameworks": [
+    "inquisitor",
+    "maryam",
+    "osint-search",
+    "pown-recon",
+    "recon-ng",
+    "spiderfoot",
+    "theharvester"
+  ],
+  "regional-panorama-services": [
+    "tencent-maps",
+    "yandex-maps"
+  ],
+  "reverse-dns-ip": [
+    "at-same-ip",
+    "dnslytics",
+    "hosthunter",
+    "robtex",
+    "shodan-recon",
+    "viewdns-info"
+  ],
+  "reverse-image-search": [
+    "berify",
+    "duplichecker-reverse-image-search",
+    "image-search-options",
+    "imgops",
+    "iqdb",
+    "nyckel-nft-finder",
+    "reverse-image-search",
+    "root-about",
+    "saucenao",
+    "search-by-image",
+    "tineye",
+    "yandex-images"
+  ],
+  "reverse-whois-history": [
+    "whoisology"
+  ],
+  "rir-asn-bgp": [
+    "afrinic",
+    "arin-american-registry-for-internet-numbers",
+    "cidr-report",
+    "hurricane-electric-bgp-toolkit",
+    "ipinfo",
+    "iptoasn",
+    "lacnic",
+    "nslookup-io",
+    "prefix-whois-pwhois",
+    "ripe-ncc",
+    "team-cymru-ip-to-asn-lookup"
+  ],
+  "sanctions-lists": [
+    "ddtc-itar-debarred-list",
+    "fda-debarment-list",
+    "hhs-office-of-inspector-general-exclusions-leie",
+    "namescan",
+    "opensanctions",
+    "state-department-nonproliferation-sanctions"
+  ],
+  "sandbox-report-search": [
+    "hybrid-analysis",
+    "joe-sandbox"
+  ],
+  "save-page-now": [
+    "archive-today",
+    "perma-cc",
+    "webcite"
+  ],
+  "scanner-frequency-directories": [
+    "digital-frequency-search",
+    "scanner-frequencies"
+  ],
+  "scripted-chain-tracing": [
+    "blockcypher",
+    "breadcrumbs"
+  ],
+  "search-alerts": [
+    "f5bot",
+    "google-alerts",
+    "twilert"
+  ],
+  "search-engine-cache": [
+    "archived-web",
+    "cachedview",
+    "cachedviews",
+    "pagecached",
+    "resurrect-pages",
+    "view-page-archive-cache",
+    "viewcached"
+  ],
+  "search-launchers": [
+    "query-tool"
+  ],
+  "search-operators": [
+    "advangle",
+    "baidu-advanced-search",
+    "ddgr",
+    "yahoo-advanced-search"
+  ],
+  "securities-filings": [
+    "annualreports-com",
+    "publicregisteronline",
+    "sec-edgar",
+    "sec-info",
+    "system-for-electronic-document-analysis-and-retrieval-sedar"
+  ],
+  "security-advisory-monitoring": [
+    "seclists-org"
+  ],
+  "ship-identity-lookup": [
+    "boat-info-world",
+    "equasis",
+    "maritime-database"
+  ],
+  "signal-identification": [
+    "signal-identification-wiki"
+  ],
+  "site-operator": [
+    "sitedorks"
+  ],
+  "social-archive-datasets": [
+    "pullpush",
+    "qresear-ch"
+  ],
+  "social-media-analysis": [
+    "osintgram"
+  ],
+  "sourcegraph-code-search": [
+    "sourcegraph"
+  ],
+  "state-county-court-search": [
+    "ny-webcivil",
+    "pennsylvania-unified-judicial-system-ujs-portal",
+    "trellis"
+  ],
+  "subdomain-enum": [
+    "censys-subdomain-finder",
+    "dns-dumpster",
+    "dr-robot",
+    "gasmask",
+    "knockpy",
+    "oneforall",
+    "osint-sh",
+    "pentesttools-subdomain-finder",
+    "photon",
+    "sn0int",
+    "subdomain-finder",
+    "sublist3r"
+  ],
+  "sun-shadow-analysis": [
+    "3d-sun-path",
+    "shade-map",
+    "shadow-calculator",
+    "suncalc-net",
+    "suncalc-org"
+  ],
+  "takedown-notice-databases": [
+    "lumen-database"
+  ],
+  "telegram-phone-number-checker": [
+    "telegram-osint-lib"
+  ],
+  "threat-feed-use": [
+    "blacklistalert-org",
+    "blocklist-de",
+    "botvrij-eu",
+    "circl-osint-feed",
+    "firehol-ip-lists",
+    "intelmq",
+    "ipvoid",
+    "spamhaus",
+    "urlhaus",
+    "websitepulse-blacklist-check"
+  ],
+  "threat-intel-sharing": [
+    "levelblue-open-threat-exchange",
+    "misp"
+  ],
+  "tor-exit-node-list": [
+    "dan-me-uk-tor-node-list",
+    "tor-exit-node-list"
+  ],
+  "trademark-record-search": [
+    "australian-trade-mark-search",
+    "justia-trademarks",
+    "marcaria-trademark-search",
+    "markenchk",
+    "sellerapp-trademark-search",
+    "tmview",
+    "trademark-encyclopedia",
+    "trademarkia",
+    "uk-ipo-trademark-search",
+    "wipo-global-brand-database"
+  ],
+  "travel-time-isochrone-checks": [
+    "mapnificent",
+    "traveltime"
+  ],
+  "uk-sort-code-lookup": [
+    "sortcodes-co-uk"
+  ],
+  "unfiltered-adsb": [
+    "ads-b-exchange"
+  ],
+  "username-enumeration-tools": [
+    "blackbird",
+    "checkuser-org",
+    "instant-username-search",
+    "investigo",
+    "lullar",
+    "maigret",
+    "name-checker",
+    "namecheckup",
+    "namechk",
+    "namevine",
+    "sherlock",
+    "snoop",
+    "socialscan",
+    "usersearch",
+    "whatsmyname-app"
+  ],
+  "vessel-tracking": [
+    "ais-tracker",
+    "boatnerd-map",
+    "bottenviken-live-ais",
+    "cruisemapper",
+    "cruising-earth-cruise-ship-tracker",
+    "landsort-ais",
+    "marinetraffic",
+    "myshiptracking",
+    "naxos-island-live-ship-data",
+    "ship-finder",
+    "shipais",
+    "shipping-explorer",
+    "skunktracker",
+    "vesselfinder",
+    "vesseltracker-com"
+  ],
+  "virtual-globes": [
+    "google-earth"
+  ],
+  "vulnerability-intelligence": [
+    "cve",
+    "cve-details",
+    "cvedb",
+    "nist-national-vulnerability-database-nvd",
+    "rapid7-vulnerability-exploit-database",
+    "security-database",
+    "vulmon",
+    "vulnerability-lookup",
+    "vulners"
+  ],
+  "wayback-machine": [
+    "australian-web-archive",
+    "common-crawl",
+    "library-of-congress-web-archives",
+    "oldweb-today",
+    "portuguese-web-archive-arquivo-pt",
+    "stanford-web-archive-portal",
+    "wayback-machine"
+  ],
+  "wayback-url-mining": [
+    "wayback-machine-downloader",
+    "waybackpack",
+    "waybackpy"
+  ],
+  "web-archiving": [
+    "archive-it"
+  ],
+  "web-sdr-receivers": [
+    "globaltuners",
+    "rx-linkfanel-net"
+  ],
+  "web-search-engines": [
+    "bing",
+    "google-search",
+    "webcrawler",
+    "yandex-search"
+  ],
+  "website-source-evaluation": [
+    "media-bias-fact-check"
+  ],
+  "white-pages": [
+    "anywho"
+  ],
+  "whois": [
+    "betterwhois",
+    "centralops",
+    "cqcounter-whois",
+    "da-whois",
+    "denic-whois",
+    "dnstools-ch",
+    "domainhelp",
+    "domainiq",
+    "educause-whois",
+    "godaddy-whois",
+    "hexillion",
+    "host-io",
+    "icann-lookup",
+    "kloth-net",
+    "network-solutions-whois",
+    "sidn",
+    "who-is",
+    "whois-com",
+    "whois-search",
+    "whoisrequest",
+    "whoisxmlapi",
+    "whoxy"
+  ],
+  "wikileaks": [
+    "wikileaks"
+  ],
+  "zoomeye-fofa": [
+    "censys",
+    "fofa",
+    "leakix",
+    "my-shodan-scripts",
+    "netlas",
+    "netlas-python-package",
+    "onyphe",
+    "shodan",
+    "shodan-maps",
+    "zoomeye"
+  ]
+}

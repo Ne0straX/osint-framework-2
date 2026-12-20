@@ -1,0 +1,2544 @@
+[
+  {
+    "from": "bbc-monitoring",
+    "to": "fbms-fbis",
+    "kind": "lineage"
+  },
+  {
+    "from": "fbms-fbis",
+    "to": "open-source-center",
+    "kind": "lineage"
+  },
+  {
+    "from": "web-search-engines",
+    "to": "search-operators",
+    "kind": "lineage"
+  },
+  {
+    "from": "search-operators",
+    "to": "google-operators",
+    "kind": "lineage"
+  },
+  {
+    "from": "google-operators",
+    "to": "google-dorks",
+    "kind": "lineage"
+  },
+  {
+    "from": "google-dorks",
+    "to": "dork-databases",
+    "kind": "lineage"
+  },
+  {
+    "from": "dork-databases",
+    "to": "bhdb-shdb",
+    "kind": "lineage"
+  },
+  {
+    "from": "dork-databases",
+    "to": "github-dorking",
+    "kind": "lineage"
+  },
+  {
+    "from": "code-search-engines",
+    "to": "github-dorking",
+    "kind": "lineage"
+  },
+  {
+    "from": "search-operators",
+    "to": "code-search-engines",
+    "kind": "lineage"
+  },
+  {
+    "from": "wayback-machine",
+    "to": "web-archiving",
+    "kind": "lineage"
+  },
+  {
+    "from": "wayback-machine",
+    "to": "save-page-now",
+    "kind": "lineage"
+  },
+  {
+    "from": "search-operators",
+    "to": "search-engine-cache",
+    "kind": "lineage"
+  },
+  {
+    "from": "wayback-machine",
+    "to": "wayback-url-mining",
+    "kind": "lineage"
+  },
+  {
+    "from": "google-dorks",
+    "to": "wayback-url-mining",
+    "kind": "lineage"
+  },
+  {
+    "from": "dns",
+    "to": "whois",
+    "kind": "related",
+    "why": "Both answer questions about internet names: DNS turns a name into an address, and WHOIS shows who registered it."
+  },
+  {
+    "from": "whois",
+    "to": "rdap-gdpr",
+    "kind": "lineage"
+  },
+  {
+    "from": "whois",
+    "to": "reverse-whois-history",
+    "kind": "lineage"
+  },
+  {
+    "from": "dns",
+    "to": "reverse-dns-ip",
+    "kind": "lineage"
+  },
+  {
+    "from": "dns",
+    "to": "passive-dns",
+    "kind": "lineage"
+  },
+  {
+    "from": "reverse-dns-ip",
+    "to": "passive-dns",
+    "kind": "lineage"
+  },
+  {
+    "from": "dns",
+    "to": "subdomain-enum",
+    "kind": "lineage"
+  },
+  {
+    "from": "google-dorks",
+    "to": "subdomain-enum",
+    "kind": "lineage"
+  },
+  {
+    "from": "cert-transparency",
+    "to": "ct-search-monitoring",
+    "kind": "lineage"
+  },
+  {
+    "from": "subdomain-enum",
+    "to": "ct-search-monitoring",
+    "kind": "lineage"
+  },
+  {
+    "from": "whois",
+    "to": "rir-asn-bgp",
+    "kind": "lineage"
+  },
+  {
+    "from": "nmap",
+    "to": "internet-census",
+    "kind": "lineage"
+  },
+  {
+    "from": "nmap",
+    "to": "zoomeye-fofa",
+    "kind": "lineage"
+  },
+  {
+    "from": "web-search",
+    "to": "zoomeye-fofa",
+    "kind": "lineage"
+  },
+  {
+    "from": "internet-census",
+    "to": "zoomeye-fofa",
+    "kind": "lineage"
+  },
+  {
+    "from": "reverse-dns-ip",
+    "to": "builtwith-wappalyzer",
+    "kind": "lineage"
+  },
+  {
+    "from": "builtwith-wappalyzer",
+    "to": "analytics-id-pivoting",
+    "kind": "lineage"
+  },
+  {
+    "from": "reverse-whois-history",
+    "to": "analytics-id-pivoting",
+    "kind": "lineage"
+  },
+  {
+    "from": "reverse-analytics-services",
+    "to": "analytics-id-pivoting",
+    "kind": "lineage"
+  },
+  {
+    "from": "zoomeye-fofa",
+    "to": "favicon-hash-pivot",
+    "kind": "lineage"
+  },
+  {
+    "from": "analytics-id-pivoting",
+    "to": "favicon-hash-pivot",
+    "kind": "lineage"
+  },
+  {
+    "from": "pastebin",
+    "to": "paste-monitoring",
+    "kind": "lineage"
+  },
+  {
+    "from": "github-dorking",
+    "to": "github-secret-leaks",
+    "kind": "lineage"
+  },
+  {
+    "from": "github-secret-leaks",
+    "to": "secret-scanners",
+    "kind": "lineage"
+  },
+  {
+    "from": "breach-dumps",
+    "to": "breach-lookup",
+    "kind": "lineage"
+  },
+  {
+    "from": "breach-lookup",
+    "to": "breach-search-engines",
+    "kind": "lineage"
+  },
+  {
+    "from": "tor-onion-services",
+    "to": "hidden-wiki",
+    "kind": "lineage"
+  },
+  {
+    "from": "hidden-wiki",
+    "to": "onion-search-engines",
+    "kind": "lineage"
+  },
+  {
+    "from": "exif-metadata",
+    "to": "exiftool",
+    "kind": "lineage"
+  },
+  {
+    "from": "google-dorks",
+    "to": "metagoofil",
+    "kind": "lineage"
+  },
+  {
+    "from": "google-operators",
+    "to": "reconnaissance-frameworks",
+    "kind": "lineage"
+  },
+  {
+    "from": "subdomain-enum",
+    "to": "amass",
+    "kind": "lineage"
+  },
+  {
+    "from": "reconnaissance-frameworks",
+    "to": "amass",
+    "kind": "lineage"
+  },
+  {
+    "from": "people-search",
+    "to": "people-search-engines",
+    "kind": "lineage"
+  },
+  {
+    "from": "people-search",
+    "to": "username-pivot",
+    "kind": "lineage"
+  },
+  {
+    "from": "username-pivot",
+    "to": "username-enumeration-tools",
+    "kind": "lineage"
+  },
+  {
+    "from": "people-search",
+    "to": "email-pivot",
+    "kind": "lineage"
+  },
+  {
+    "from": "email-pivot",
+    "to": "breach-lookup",
+    "kind": "lineage"
+  },
+  {
+    "from": "phone-pivot",
+    "to": "caller-id-apps",
+    "kind": "lineage"
+  },
+  {
+    "from": "people-search",
+    "to": "doxing",
+    "kind": "lineage"
+  },
+  {
+    "from": "osint",
+    "to": "socmint",
+    "kind": "related",
+    "why": "The open, non-intrusive part of SOCMINT uses the same public material OSINT does, though the 2012 Demos paper that coined the term does not call SOCMINT part of OSINT."
+  },
+  {
+    "from": "search-operators",
+    "to": "platform-search-operators",
+    "kind": "lineage"
+  },
+  {
+    "from": "platform-search-operators",
+    "to": "facebook-graph-search",
+    "kind": "lineage"
+  },
+  {
+    "from": "platform-search-operators",
+    "to": "geotagged-social-search",
+    "kind": "related",
+    "why": "A platform's own operators, such as geocode:, are one way to find posts by place and time."
+  },
+  {
+    "from": "geolocation",
+    "to": "geotagged-social-search",
+    "kind": "related",
+    "why": "Both work out where something happened: one from what a picture shows, the other from where posts were tagged."
+  },
+  {
+    "from": "geotagged-social-search",
+    "to": "fitness-heatmap-leaks",
+    "kind": "lineage"
+  },
+  {
+    "from": "platform-search-operators",
+    "to": "non-western-platform-research",
+    "kind": "lineage"
+  },
+  {
+    "from": "reverse-image-search",
+    "to": "other-visual-search",
+    "kind": "lineage"
+  },
+  {
+    "from": "reverse-image-search",
+    "to": "face-search",
+    "kind": "lineage"
+  },
+  {
+    "from": "reverse-image-search",
+    "to": "video-keyframe-search",
+    "kind": "lineage"
+  },
+  {
+    "from": "image-forensics",
+    "to": "verification",
+    "kind": "lineage"
+  },
+  {
+    "from": "verification",
+    "to": "ugc-verification-practice",
+    "kind": "lineage"
+  },
+  {
+    "from": "double-jpeg",
+    "to": "error-level-analysis",
+    "kind": "lineage"
+  },
+  {
+    "from": "error-level-analysis",
+    "to": "ai-image-detection",
+    "kind": "lineage"
+  },
+  {
+    "from": "ugc-verification-practice",
+    "to": "conflict-footage-verification",
+    "kind": "related",
+    "why": "Both check eyewitness media: the workflow sets out the checks, and the Syria footage work made such checks on war videos."
+  },
+  {
+    "from": "geolocation",
+    "to": "conflict-footage-verification",
+    "kind": "lineage"
+  },
+  {
+    "from": "geolocation",
+    "to": "mh17-buk-geolocation",
+    "kind": "lineage"
+  },
+  {
+    "from": "landmark-feature-matching",
+    "to": "osm-overpass-queries",
+    "kind": "related",
+    "why": "Both narrow down a place from what it shows: matching features to maps, and querying OpenStreetMap for combinations of features."
+  },
+  {
+    "from": "geolocation",
+    "to": "chronolocation",
+    "kind": "lineage"
+  },
+  {
+    "from": "chronolocation",
+    "to": "sun-shadow-analysis",
+    "kind": "lineage"
+  },
+  {
+    "from": "sun-shadow-analysis",
+    "to": "shadow-finder",
+    "kind": "lineage"
+  },
+  {
+    "from": "chronolocation",
+    "to": "weather-archive-matching",
+    "kind": "lineage"
+  },
+  {
+    "from": "satellite-imagery",
+    "to": "satellite-date-bracketing",
+    "kind": "lineage"
+  },
+  {
+    "from": "chronolocation",
+    "to": "seasonal-scene-clues",
+    "kind": "lineage"
+  },
+  {
+    "from": "satellite-imagery",
+    "to": "historical-imagery",
+    "kind": "lineage"
+  },
+  {
+    "from": "satellite-imagery",
+    "to": "open-satellite-data",
+    "kind": "lineage"
+  },
+  {
+    "from": "street-level-imagery",
+    "to": "crowdsourced-street-imagery",
+    "kind": "lineage"
+  },
+  {
+    "from": "street-level-imagery",
+    "to": "regional-panorama-services",
+    "kind": "lineage"
+  },
+  {
+    "from": "transport-tracking",
+    "to": "vessel-tracking",
+    "kind": "lineage"
+  },
+  {
+    "from": "vessel-tracking",
+    "to": "ais-spoofing-dark-vessels",
+    "kind": "lineage"
+  },
+  {
+    "from": "satellite-imagery",
+    "to": "ais-spoofing-dark-vessels",
+    "kind": "lineage"
+  },
+  {
+    "from": "vessel-tracking",
+    "to": "satellite-ais",
+    "kind": "lineage"
+  },
+  {
+    "from": "transport-tracking",
+    "to": "aircraft-tracking",
+    "kind": "lineage"
+  },
+  {
+    "from": "aircraft-tracking",
+    "to": "unfiltered-adsb",
+    "kind": "lineage"
+  },
+  {
+    "from": "transport-tracking",
+    "to": "other-transport-tracking",
+    "kind": "lineage"
+  },
+  {
+    "from": "records-research",
+    "to": "company-registries",
+    "kind": "lineage"
+  },
+  {
+    "from": "company-registries",
+    "to": "leaks-databases",
+    "kind": "lineage"
+  },
+  {
+    "from": "leaks-databases",
+    "to": "aleph-document-search",
+    "kind": "lineage"
+  },
+  {
+    "from": "records-research",
+    "to": "court-records",
+    "kind": "lineage"
+  },
+  {
+    "from": "records-research",
+    "to": "foia-requests",
+    "kind": "lineage"
+  },
+  {
+    "from": "sock-puppet",
+    "to": "persona-compartmentalisation",
+    "kind": "lineage"
+  },
+  {
+    "from": "tor-onion-services",
+    "to": "network-privacy",
+    "kind": "lineage"
+  },
+  {
+    "from": "doxing",
+    "to": "osint-ethics-law",
+    "kind": "lineage"
+  },
+  {
+    "from": "web-archives",
+    "to": "evidence-preservation",
+    "kind": "lineage"
+  },
+  {
+    "from": "fo-evidence-integrity",
+    "to": "evidence-preservation",
+    "kind": "lineage"
+  },
+  {
+    "from": "web-archiving",
+    "to": "save-page-now",
+    "kind": "lineage"
+  },
+  {
+    "from": "web-archiving",
+    "to": "investigation-capture-tools",
+    "kind": "lineage"
+  },
+  {
+    "from": "dd-imaging",
+    "to": "hash-and-timestamp",
+    "kind": "lineage"
+  },
+  {
+    "from": "fo-evidence-integrity",
+    "to": "chain-of-custody-protocol",
+    "kind": "lineage"
+  },
+  {
+    "from": "history",
+    "to": "image",
+    "kind": "lineage"
+  },
+  {
+    "from": "image",
+    "to": "audio",
+    "kind": "lineage"
+  },
+  {
+    "from": "image",
+    "to": "video",
+    "kind": "lineage"
+  },
+  {
+    "from": "audio",
+    "to": "video",
+    "kind": "lineage"
+  },
+  {
+    "from": "history",
+    "to": "text",
+    "kind": "lineage"
+  },
+  {
+    "from": "image",
+    "to": "files",
+    "kind": "lineage"
+  },
+  {
+    "from": "theory",
+    "to": "covert-channels",
+    "kind": "lineage"
+  },
+  {
+    "from": "image",
+    "to": "watermark",
+    "kind": "lineage"
+  },
+  {
+    "from": "history",
+    "to": "watermark",
+    "kind": "lineage"
+  },
+  {
+    "from": "image",
+    "to": "ai",
+    "kind": "lineage"
+  },
+  {
+    "from": "text",
+    "to": "ai",
+    "kind": "lineage"
+  },
+  {
+    "from": "theory",
+    "to": "ai",
+    "kind": "lineage"
+  },
+  {
+    "from": "theory",
+    "to": "steganalysis",
+    "kind": "lineage"
+  },
+  {
+    "from": "h-antiquity",
+    "to": "h-ink",
+    "kind": "lineage"
+  },
+  {
+    "from": "h-antiquity",
+    "to": "h-trithemius",
+    "kind": "lineage"
+  },
+  {
+    "from": "h-antiquity",
+    "to": "h-print-traps",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-prisoners",
+    "to": "th-terminology",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-prisoners",
+    "to": "th-info-theoretic",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-info-theoretic",
+    "to": "th-provable",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-covert-channel",
+    "to": "im-lsb",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb",
+    "to": "im-lsb-tools",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb",
+    "to": "im-lsb-matching",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb",
+    "to": "im-jsteg",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-jsteg",
+    "to": "im-outguess",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-jsteg",
+    "to": "im-f5",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-jsteg",
+    "to": "im-steghide",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-outguess",
+    "to": "im-steghide",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-outguess",
+    "to": "im-model-based",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-f5",
+    "to": "im-adaptive",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-model-based",
+    "to": "im-adaptive",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb-matching",
+    "to": "im-hugo",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-f5",
+    "to": "im-stc",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-hugo",
+    "to": "im-uniward",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-stc",
+    "to": "im-uniward",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb",
+    "to": "vi-frame",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-jsteg",
+    "to": "vi-frame",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-container",
+    "to": "vi-container",
+    "kind": "lineage"
+  },
+  {
+    "from": "h-print-traps",
+    "to": "tx-linestyle",
+    "kind": "lineage"
+  },
+  {
+    "from": "h-biliteral",
+    "to": "tx-whitespace",
+    "kind": "lineage"
+  },
+  {
+    "from": "tx-linestyle",
+    "to": "tx-whitespace",
+    "kind": "lineage"
+  },
+  {
+    "from": "tx-whitespace",
+    "to": "tx-zerowidth",
+    "kind": "lineage"
+  },
+  {
+    "from": "tx-zerowidth",
+    "to": "tx-tags",
+    "kind": "lineage"
+  },
+  {
+    "from": "tx-zerowidth",
+    "to": "tx-homoglyph",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-container",
+    "to": "fl-polyglot",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-container",
+    "to": "fl-zip",
+    "kind": "lineage"
+  },
+  {
+    "from": "fl-zip",
+    "to": "fl-pdf-office",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-covert-channel",
+    "to": "fl-filesystem",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-covert-channel",
+    "to": "nw-timing",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-covert-channel",
+    "to": "nw-header",
+    "kind": "lineage"
+  },
+  {
+    "from": "nw-timing",
+    "to": "nw-netstego",
+    "kind": "lineage"
+  },
+  {
+    "from": "nw-header",
+    "to": "nw-netstego",
+    "kind": "lineage"
+  },
+  {
+    "from": "h-print-traps",
+    "to": "wm-early",
+    "kind": "lineage"
+  },
+  {
+    "from": "wm-early",
+    "to": "wm-ss",
+    "kind": "lineage"
+  },
+  {
+    "from": "wm-ss",
+    "to": "wm-cox",
+    "kind": "lineage"
+  },
+  {
+    "from": "h-print-traps",
+    "to": "wm-printer",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb",
+    "to": "ai-baluja",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-adaptive",
+    "to": "ai-baluja",
+    "kind": "lineage"
+  },
+  {
+    "from": "ai-baluja",
+    "to": "ai-gan",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-adaptive",
+    "to": "ai-gan",
+    "kind": "lineage"
+  },
+  {
+    "from": "tx-mimic",
+    "to": "ai-linguistic",
+    "kind": "lineage"
+  },
+  {
+    "from": "th-provable",
+    "to": "ai-linguistic",
+    "kind": "lineage"
+  },
+  {
+    "from": "ai-linguistic",
+    "to": "ai-llm-watermark",
+    "kind": "lineage"
+  },
+  {
+    "from": "tx-tags",
+    "to": "ai-hidden-instr",
+    "kind": "lineage"
+  },
+  {
+    "from": "tx-zerowidth",
+    "to": "ai-hidden-instr",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb-tools",
+    "to": "sa-chi2",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-jsteg",
+    "to": "sa-chi2",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-lsb",
+    "to": "sa-rs",
+    "kind": "lineage"
+  },
+  {
+    "from": "sa-chi2",
+    "to": "sa-rs",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-outguess",
+    "to": "sa-blockiness",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-f5",
+    "to": "sa-calibration",
+    "kind": "lineage"
+  },
+  {
+    "from": "sa-chi2",
+    "to": "sa-stegdetect",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-hugo",
+    "to": "sa-rich",
+    "kind": "lineage"
+  },
+  {
+    "from": "im-uniward",
+    "to": "sa-rich",
+    "kind": "lineage"
+  },
+  {
+    "from": "sa-rich",
+    "to": "sa-cnn",
+    "kind": "lineage"
+  },
+  {
+    "from": "fo-early-labs",
+    "to": "fo-term-computer-forensics",
+    "kind": "lineage"
+  },
+  {
+    "from": "fo-early-labs",
+    "to": "fo-pollitt-model",
+    "kind": "lineage"
+  },
+  {
+    "from": "fo-early-labs",
+    "to": "fo-evidence-integrity",
+    "kind": "lineage"
+  },
+  {
+    "from": "magic-numbers",
+    "to": "file-cmd",
+    "kind": "lineage"
+  },
+  {
+    "from": "file-cmd",
+    "to": "libmagic",
+    "kind": "lineage"
+  },
+  {
+    "from": "magic-numbers",
+    "to": "signature-tables",
+    "kind": "lineage"
+  },
+  {
+    "from": "magic-numbers",
+    "to": "format-confusion",
+    "kind": "lineage"
+  },
+  {
+    "from": "strings-cmd",
+    "to": "strings-unicode-obfuscated",
+    "kind": "lineage"
+  },
+  {
+    "from": "libmagic",
+    "to": "binwalk",
+    "kind": "lineage"
+  },
+  {
+    "from": "magic-numbers",
+    "to": "header-footer-carving",
+    "kind": "lineage"
+  },
+  {
+    "from": "dd-imaging",
+    "to": "header-footer-carving",
+    "kind": "lineage"
+  },
+  {
+    "from": "header-footer-carving",
+    "to": "foremost",
+    "kind": "lineage"
+  },
+  {
+    "from": "foremost",
+    "to": "scalpel",
+    "kind": "lineage"
+  },
+  {
+    "from": "header-footer-carving",
+    "to": "photorec",
+    "kind": "lineage"
+  },
+  {
+    "from": "header-footer-carving",
+    "to": "fragment-carving",
+    "kind": "lineage"
+  },
+  {
+    "from": "exif",
+    "to": "exif-gps",
+    "kind": "lineage"
+  },
+  {
+    "from": "exif",
+    "to": "exif-makernotes",
+    "kind": "lineage"
+  },
+  {
+    "from": "exif",
+    "to": "exiftool",
+    "kind": "lineage"
+  },
+  {
+    "from": "fo-evidence-integrity",
+    "to": "dd-imaging",
+    "kind": "related",
+    "why": "Hashing and chain of custody prove that a disk image matches the original it was copied from."
+  },
+  {
+    "from": "dd-imaging",
+    "to": "dcfldd",
+    "kind": "lineage"
+  },
+  {
+    "from": "dd-imaging",
+    "to": "tct",
+    "kind": "lineage"
+  },
+  {
+    "from": "tct",
+    "to": "sleuthkit",
+    "kind": "lineage"
+  },
+  {
+    "from": "ntfs",
+    "to": "ntfs-mft",
+    "kind": "lineage"
+  },
+  {
+    "from": "ntfs",
+    "to": "ntfs-ads",
+    "kind": "lineage"
+  },
+  {
+    "from": "ntfs",
+    "to": "ntfs-journals",
+    "kind": "lineage"
+  },
+  {
+    "from": "tct",
+    "to": "timeline-analysis",
+    "kind": "lineage"
+  },
+  {
+    "from": "timeline-analysis",
+    "to": "log2timeline",
+    "kind": "lineage"
+  },
+  {
+    "from": "log2timeline",
+    "to": "plaso",
+    "kind": "lineage"
+  },
+  {
+    "from": "strings-cmd",
+    "to": "memory-strings-era",
+    "kind": "lineage"
+  },
+  {
+    "from": "memory-strings-era",
+    "to": "dfrws-memory-challenge",
+    "kind": "lineage"
+  },
+  {
+    "from": "dfrws-memory-challenge",
+    "to": "fatkit",
+    "kind": "lineage"
+  },
+  {
+    "from": "fatkit",
+    "to": "volatility",
+    "kind": "lineage"
+  },
+  {
+    "from": "volatility",
+    "to": "volatility3",
+    "kind": "lineage"
+  },
+  {
+    "from": "volatility",
+    "to": "rekall-memory-acq",
+    "kind": "lineage"
+  },
+  {
+    "from": "tcpdump-pcap",
+    "to": "wireshark",
+    "kind": "lineage"
+  },
+  {
+    "from": "tcpdump-pcap",
+    "to": "zeek",
+    "kind": "lineage"
+  },
+  {
+    "from": "wireshark",
+    "to": "pcap-file-extraction",
+    "kind": "lineage"
+  },
+  {
+    "from": "header-footer-carving",
+    "to": "pcap-file-extraction",
+    "kind": "related",
+    "why": "Both recover files from raw bytes: carving cuts between known signatures, and pcap extraction carves files from captured traffic."
+  },
+  {
+    "from": "wireshark",
+    "to": "usb-capture",
+    "kind": "lineage"
+  },
+  {
+    "from": "windows-registry",
+    "to": "regripper",
+    "kind": "lineage"
+  },
+  {
+    "from": "windows-registry",
+    "to": "event-logs",
+    "kind": "lineage"
+  },
+  {
+    "from": "windows-registry",
+    "to": "execution-artefacts",
+    "kind": "lineage"
+  },
+  {
+    "from": "dd-imaging",
+    "to": "mobile-extraction",
+    "kind": "lineage"
+  },
+  {
+    "from": "deleted-recovery",
+    "to": "sqlite-artefacts",
+    "kind": "lineage"
+  },
+  {
+    "from": "mobile-extraction",
+    "to": "backup-analysis",
+    "kind": "lineage"
+  },
+  {
+    "from": "zip-known-plaintext",
+    "to": "bkcrack",
+    "kind": "lineage"
+  },
+  {
+    "from": "ole-office",
+    "to": "macro-analysis",
+    "kind": "lineage"
+  },
+  {
+    "from": "steganalysis",
+    "to": "double-jpeg",
+    "kind": "lineage"
+  },
+  {
+    "from": "image-forensics",
+    "to": "copy-move",
+    "kind": "lineage"
+  },
+  {
+    "from": "prnu",
+    "to": "synthetic-image-detection",
+    "kind": "lineage"
+  },
+  {
+    "from": "spectrogram",
+    "to": "enf",
+    "kind": "lineage"
+  },
+  {
+    "from": "spectrogram",
+    "to": "audio-edit-detection",
+    "kind": "lineage"
+  },
+  {
+    "from": "exif-metadata",
+    "to": "exif",
+    "kind": "related",
+    "why": "Same technique used by OSINT researchers and forensic examiners; forensics adds integrity and tamper analysis."
+  },
+  {
+    "from": "error-level-analysis",
+    "to": "ela",
+    "kind": "related",
+    "why": "Image forensic heuristic by Krawetz, used by verifiers."
+  },
+  {
+    "from": "ai-image-detection",
+    "to": "synthetic-image-detection",
+    "kind": "related",
+    "why": "Synthetic media detection spans both."
+  },
+  {
+    "from": "hash-and-timestamp",
+    "to": "fo-evidence-integrity",
+    "kind": "related",
+    "why": "Same practice."
+  },
+  {
+    "from": "chain-of-custody-protocol",
+    "to": "fo-evidence-integrity",
+    "kind": "related",
+    "why": "Open source evidence adapts forensic chain-of-custody."
+  },
+  {
+    "from": "breach-lookup",
+    "to": "breach-leak-research",
+    "kind": "related",
+    "why": "Likely shared with the technology half of OSINT."
+  },
+  {
+    "from": "link-analysis",
+    "to": "automation-link-analysis",
+    "kind": "related",
+    "why": "Same graph tools."
+  },
+  {
+    "from": "reverse-image-search",
+    "to": "steganalysis",
+    "kind": "related",
+    "why": "Finding the unmodified original lets a CTF player diff it against a suspect image for hidden data."
+  },
+  {
+    "from": "exif-metadata",
+    "to": "im-metadata",
+    "kind": "related",
+    "why": "Metadata fields can carry hidden payloads in CTF images."
+  },
+  {
+    "from": "geotagged-social-search",
+    "to": "mobile",
+    "kind": "related",
+    "why": "Both rely on location data, from different sources."
+  },
+  {
+    "from": "sock-puppet",
+    "to": "tor-onion-services",
+    "kind": "related",
+    "why": "Opsec practice shared across OSINT."
+  },
+  {
+    "from": "doc-metadata-harvesting",
+    "to": "doc-metadata",
+    "kind": "related",
+    "why": "Author, revision and path data in office and PDF files are used in both OSINT harvesting and forensic examination."
+  },
+  {
+    "from": "doc-metadata-harvesting",
+    "to": "im-metadata",
+    "kind": "related",
+    "why": "Metadata fields are also a place to hide data; same fields, different intent."
+  },
+  {
+    "from": "wayback-machine",
+    "to": "evidence-preservation",
+    "kind": "related",
+    "why": "Archived captures serve as evidence of past page state."
+  },
+  {
+    "from": "passive-dns",
+    "to": "network-forensics",
+    "kind": "related",
+    "why": "Passive DNS is used in incident response to trace malicious infrastructure."
+  },
+  {
+    "from": "breach-leak-research",
+    "to": "wordlists-rainbow",
+    "kind": "related",
+    "why": "Breach data is both OSINT input and subject of breach forensics."
+  },
+  {
+    "from": "tor-onion-services",
+    "to": "network-privacy",
+    "kind": "related",
+    "why": "Researching onion services links to traffic and artifact analysis."
+  },
+  {
+    "from": "word-metadata-dossier",
+    "to": "doc-metadata",
+    "kind": "related",
+    "why": "Landmark case of editing history revealing provenance."
+  },
+  {
+    "from": "im-metadata",
+    "to": "exif",
+    "kind": "related",
+    "why": "EXIF, XMP and comment inspection is a core forensic step."
+  },
+  {
+    "from": "im-container",
+    "to": "header-footer-carving",
+    "kind": "related",
+    "why": "Trailing data after EOI or IEND is found with magic-byte checks and carving."
+  },
+  {
+    "from": "fl-filesystem",
+    "to": "ntfs-ads",
+    "kind": "related",
+    "why": "Same storage structures examined from the examiner's side."
+  },
+  {
+    "from": "fl-polyglot",
+    "to": "format-confusion",
+    "kind": "related",
+    "why": "Polyglots defeat naive type detection."
+  },
+  {
+    "from": "fl-pdf-office",
+    "to": "pdf-analysis",
+    "kind": "related",
+    "why": "Incremental updates, hidden objects and macros are routine malware and leak forensics."
+  },
+  {
+    "from": "wm-printer",
+    "to": "doc-forensics",
+    "kind": "related",
+    "why": "Decoding tracking dots identified a printer and time of printing (Reality Winner case, 2017)."
+  },
+  {
+    "from": "au-spectrogram",
+    "to": "spectrogram",
+    "kind": "related",
+    "why": "Spectrogram inspection is a standard first look at an unknown audio file."
+  },
+  {
+    "from": "nw-header",
+    "to": "network-forensics",
+    "kind": "related",
+    "why": "Detection of header and timing channels is done on pcaps."
+  },
+  {
+    "from": "sa-chi2",
+    "to": "image-forensics",
+    "kind": "related",
+    "why": "Steganalysis and image forensics share residual and histogram statistics."
+  },
+  {
+    "from": "sa-cnn",
+    "to": "synthetic-image-detection",
+    "kind": "related",
+    "why": "Same network families and noise-residual preprocessing."
+  },
+  {
+    "from": "exif-gps",
+    "to": "geolocation",
+    "kind": "related",
+    "why": "GPS and camera metadata are the main bridge from forensics to OSINT image geolocation."
+  },
+  {
+    "from": "double-jpeg",
+    "to": "steganalysis",
+    "kind": "related",
+    "why": "Fridrich's lab produced both JPEG double-compression forensics and JPEG steganalysis; shared statistical techniques."
+  },
+  {
+    "from": "entropy-analysis",
+    "to": "steganalysis",
+    "kind": "related",
+    "why": "High-entropy regions flag hidden or encrypted data."
+  },
+  {
+    "from": "binwalk",
+    "to": "im-container",
+    "kind": "related",
+    "why": "Embedded-file scanning finds stego payloads appended to images."
+  },
+  {
+    "from": "wordlists-rainbow",
+    "to": "breach-dumps",
+    "kind": "related",
+    "why": "Wordlists draw on leaked-password corpora; both fields use breach data."
+  },
+  {
+    "from": "pcap-file-extraction",
+    "to": "covert-channels",
+    "kind": "related",
+    "why": "Packet captures can hide data in headers or timing; same extraction skills."
+  },
+  {
+    "from": "usb-capture",
+    "to": "covert-channels",
+    "kind": "related",
+    "why": "USB HID captures often hide keystroke or device data; technique crosses into hardware challenges."
+  },
+  {
+    "from": "web-archiving",
+    "to": "wayback-machine",
+    "kind": "related",
+    "why": "The same archive: here as a way to keep evidence, there as a place to search."
+  },
+  {
+    "from": "exiftool",
+    "to": "doc-metadata-harvesting",
+    "kind": "related",
+    "why": "ExifTool reads the fields that metadata harvesting collects."
+  },
+  {
+    "from": "exiftool",
+    "to": "metagoofil",
+    "kind": "related",
+    "why": "Both read metadata from documents, and the paper lists them side by side as extraction tools."
+  },
+  {
+    "from": "zoomeye-fofa",
+    "to": "tls-fingerprints",
+    "kind": "related",
+    "why": "The JARM page lists Shodan, Censys and others as having added JARM support."
+  },
+  {
+    "from": "doxing",
+    "to": "crowd-identification",
+    "kind": "related",
+    "why": "Both end in naming a person publicly, and Reddit's rule against doxing was brought in because of crowd identifications that went wrong."
+  },
+  {
+    "from": "non-western-platform-research",
+    "to": "mh17-buk-geolocation",
+    "kind": "related",
+    "why": "VK posts claiming a plane shoot-down on 17 July 2014 were part of the social media evidence in the MH17 case."
+  },
+  {
+    "from": "network-privacy",
+    "to": "osint-ethics-law",
+    "kind": "related",
+    "why": "The Berkeley Protocol sets out safety and security measures for online researchers as well as ethical ones."
+  },
+  {
+    "from": "reverse-image-search",
+    "to": "google-search-by-image",
+    "kind": "lineage"
+  },
+  {
+    "from": "other-visual-search",
+    "to": "face-search",
+    "kind": "related",
+    "why": "Baidu offered whole-web face search by image in December 2012, five years before PimEyes."
+  },
+  {
+    "from": "image-forensics",
+    "to": "ai-image-detection",
+    "kind": "lineage"
+  },
+  {
+    "from": "web-archiving",
+    "to": "warc-format",
+    "kind": "related",
+    "why": "The Wayback Machine's crawls were stored in ARC files, and WARC is the standard revision of that format."
+  },
+  {
+    "from": "investigation-capture-tools",
+    "to": "hash-and-timestamp",
+    "kind": "related",
+    "why": "Maltego describes Hunchly as recording every URL, timestamp and cryptographic hash it captures."
+  },
+  {
+    "from": "historical-imagery",
+    "to": "satellite-date-bracketing",
+    "kind": "related",
+    "why": "Google Earth's 2009 time slider of historical imagery is the archive that scene dating by dated overhead images relies on."
+  },
+  {
+    "from": "conflict-footage-verification",
+    "to": "landmark-feature-matching",
+    "kind": "lineage"
+  },
+  {
+    "from": "records-research",
+    "to": "sanctions-lists",
+    "kind": "lineage"
+  },
+  {
+    "from": "satellite-imagery",
+    "to": "street-level-imagery",
+    "kind": "related",
+    "why": "Both are Google mapping imagery layers, though one did not grow from the other."
+  },
+  {
+    "from": "th-covert-channel",
+    "to": "th-prisoners",
+    "kind": "related",
+    "why": "Subliminal channels are covert channels hidden in authentication, as Simmons' 1998 abstract describes them."
+  },
+  {
+    "from": "th-info-theoretic",
+    "to": "th-sqrt-law",
+    "kind": "related",
+    "why": "One of Ker's square root theorems defines security by total relative entropy between covers and stego objects."
+  },
+  {
+    "from": "im-f5",
+    "to": "im-steghide",
+    "kind": "related",
+    "why": "The paper on Steghide's method cites Westfeld's F5 paper in its references."
+  },
+  {
+    "from": "im-model-based",
+    "to": "im-steghide",
+    "kind": "related",
+    "why": "The paper on Steghide's method cites Sallee's model-based steganography in its references."
+  },
+  {
+    "from": "sa-rich",
+    "to": "im-hugo",
+    "kind": "related",
+    "why": "HUGO defines its distortion as a weighted difference of extended steganalysis feature vectors, the SPAM model."
+  },
+  {
+    "from": "sa-chi2",
+    "to": "im-f5",
+    "kind": "lineage"
+  },
+  {
+    "from": "sa-chi2",
+    "to": "im-outguess",
+    "kind": "lineage"
+  },
+  {
+    "from": "sa-cnn",
+    "to": "ai-baluja",
+    "kind": "related",
+    "why": "Baluja cites early CNN steganalysis as motivation and trains his own steganalysis networks to test how detectable his containers are."
+  },
+  {
+    "from": "fo-pollitt-model",
+    "to": "fo-dfrws-roadmap",
+    "kind": "related",
+    "why": "Both are early process models for digital evidence, but no source read shows one built on the other."
+  },
+  {
+    "from": "fo-dfrws-roadmap",
+    "to": "fo-nist-800-86",
+    "kind": "related",
+    "why": "Both are process models for digital forensic work from the 2000s, with NIST's written for IT incident response."
+  },
+  {
+    "from": "fragment-carving",
+    "to": "dfrws-carving-challenge",
+    "kind": "related",
+    "why": "Garfinkel used the 2006 challenge, whose files were split into two or three fragments, to test his fragment carving methods."
+  },
+  {
+    "from": "carving",
+    "to": "binwalk",
+    "kind": "related",
+    "why": "Both find files embedded in a larger blob, but no page read shows binwalk was built from carving tools."
+  },
+  {
+    "from": "audio-edit-detection",
+    "to": "enf",
+    "kind": "related",
+    "why": "The 1974 Watergate panel already used breaks in mains hum phase to find stops and restarts."
+  },
+  {
+    "from": "exif",
+    "to": "xmp-iptc",
+    "kind": "related",
+    "why": "The three standards describe overlapping fields of the same picture files."
+  },
+  {
+    "from": "exif",
+    "to": "doc-metadata",
+    "kind": "related",
+    "why": "Both leak authorship and device traces from inside the file."
+  },
+  {
+    "from": "double-jpeg",
+    "to": "ela",
+    "kind": "related",
+    "why": "Both exploit traces left by repeated JPEG compression, but the white paper cites no double compression work."
+  },
+  {
+    "from": "image-forensics",
+    "to": "prnu",
+    "kind": "lineage"
+  },
+  {
+    "from": "dd-imaging",
+    "to": "encase-e01",
+    "kind": "related",
+    "why": "Both make bit-for-bit images of media, and E01 stores such an image with checksums."
+  },
+  {
+    "from": "tct",
+    "to": "deleted-recovery",
+    "kind": "related",
+    "why": "TCT's unrm and lazarus tools recover deleted files."
+  },
+  {
+    "from": "sleuthkit",
+    "to": "log2timeline",
+    "kind": "related",
+    "why": "log2timeline writes body files for the Sleuth Kit's mactime to turn into timelines."
+  },
+  {
+    "from": "tcpdump-pcap",
+    "to": "usb-capture",
+    "kind": "related",
+    "why": "Wireshark's Linux USB capture needs libpcap 1.0.0 or later and reads usbmon, which the kernel documents as the USB analogue of a packet socket."
+  },
+  {
+    "from": "sqlite-artefacts",
+    "to": "browser-artefacts",
+    "kind": "related",
+    "why": "Firefox 3 keeps history and bookmarks in a SQLite file."
+  },
+  {
+    "from": "john",
+    "to": "hashcat",
+    "kind": "related",
+    "why": "Both are rule-based offline crackers, and hashcat's author names John the Ripper as a tool that already supported rule-based attacks."
+  },
+  {
+    "from": "network-privacy",
+    "to": "nw-netstego",
+    "kind": "related",
+    "why": "StegoTorus hides Tor traffic inside a cover protocol such as HTTP, so Tor tooling includes a research case of network steganography."
+  },
+  {
+    "from": "ugc-verification-practice",
+    "to": "exif",
+    "kind": "related",
+    "why": "The verification workflow for eyewitness photos includes reading the EXIF block for camera model and timestamp, while warning that social platforms strip most of it."
+  },
+  {
+    "from": "metagoofil",
+    "to": "doc-metadata",
+    "kind": "related",
+    "why": "FOCA downloads public documents and extracts the authors, paths and printers hidden in their metadata, which is the document metadata that forensic examiners study."
+  },
+  {
+    "from": "tls-fingerprints",
+    "to": "zeek",
+    "kind": "related",
+    "why": "The JA3 project includes JA3 and JA3S scripts for Zeek, so TLS fingerprints of clients and servers can be produced inside Zeek."
+  },
+  {
+    "from": "secret-scanners",
+    "to": "entropy-analysis",
+    "kind": "related",
+    "why": "Secret scanners such as truffleHog search for high entropy strings, and entropy measurement is also how forensic examiners spot packed or encrypted data."
+  },
+  {
+    "from": "provenance-standards",
+    "to": "xmp-iptc",
+    "kind": "related",
+    "why": "When a C2PA manifest is stored outside an image, its location can be recorded in the image's XMP metadata, so signed provenance links to a block examiners already read."
+  },
+  {
+    "from": "sa-calibration",
+    "to": "double-jpeg",
+    "kind": "lineage"
+  },
+  {
+    "from": "sa-rich",
+    "to": "image-forensics",
+    "kind": "related",
+    "why": "A steganalysis rich model filter supplies the noise stream in a CVPR 2018 network that finds tampered image regions, so steganalysis features are reused for manipulation detection."
+  },
+  {
+    "from": "im-container",
+    "to": "format-confusion",
+    "kind": "related",
+    "why": "Bytes hidden after an image end marker are the appended data that forensic format analysis also looks for."
+  },
+  {
+    "from": "fl-filesystem",
+    "to": "deleted-recovery",
+    "kind": "related",
+    "why": "Hiding data in slack space and deleted entries uses the very residue that deleted file recovery examines."
+  },
+  {
+    "from": "fl-pdf-office",
+    "to": "ole-office",
+    "kind": "related",
+    "why": "Macros and embedded files used to hide content in Office documents are the same internals that OLE and OOXML analysis examines."
+  },
+  {
+    "from": "fl-zip",
+    "to": "binwalk",
+    "kind": "related",
+    "why": "Archives prepended or appended to other files are embedded content of the kind binwalk finds by signature and extracts."
+  },
+  {
+    "from": "im-metadata",
+    "to": "xmp-iptc",
+    "kind": "related",
+    "why": "Payloads stored in XMP and IPTC fields are held in the same metadata blocks that forensic metadata analysis reads."
+  },
+  {
+    "from": "im-metadata",
+    "to": "exiftool",
+    "kind": "related",
+    "why": "ExifTool can read and write the EXIF, IPTC and XMP fields that metadata steganography uses to carry payloads."
+  },
+  {
+    "from": "media-monitoring",
+    "to": "bbc-monitoring",
+    "kind": "related",
+    "why": "BBC Monitoring listened to and transcribed foreign radio for the UK government: media monitoring run as a national service."
+  },
+  {
+    "from": "media-monitoring",
+    "to": "fbms-fbis",
+    "kind": "related",
+    "why": "The Foreign Broadcast Monitoring Service monitored foreign broadcasts for the US government."
+  },
+  {
+    "from": "media-monitoring",
+    "to": "open-source-center",
+    "kind": "related",
+    "why": "The Open Source Center took over the Foreign Broadcast Information Service and its monitoring work in 2005."
+  },
+  {
+    "from": "commercially-available-info",
+    "to": "osint-ethics-law",
+    "kind": "related",
+    "why": "Buying data about people raises the privacy and civil liberties questions that the 2024 ODNI framework sets rules for."
+  },
+  {
+    "from": "provenance-standards",
+    "to": "watermark",
+    "kind": "related",
+    "why": "C2PA can use an invisible watermark embedded in the content as a soft binding, so a stripped provenance record can be found again from the media itself."
+  },
+  {
+    "from": "image",
+    "to": "exiftool",
+    "kind": "counter",
+    "why": "Reads and edits the meta information stored in an image file, which is where metadata-field hiding puts its data."
+  },
+  {
+    "from": "image",
+    "to": "binwalk",
+    "kind": "counter",
+    "why": "Identifies and extracts files and data embedded inside other files, which exposes data packed behind or inside an image container."
+  },
+  {
+    "from": "im-lsb",
+    "to": "sa-chi2",
+    "kind": "counter",
+    "why": "Overwriting least significant bits turns values into each other that differ only in that bit, so the chi-square test can compare the observed frequencies with those expected after embedding."
+  },
+  {
+    "from": "im-lsb",
+    "to": "sa-rs",
+    "kind": "counter",
+    "why": "A later paper says the RS attack can detect LSB steganography even at bit rates as low as 0.03."
+  },
+  {
+    "from": "im-lsb",
+    "to": "zsteg",
+    "kind": "counter",
+    "why": "zsteg reads chosen channels, bit counts and pixel orders of a PNG or BMP and prints any text or file it finds in the least significant bits."
+  },
+  {
+    "from": "im-lsb-tools",
+    "to": "sa-chi2",
+    "kind": "counter",
+    "why": "Westfeld and Pfitzmann present visual and chi-square attacks on EzStego, Jsteg, Steganos and S-Tools, because these tools treat least significant bits as noise."
+  },
+  {
+    "from": "im-lsb-matching",
+    "to": "sa-rich",
+    "kind": "counter",
+    "why": "The SPAM method models differences of adjacent pixels and is described as one of the most successful detectors of LSB matching, with a 0.167 error rate at 0.25 bits per pixel on the database used."
+  },
+  {
+    "from": "im-jsteg",
+    "to": "sa-chi2",
+    "kind": "counter",
+    "why": "Westfeld says the statistical attack reliably discovers Jsteg because overwriting bits makes the frequencies of paired coefficient values equal."
+  },
+  {
+    "from": "im-jsteg",
+    "to": "sa-stegdetect",
+    "kind": "counter",
+    "why": "Provos's news log records that stegdetect's accuracy for jsteg and jphide was improved in December 2001, so it scans JPEG files for Jsteg."
+  },
+  {
+    "from": "im-outguess",
+    "to": "sa-blockiness",
+    "kind": "counter",
+    "why": "Provos's news log records that Fridrich, Goljan and Hogea's attack on OutGuess could reliably detect images with content embedded by OutGuess (25 September 2002)."
+  },
+  {
+    "from": "im-outguess",
+    "to": "sa-stegdetect",
+    "kind": "counter",
+    "why": "Stegdetect's first release (2001-04-14) lists 'jsteg, jphide and outguess 0.13b' as detectable schemes."
+  },
+  {
+    "from": "im-f5",
+    "to": "sa-calibration",
+    "kind": "counter",
+    "why": "Fridrich, Goljan and Hogea estimate the cover histogram by decompressing, cropping by four pixels and recompressing, which detects F5 and estimates the message size."
+  },
+  {
+    "from": "im-f5",
+    "to": "sa-stegdetect",
+    "kind": "counter",
+    "why": "Provos's news log of 6 September 2004 records improved F5 detection in stegdetect, and the Musee write-up shows stegdetect flagging an image as F5."
+  },
+  {
+    "from": "im-steghide",
+    "to": "sa-rich",
+    "kind": "counter",
+    "why": "In a feature-based test on JPEGs the authors found Steghide, MBS and JPHS the most detectable of the schemes tested at 0.05 to 0.2 bits per non-zero coefficient."
+  },
+  {
+    "from": "im-model-based",
+    "to": "sa-rich",
+    "kind": "counter",
+    "why": "Fridrich's feature-based JPEG steganalyser was tested on MB1 and MB2 and found MB1 the more detectable, while detection of MB2 was not very reliable."
+  },
+  {
+    "from": "im-adaptive",
+    "to": "sa-rich",
+    "kind": "counter",
+    "why": "Filler and Fridrich measured the detectability of their Gibbs-construction embedding with a classifier on second-order SPAM features (the paper's detector). The test shows how detectable one construction is. It does not show that SPAM features defeat content-adaptive embedding in general."
+  },
+  {
+    "from": "im-container",
+    "to": "binwalk",
+    "kind": "counter",
+    "why": "It scans the whole file for known signatures, not just the first bytes, and so reports an archive sitting after the image's end."
+  },
+  {
+    "from": "im-container",
+    "to": "format-confusion",
+    "kind": "counter",
+    "why": "Appended second files are one of the known ways a file differs from the format its header claims."
+  },
+  {
+    "from": "im-container",
+    "to": "header-footer-carving",
+    "kind": "counter",
+    "why": "The known trailer of a format shows where the real file stops, so anything after it can be carved out."
+  },
+  {
+    "from": "im-container",
+    "to": "strings-cmd",
+    "kind": "counter",
+    "why": "It reads printable text from the whole file, so a plain-text flag appended after the end marker shows up, though a ZIP or other binary payload does not."
+  },
+  {
+    "from": "im-metadata",
+    "to": "exiftool",
+    "kind": "counter",
+    "why": "It reads the Exif, IPTC, XMP, MakerNote and comment fields where such a payload would sit."
+  },
+  {
+    "from": "im-metadata",
+    "to": "exif-makernotes",
+    "kind": "counter",
+    "why": "ExifTool decodes the MakerNote block of many cameras, so vendor-specific content in it can be listed and inspected."
+  },
+  {
+    "from": "im-metadata",
+    "to": "xmp-iptc",
+    "kind": "counter",
+    "why": "ExifTool lists IPTC and XMP among the formats it reads, which is how text stored in those blocks is listed."
+  },
+  {
+    "from": "im-metadata",
+    "to": "exif",
+    "kind": "counter",
+    "why": "Dumping the Exif block with ExifTool lists every tag, free-text ones included, so text stored there is read directly."
+  },
+  {
+    "from": "jphide-jpseek",
+    "to": "sa-stegdetect",
+    "kind": "counter",
+    "why": "Stegdetect runs statistical DCT analysis that covers jphide."
+  },
+  {
+    "from": "perturbed-quantization",
+    "to": "double-jpeg",
+    "kind": "counter",
+    "why": "PQ output is double-compressed by design, and Pevny and Fridrich's double-compression detectors were built to work on stego images as well as covers. The page does not name PQ itself."
+  },
+  {
+    "from": "perturbed-quantization",
+    "to": "sa-rich",
+    "kind": "counter",
+    "why": "A feature-based blind classifier detected the original non-adaptive PQ 'relatively accurately', and the paper says that using local texture in the selection rule 'may substantially increase' security against that classifier, though adaptive schemes also 'leak information about the location of embedding changes'."
+  },
+  {
+    "from": "ais-spoofing-dark-vessels",
+    "to": "sar-radar-imagery",
+    "kind": "counter",
+    "why": "Global Fishing Watch matches radar detections to AIS positions so vessels with no AIS match show up as dark."
+  },
+  {
+    "from": "ais-spoofing-dark-vessels",
+    "to": "open-satellite-data",
+    "kind": "counter",
+    "why": "Global Fishing Watch builds its radar detections from images taken by ESA's Sentinel-1 satellites and matches them to AIS to show which vessels are dark."
+  },
+  {
+    "from": "vi-frame",
+    "to": "zsteg",
+    "kind": "counter",
+    "why": "After frames are exported as lossless PNG files, zsteg and bit-plane tools can check them for hidden bits."
+  },
+  {
+    "from": "vi-container",
+    "to": "binwalk",
+    "kind": "counter",
+    "why": "Running binwalk on a video file can reveal a second file or archive inside it."
+  },
+  {
+    "from": "pastebin",
+    "to": "paste-monitoring",
+    "kind": "counter",
+    "why": "PastebinLeaks automatically identified stolen data posted on Pastebin, and Dump Monitor is a similar service."
+  },
+  {
+    "from": "pastebin",
+    "to": "breach-lookup",
+    "kind": "counter",
+    "why": "Have I Been Pwned follows reports of pastes, fetches them and makes the email addresses in them searchable."
+  },
+  {
+    "from": "github-secret-leaks",
+    "to": "secret-scanners",
+    "kind": "counter",
+    "why": "TruffleHog can enumerate deleted and hidden commits on a GitHub repository and scan them for secrets."
+  },
+  {
+    "from": "fl-zip",
+    "to": "binwalk",
+    "kind": "counter",
+    "why": "Binwalk can find and extract an archive embedded inside another file."
+  },
+  {
+    "from": "fl-pdf-office",
+    "to": "macro-analysis",
+    "kind": "counter",
+    "why": "olevba finds and extracts VBA macros embedded in Office documents."
+  },
+  {
+    "from": "au-spectrogram",
+    "to": "spectrogram",
+    "kind": "counter",
+    "why": "A flag drawn into the spectrogram of one stereo channel only shows once the track is switched from the waveform to the spectrogram view."
+  },
+  {
+    "from": "au-signals",
+    "to": "spectrogram",
+    "kind": "counter",
+    "why": "Morse code buried in an audio track becomes readable in a spectrogram view."
+  },
+  {
+    "from": "fl-pdf-office",
+    "to": "pdf-revision-recovery",
+    "kind": "counter",
+    "why": "PDFResurrect recovers the older versions that incremental updates leave inside a PDF."
+  },
+  {
+    "from": "vba-stomping",
+    "to": "vba-stomping-detection",
+    "kind": "counter",
+    "why": "Comparing the p-code mnemonics with the keywords in the VBA source shows where the two disagree, a check the oletools suite implements."
+  },
+  {
+    "from": "github-dorking",
+    "to": "secret-scanners",
+    "kind": "counter",
+    "why": "Secret scanners search Git history for hardcoded credentials and raise an alert so a leak can be fixed before it is exploited, and GitHub's own secret scanning is one such service."
+  },
+  {
+    "from": "google-dorks",
+    "to": "goopot",
+    "kind": "counter",
+    "why": "Google Hack Honeypot gives reconnaissance on attackers who use search engines as a hacking tool."
+  },
+  {
+    "from": "dork-databases",
+    "to": "goopot",
+    "kind": "counter",
+    "why": "Google Hack Honeypot builds its decoys from signatures in the Google Hacking Database, so it catches visitors who use those dorks."
+  },
+  {
+    "from": "breach-dumps",
+    "to": "breach-lookup",
+    "kind": "counter",
+    "why": "Have I Been Pwned loads the contents of combolists so that people can check whether their address appears in them."
+  },
+  {
+    "from": "exif-metadata",
+    "to": "exiftool",
+    "kind": "counter",
+    "why": "ExifTool's FAQ gives a command that deletes the metadata from JPEG images, keeping only the ICC colour profile."
+  },
+  {
+    "from": "whois",
+    "to": "rdap-gdpr",
+    "kind": "counter",
+    "why": "ICANN's temporary specification requires registrars and registry operators to treat registrant fields as redacted in domain name query responses unless the holder has consented to publication."
+  },
+  {
+    "from": "nmap",
+    "to": "snort-nids",
+    "kind": "counter",
+    "why": "Snort 3's port scan inspector detects TCP probes such as SYN scans and scans with unusual flag combinations like FIN, NULL and Xmas, which are scan types Nmap performs."
+  },
+  {
+    "from": "sock-puppet",
+    "to": "reverse-image-search",
+    "kind": "counter",
+    "why": "The course says a real person's photo on a persona is a mistake, because reverse image search will trace it back and expose the persona."
+  },
+  {
+    "from": "ezstego",
+    "to": "sa-chi2",
+    "kind": "counter",
+    "why": "EzStego v2.0b3 is one of the tools the 1999 visual and statistical attacks were shown to break."
+  },
+  {
+    "from": "s-tools",
+    "to": "sa-chi2",
+    "kind": "counter",
+    "why": "S-Tools v4.0 is one of the tools the 1999 visual and statistical attacks were shown to break."
+  },
+  {
+    "from": "fl-pdf-office",
+    "to": "pdfid",
+    "kind": "counter",
+    "why": "pdfid counts risky PDF keywords such as JavaScript and automatic actions, which flags PDFs that carry active content."
+  },
+  {
+    "from": "fl-pdf-office",
+    "to": "pdf-parser",
+    "kind": "counter",
+    "why": "pdf-parser lists the objects in a PDF, can show their data and search them, so odd or unreferenced objects can be examined."
+  },
+  {
+    "from": "fl-pdf-office",
+    "to": "olevba",
+    "kind": "counter",
+    "why": "olevba extracts VBA macros from OLE and OpenXML Office files, flags auto-executable and suspicious code and decodes obfuscated strings."
+  },
+  {
+    "from": "fl-filesystem",
+    "to": "secret-scanners",
+    "kind": "counter",
+    "why": "TruffleHog has an experimental command to list deleted and hidden commits in a GitHub repository and scan them for secrets."
+  },
+  {
+    "from": "nw-header",
+    "to": "wireshark",
+    "kind": "counter",
+    "why": "Filtering a capture in Wireshark lets an analyst read the hidden values straight from the header field."
+  },
+  {
+    "from": "format-confusion",
+    "to": "exiftool",
+    "kind": "counter",
+    "why": "On reading a PNG, ExifTool issues a minor warning when data follows the IEND chunk, so appended data is flagged."
+  },
+  {
+    "from": "im-container",
+    "to": "exiftool",
+    "kind": "counter",
+    "why": "On reading a PNG, ExifTool issues a minor warning when data follows the IEND chunk."
+  },
+  {
+    "from": "fl-filesystem",
+    "to": "ntfs-ads",
+    "kind": "counter",
+    "why": "The dir command with the /r option displays the alternate data streams of a file."
+  },
+  {
+    "from": "ntfs-ads",
+    "to": "execution-artefacts",
+    "kind": "counter",
+    "why": "PECmd, a Prefetch parser, has an --ads option that scans NTFS alternate data streams and reports prefetch data hidden inside them."
+  },
+  {
+    "from": "timestomping",
+    "to": "ntfs-mft",
+    "kind": "counter",
+    "why": "Both times sets sit in the Master File Table, and MITRE says defenders look for a mismatch between $SI and $FN, which double timestomping tries to hide."
+  },
+  {
+    "from": "hidden-processes",
+    "to": "volatility",
+    "kind": "counter",
+    "why": "Its psscan plugin scans memory for pool tags and so finds processes that pslist, which walks the active list, cannot see."
+  },
+  {
+    "from": "log-clearing-tampering",
+    "to": "event-logs",
+    "kind": "counter",
+    "why": "Clearing the Security log itself writes event 1102, and Microsoft advises monitoring for it and following it up."
+  },
+  {
+    "from": "log-clearing-tampering",
+    "to": "linux-logs",
+    "kind": "counter",
+    "why": "journald's Forward Secure Sealing for persistent journal files may be used to protect them from unnoticed alteration."
+  },
+  {
+    "from": "idn-homograph",
+    "to": "sa-confusables",
+    "kind": "counter",
+    "why": "The standard gives domain-name examples, such as a Cyrillic look-alike of a Latin label under .com, and says a browser may want to alert the user to possible spoofs."
+  },
+  {
+    "from": "vi-motion-vector",
+    "to": "sa-mv-local-optimality",
+    "kind": "counter",
+    "why": "Changing motion vectors breaks their local optimality, which these features measure, so the hiding shows up as non-optimal vectors."
+  },
+  {
+    "from": "online-content-source-analysis",
+    "to": "ugc-verification-practice",
+    "kind": "related",
+    "why": "Both ask whether an online item can be trusted: one grades the source and its provenance, the other runs eyewitness media through a verification workflow."
+  },
+  {
+    "from": "investigative-analysis-methods",
+    "to": "link-analysis",
+    "kind": "related",
+    "why": "Both map who is connected to whom: the Berkeley Protocol lists social network analysis among its analysis methods, and link analysis graphs entities and their links."
+  },
+  {
+    "from": "web-monitoring",
+    "to": "paste-monitoring",
+    "kind": "related",
+    "why": "Both watch a public source for new items: web monitoring covers pages, feeds and searches, and paste monitoring watches text-sharing sites for keywords."
+  },
+  {
+    "from": "web-monitoring",
+    "to": "ct-search-monitoring",
+    "kind": "related",
+    "why": "Both watch a changing public feed for new entries: web monitoring covers pages and domain lists, and certificate transparency monitoring watches new certificates."
+  },
+  {
+    "from": "search-alerts",
+    "to": "tineye-alerts",
+    "kind": "related",
+    "why": "Both save a query and report new matches later: search alerts do it for text, and TinEye Alerts do it for an image."
+  },
+  {
+    "from": "deleted-content-tracking",
+    "to": "takedown-notice-databases",
+    "kind": "related",
+    "why": "Both deal with content that leaves the web: deletion tracking captures it before it goes, and takedown databases show who asked for removal."
+  },
+  {
+    "from": "threat-intel-lookups",
+    "to": "paste-monitoring",
+    "kind": "related",
+    "why": "Both turn public sources into warnings: threat intelligence collects indicators and reports, and paste monitoring catches leaked text as it appears."
+  },
+  {
+    "from": "indicator-enrichment",
+    "to": "passive-dns",
+    "kind": "related",
+    "why": "Enrichment often asks what an address or domain resolved to before, which passive DNS records answer."
+  },
+  {
+    "from": "indicator-enrichment",
+    "to": "tls-fingerprints",
+    "kind": "related",
+    "why": "Both link one hostile server to others: enrichment follows shared indicators, and TLS fingerprints group servers by handshake."
+  },
+  {
+    "from": "ransomware-leak-tracking",
+    "to": "dark-web-research",
+    "kind": "related",
+    "why": "Ransomware leak sites sit on the dark web, and tracking through public reports lets researchers follow them without visiting."
+  },
+  {
+    "from": "ransomware-leak-tracking",
+    "to": "breach-leak-research",
+    "kind": "related",
+    "why": "Both deal with stolen data that is later published: leak tracking follows the claims, and breach research uses the published data."
+  },
+  {
+    "from": "vulnerability-intelligence",
+    "to": "dork-databases",
+    "kind": "related",
+    "why": "Both draw on public exploit knowledge: vulnerability intelligence tracks flaws and exploitation, and the Exploit-DB archive hosts exploits and dorks."
+  },
+  {
+    "from": "security-advisory-monitoring",
+    "to": "feed-monitoring",
+    "kind": "related",
+    "why": "Advisories are mostly followed through feeds and alerts, so the same subscription methods apply."
+  },
+  {
+    "from": "security-advisory-monitoring",
+    "to": "web-monitoring",
+    "kind": "related",
+    "why": "Both are about watching published sources for new items, here official security bulletins."
+  },
+  {
+    "from": "yara-rule-search",
+    "to": "pastehunter",
+    "kind": "related",
+    "why": "PasteHunter checks each paste against YARA rules, so the pattern language is the same."
+  },
+  {
+    "from": "ip-reputation-lookup",
+    "to": "rir-asn-bgp",
+    "kind": "related",
+    "why": "A reputation report is read together with who holds the address range and which network announces it."
+  },
+  {
+    "from": "tor-exit-node-list",
+    "to": "tor-onion-services",
+    "kind": "related",
+    "why": "Both concern the Tor network: exit lists identify where its traffic leaves, onion services are sites inside it."
+  },
+  {
+    "from": "threat-intel-sharing",
+    "to": "indicator-enrichment",
+    "kind": "related",
+    "why": "Enrichment reads indicators that other parties have shared, and sharing formats are how those indicators travel."
+  },
+  {
+    "from": "exploit-database-search",
+    "to": "dork-databases",
+    "kind": "related",
+    "why": "Both come from the Exploit Database: one searches its archive of exploit code, the other is its list of dork queries."
+  },
+  {
+    "from": "cloud-exposure",
+    "to": "internet-scanning",
+    "kind": "related",
+    "why": "Many cloud exposures are found through the scanner indexes that internet-scanning describes."
+  },
+  {
+    "from": "cloud-storage-discovery",
+    "to": "dorking",
+    "kind": "related",
+    "why": "Public storage files are often found with search operators, which dorking describes."
+  },
+  {
+    "from": "cloud-ip-range-lookup",
+    "to": "rir-asn-bgp",
+    "kind": "related",
+    "why": "Provider range files answer the same question as registry and routing lookups: who holds this address."
+  },
+  {
+    "from": "cloud-host-attribution",
+    "to": "subdomain-enum",
+    "kind": "related",
+    "why": "Subdomain lists give the names whose aliases show which cloud services sit behind them."
+  },
+  {
+    "from": "cloud-storage-discovery",
+    "to": "ct-search-monitoring",
+    "kind": "related",
+    "why": "Certificate logs reveal hostnames that point at cloud storage or services."
+  },
+  {
+    "from": "exposed-cloud-service-search",
+    "to": "zoomeye-fofa",
+    "kind": "related",
+    "why": "Shodan is one of the scanner indexes used to see exposed services."
+  },
+  {
+    "from": "payment-identifiers",
+    "to": "crypto-tracing",
+    "kind": "related",
+    "why": "Bank and card identifiers sit beside crypto addresses in the same money-trail work, and a payment page often lists both."
+  },
+  {
+    "from": "crypto-address-formats",
+    "to": "block-explorers",
+    "kind": "related",
+    "why": "Knowing the chain from the address format tells you which explorer to open."
+  },
+  {
+    "from": "crypto-address-formats",
+    "to": "wallet-addresses-in-public-sources",
+    "kind": "related",
+    "why": "Addresses collected from public pages first have to be told apart by format."
+  },
+  {
+    "from": "iban-structure",
+    "to": "company-registries",
+    "kind": "related",
+    "why": "Company filings and invoices often publish the bank details that this record helps to read."
+  },
+  {
+    "from": "bic-swift-code-lookup",
+    "to": "ofac-sanctions-list-search",
+    "kind": "related",
+    "why": "Sanctions lists name banks by BIC, so reading a BIC links a bank to a listing."
+  },
+  {
+    "from": "synthetic-voice-detection",
+    "to": "ai-image-detection",
+    "kind": "related",
+    "why": "Both look for artefacts left by generated media, in voices and in pictures."
+  },
+  {
+    "from": "audio-geolocation-clues",
+    "to": "geolocation",
+    "kind": "related",
+    "why": "Sounds are a further set of clues beside the visual ones used to place a recording."
+  },
+  {
+    "from": "air-band-listening",
+    "to": "aircraft-tracking",
+    "kind": "related",
+    "why": "Air traffic control audio is heard alongside the aircraft that tracking shows."
+  },
+  {
+    "from": "marine-vhf-listening",
+    "to": "vessel-tracking",
+    "kind": "related",
+    "why": "Marine radio traffic is heard alongside the vessels that AIS shows."
+  },
+  {
+    "from": "radio-spectrum",
+    "to": "transport-tracking",
+    "kind": "related",
+    "why": "Radio listening adds spoken and signal context to aircraft and vessel tracking."
+  },
+  {
+    "from": "damage-assessment-from-imagery",
+    "to": "sar-radar-imagery",
+    "kind": "related",
+    "why": "Radar change detection is used to find damage through cloud and at night."
+  },
+  {
+    "from": "investigator-wellbeing",
+    "to": "osint-ethics-law",
+    "kind": "related",
+    "why": "Professional standards for digital open source work include care of the people doing it."
+  },
+  {
+    "from": "online-harassment-response",
+    "to": "doxing",
+    "kind": "related",
+    "why": "Harassment guides cover doxxing as one form of online abuse."
+  },
+  {
+    "from": "storage-hostname-dorking",
+    "to": "site-operator",
+    "kind": "related",
+    "why": "Storage hostname dorking is the site: operator pointed at one provider's storage domain, so it rests on the operator Google documents."
+  },
+  {
+    "from": "dorking",
+    "to": "google-operators",
+    "kind": "related",
+    "why": "Dorks are built from the field operators Google documents, which google-operators describes."
+  },
+  {
+    "from": "dorking",
+    "to": "search-operators",
+    "kind": "related",
+    "why": "Dorking rests on search operators in general, and each engine documents its own set."
+  },
+  {
+    "from": "dorking",
+    "to": "internet-scanning",
+    "kind": "related",
+    "why": "Dork-style queries are also run on the scanner indexes that internet-scanning describes, using filters in place of search operators."
+  },
+  {
+    "from": "breach-lookup",
+    "to": "breach-search-engines",
+    "kind": "related",
+    "why": "One is the email-pivot step, the other is the data it reads."
+  },
+  {
+    "from": "socmint",
+    "to": "web-search",
+    "kind": "related",
+    "why": "Search operators exist in both: platform operators here, engine operators there."
+  },
+  {
+    "from": "verification",
+    "to": "electrical-network-frequency-analysis",
+    "kind": "related",
+    "why": "Testing whether a recording is genuine is verification."
+  },
+  {
+    "from": "verification",
+    "to": "synthetic-voice-detection",
+    "kind": "related",
+    "why": "Testing whether a voice is synthetic is verification."
+  },
+  {
+    "from": "probate-records",
+    "to": "court-records",
+    "kind": "related",
+    "why": "Probate is a court record; the genealogy view and the legal view meet here."
+  },
+  {
+    "from": "genealogy-records",
+    "to": "records-research",
+    "kind": "related",
+    "why": "The two records families overlap at probate and archives."
+  },
+  {
+    "from": "conflict-event-monitoring",
+    "to": "damage-assessment-from-imagery",
+    "kind": "related",
+    "why": "The conflict family points to the imagery method it relies on."
+  },
+  {
+    "from": "declassified-recon-imagery",
+    "to": "historical-imagery",
+    "kind": "related",
+    "why": "Both show older imagery of a place."
+  },
+  {
+    "from": "notam-airspace-closures",
+    "to": "gpsjam-interference",
+    "kind": "related",
+    "why": "Both are aviation-derived risk signals."
+  },
+  {
+    "from": "acars-monitoring",
+    "to": "air-band-listening",
+    "kind": "related",
+    "why": "Both listen to aircraft radio."
+  },
+  {
+    "from": "satellite-date-bracketing",
+    "to": "multi-map-comparison",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "satellite-date-bracketing",
+    "to": "street-view-time-travel",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "satellite-date-bracketing",
+    "to": "street-detail-dating",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "historical-imagery",
+    "to": "multi-map-comparison",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "historical-imagery",
+    "to": "street-view-time-travel",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "historical-imagery",
+    "to": "street-detail-dating",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "multi-map-comparison",
+    "to": "street-view-time-travel",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "multi-map-comparison",
+    "to": "street-detail-dating",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "street-view-time-travel",
+    "to": "street-detail-dating",
+    "kind": "related",
+    "why": "Same question in a different family: what a place looked like and when."
+  },
+  {
+    "from": "tls-fingerprints",
+    "to": "favicon-hash-pivot",
+    "kind": "related",
+    "why": "Same move: hash a property of a server, then search scanners for the same hash."
+  },
+  {
+    "from": "dns",
+    "to": "dns-verification-record-footprinting",
+    "kind": "related",
+    "why": "Reading TXT records is DNS research."
+  },
+  {
+    "from": "interlock-network-mapping",
+    "to": "company-registries",
+    "kind": "related",
+    "why": "Its data comes from company registers."
+  },
+  {
+    "from": "interlock-network-mapping",
+    "to": "political-finance-filings",
+    "kind": "related",
+    "why": "Its data comes from political finance filings."
+  },
+  {
+    "from": "email-pivot",
+    "to": "commit-email-harvesting",
+    "kind": "related",
+    "why": "A source of email addresses used at the start of an email pivot."
+  },
+  {
+    "from": "tineye-alerts",
+    "to": "web-monitoring",
+    "kind": "related",
+    "why": "A paid service that watches for chosen images is monitoring work."
+  },
+  {
+    "from": "archived-capture-comparison",
+    "to": "web-archives",
+    "kind": "related",
+    "why": "It reads archives rather than monitoring pages."
+  },
+  {
+    "from": "new-domain-monitoring",
+    "to": "ct-search-monitoring",
+    "kind": "related",
+    "why": "Both find new hostnames."
+  },
+  {
+    "from": "ransomware-leak-tracking",
+    "to": "leaks-databases",
+    "kind": "related",
+    "why": "Leak publication is treated in two families."
+  },
+  {
+    "from": "ransomware-leak-tracking",
+    "to": "wikileaks",
+    "kind": "related",
+    "why": "Leak publication is treated in two families."
+  },
+  {
+    "from": "genetic-genealogy-ethics-and-policy",
+    "to": "osint-ethics-law",
+    "kind": "related",
+    "why": "Overlap in subject."
+  },
+  {
+    "from": "hibp-paste-search",
+    "to": "paste-monitoring",
+    "kind": "related",
+    "why": "One is a one-off look-up, the other watches new pastes."
+  },
+  {
+    "from": "platform-search-operators",
+    "to": "search-operators",
+    "kind": "related",
+    "why": "Search operators exist in two branches."
+  }
+]

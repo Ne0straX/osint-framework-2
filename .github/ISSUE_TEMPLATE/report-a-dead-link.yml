@@ -1,0 +1,59 @@
+name: Report a dead link
+description: A source link or a tool link that no longer goes where it should.
+title: "Dead link: "
+labels: ["dead link"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Links die all the time, and a report like this is the quickest way for one to get mended.
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Which framework is it in?
+      options:
+        - OSINT Framework 2.0
+        - Steganography Framework
+        - Forensics Framework
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry or tool?
+      description: The name as it reads on the page.
+    validations:
+      required: true
+  - type: input
+    id: broken-link
+    attributes:
+      label: The link that is broken
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: dropdown
+    id: what-happens
+    attributes:
+      label: What happens when you open it?
+      options:
+        - The page is not found
+        - The whole site is gone
+        - It goes to a different page
+        - It now asks for a login or a payment
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: working-link
+    attributes:
+      label: A link that works, if you know one
+      description: The same page at its new address, or an archived copy.
+      placeholder: "https://"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+    validations:
+      required: false

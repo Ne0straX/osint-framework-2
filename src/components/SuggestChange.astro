@@ -1,0 +1,10 @@
+---
+// One line that tells a reader how to suggest a change: in every panel, in Credits and on the Learn pages. In a panel
+// the script fills in the name of the entry shown (src/scripts/frameworkPanel.ts).
+import { suggestLinks } from '../lib/suggest';
+interface Props { class?: string; where: string; tools?: boolean }
+const { class: cls, where, tools = true } = Astro.props;
+const to = suggestLinks('', '', where);
+const out = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<p class:list={['fw-suggest', cls]} data-suggest><b>Suggest a fix or a change.</b> Spotted something wrong or missing? <a href={to.fact} data-to="fact" {...out}>Fix a fact</a>{tools ? ', ' : ' or '}<a href={to.link} data-to="link" {...out}>report a dead link</a>{tools && <> or <a href={to.tool} data-to="tool" {...out}>suggest a tool</a></>} on GitHub, or <Fragment set:html="<!--email_off-->" /><a href={to.email} data-to="email">send me an email</a><Fragment set:html="<!--/email_off-->" />.</p>

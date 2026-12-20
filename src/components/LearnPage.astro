@@ -1,0 +1,98 @@
+---
+// Learn OSINT: the training, CTFs, reading and papers to learn OSINT from. The front page
+// (/osint-framework-2/learn/) shows four cards, one per section; each opens its own page with that section's list, and
+// shows the first titles from it as a small branch drawn like the tree's (hollow leaf, filled "more inside"). On a
+// section page each item shows only its title until it is opened, one at a time (details sharing a name; no script).
+// The outside links are in src/data/osint-framework/learn.json; the tree's entries marked for Learn open in the framework.
+import Base from '../layouts/Base.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import MadeWith from './MadeWith.astro';
+import SuggestChange from './SuggestChange.astro';
+import '../styles/framework.css';
+import '../styles/learn.css';
+import { learnSections, learnMore, learnPeek, LEARN_HOME, LEARN_BLURB } from '../lib/learnPages';
+import { LEARN_FREE, LEARN_PAID, LEARN_PART } from '../lib/frameworkText';
+
+interface Props { section?: string }
+const { sections, total, osintPath } = learnSections();
+const here = sections.find((s) => s.slug === Astro.props.section);
+const price = (free: boolean | 'part') => (free === 'part' ? LEARN_PART : free ? LEARN_FREE : LEARN_PAID);
+/** the prices this section uses, each a filter above its list; an item with no price shows only under All */
+const prices = here ? [true, 'part' as const, false].filter((f) => here.items.some((i) => i.free === f)).map((f) => ({ word: price(f), id: price(f).toLowerCase(), count: here.items.filter((i) => i.free === f).length })) : [];
+const title = here ? `${here.title} · Learn OSINT` : 'Learn OSINT';
+const about = here ? `${here.title} to learn open source intelligence from, chosen by Neostrax.` : 'Training, CTFs, reading and papers to learn open source intelligence from, chosen by Neostrax.';
+---
+<Base title={`${title} · OSINT Framework 2.0`} description={about} bare>
+  <section class="fw lp" aria-labelledby="lp-title">
+    <div class="lp-bar">
+      {here
+        ? <a class="lp-back" href={LEARN_HOME}>&larr; Learn OSINT</a>
+        : <a class="lp-back" href={osintPath}>&larr; OSINT Framework</a>}
+      <ThemeToggle />
+    </div>
+    <div class="fw-head">
+      <h1 class="fw-title" id="lp-title">{here ? here.title : 'Learn OSINT'}</h1>
+      {here
+        ? <><nav class="fw-sisters lp-sections" aria-label="Learn sections">
+            {sections.map((s) => <a href={s.path} aria-current={s.slug === here.slug ? 'page' : undefined}>{s.title}</a>)}
+          </nav>
+          <p class="lp-lede">{LEARN_BLURB[here.kind]}</p></>
+        : <p class="lp-lede">{total} ways to learn open source intelligence: courses, CTFs, things to read and research papers.</p>}
+    </div>
+
+    {!here && (
+      <ul class="lp-cards">
+        {sections.map((s) => {
+          const peek = learnPeek(s.items);
+          const rest = s.items.length - peek.length;
+          return (
+            <li>
+              <a class="lp-card" href={s.path}>
+                <span class="lp-card-top">
+                  <span class="lp-card-title">{s.title}</span><span class="lp-count">{s.items.length}</span>
+                </span>
+                <span class="lp-card-blurb">{LEARN_BLURB[s.kind]}</span>
+                <span class="lp-peek" aria-hidden="true">
+                  {peek.map((r) => <span class="lp-leaf">{r.title}</span>)}
+                  {rest > 0 && <span class="lp-leaf is-more">{learnMore(rest)}</span>}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+
+    {here && prices.length > 1 && (
+      <fieldset class="lp-filter">
+        <legend class="sr-only">Show by price</legend>
+        {[{ word: 'All', id: 'all', count: here.items.length }, ...prices].map((f) => (
+          <label><input type="radio" name="price" value={f.id} checked={f.id === 'all'} autocomplete="off" /><span>{f.word} <span class="lp-filter-n">{f.count}</span></span></label>
+        ))}
+      </fieldset>
+    )}
+    {here && (
+      <ul class="lp-list lp-page-list">
+        {here.items.map((r) => (
+          <li data-price={r.free === undefined ? undefined : price(r.free).toLowerCase()}>
+            <details class="lp-item" name="learn">
+              <summary>
+                <span class="lp-title">{r.title}</span>
+              </summary>
+              <div class="lp-body">
+                {(r.by || r.free !== undefined) && <p class="lp-by">{r.by && <span>{r.by}</span>}{r.free !== undefined && <span class="lp-price">{price(r.free)}</span>}</p>}
+                <p class="lp-note">{r.note}</p>
+                {r.outside
+                  ? <a class="lp-go" href={r.href} target="_blank" rel="noopener noreferrer">Open its site</a>
+                  : <a class="lp-go" href={r.href}>Open in the framework</a>}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <SuggestChange class="lp-suggest" where={title} tools={false} />
+    <footer class="lp-foot"><MadeWith /></footer>
+  </section>
+</Base>

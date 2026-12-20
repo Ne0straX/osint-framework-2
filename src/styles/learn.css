@@ -1,0 +1,69 @@
+/* Learn OSINT (src/components/LearnPage.astro): four section cards, and a page per section whose items open one at a time. The head, the pills
+   and the colours are the framework's own (framework.css). */
+.lp{min-height:100dvh;display:flex;flex-direction:column}
+.lp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 0}
+.lp-back{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.lp-back:hover{color:var(--fg)}
+.lp-back:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.lp-back+.theme-btn:hover{border-color:var(--accent);background:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.lp-back+.theme-btn{transition:color .15s,border-color .15s,background .15s}}
+.lp .fw-head{padding:0 16px 6px}
+.lp-lede{max-width:62ch;text-align:center;text-wrap:balance;margin:4px auto 0;color:var(--muted);font-size:15px;line-height:1.55}
+.lp-cards{box-sizing:border-box;width:100%;max-width:1120px;margin:22px auto 0;padding:0 20px 32px;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.lp-card{box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--fw-edge);border-radius:14px;background:var(--surface);color:var(--fg);text-decoration:none;transition:border-color .15s}
+.lp-card:hover{border-color:var(--accent)}
+.lp-card:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.lp-card-top{display:flex;align-items:baseline;gap:8px}
+.lp-card-title{font-size:20px;font-weight:700;line-height:1.3}
+.lp-count{color:var(--muted);font-size:13px;font-weight:400}
+.lp-card-blurb{color:var(--muted);font-size:14px;line-height:1.5}
+/* the arrow says the card opens; it moves towards the section when the card is pointed at or focused */
+/* a look inside: the section's first titles as a branch drawn like the tree's. A hollow circle is one thing to read;
+   the filled one is a closed branch with more inside, as in the tree's key. Shown to the eye only (aria-hidden). */
+.lp-peek{display:flex;flex-direction:column;margin-top:4px;--lp-mid:calc(3px + .725em)}
+.lp-leaf{position:relative;display:block;padding:3px 0 3px 22px;color:var(--muted);font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.lp-leaf::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--fw-line)}
+.lp-leaf:first-child::before{top:var(--lp-mid)}
+.lp-leaf:last-child::before{bottom:auto;height:var(--lp-mid)}
+.lp-leaf:only-child::before{content:none}
+.lp-leaf::after{content:"";box-sizing:border-box;position:absolute;left:0;top:calc(var(--lp-mid) - 5.5px);width:11px;height:11px;border:1.5px solid var(--fw-stroke);border-radius:50%;background:var(--fw-leaf)}
+.lp-leaf.is-more{color:color-mix(in srgb,var(--fg) 84%,var(--bg));font-weight:600}
+.lp-leaf.is-more::after{background:var(--fw-branch)}
+.lp-sections{margin-top:6px;font-size:15px}
+.lp-list.lp-page-list{box-sizing:border-box;width:100%;max-width:760px;margin:18px auto 0;padding:0 20px 32px}
+.lp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lp-item{border:1px solid var(--fw-edge);border-radius:10px;background:var(--surface);transition:border-color .15s,background .15s}
+.lp-item:hover{border-color:var(--muted)}
+.lp-item[open]{border-color:var(--muted)}
+.lp-item summary{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;line-height:1.4}
+.lp-item summary::-webkit-details-marker{display:none}
+.lp-item summary:focus-visible{outline:2px solid var(--fg);outline-offset:-2px;border-radius:10px}
+.lp-title{flex:1;min-width:0;font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+/* the price filter above a section's list: radio buttons, so it works by keyboard and needs no script */
+.lp-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;padding:0 12px;border:0;min-width:0}
+.lp-filter label{position:relative;cursor:pointer}
+.lp-filter input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lp-filter label>span{display:block;padding:5px 12px;border:1px solid var(--fw-edge);border-radius:8px;color:var(--muted);font-size:13.5px;line-height:1.4}
+.lp-filter label:hover>span{border-color:var(--muted);color:var(--fg)}
+.lp-filter input:checked+span{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.lp-filter input:focus-visible+span{outline:2px solid var(--fg);outline-offset:2px}
+.lp-filter-n{margin-left:3px;font-size:12px;font-variant-numeric:tabular-nums}
+.lp:has(.lp-filter input[value=free]:checked) .lp-page-list>li:not([data-price=free]),
+.lp:has(.lp-filter input[value=freemium]:checked) .lp-page-list>li:not([data-price=freemium]),
+.lp:has(.lp-filter input[value=paid]:checked) .lp-page-list>li:not([data-price=paid]){display:none}
+.lp-body{padding:0 12px 12px}
+.lp-by{display:flex;justify-content:space-between;gap:16px;margin:0 0 4px;color:var(--muted);font-size:13px}
+.lp-price{flex:none;margin-left:auto}
+.lp-note{margin:0 0 10px;font-size:14px;line-height:1.55}
+.lp-go{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:8px;background:var(--steel);color:var(--space);font-size:13px;font-weight:600;text-decoration:none}
+.lp-go:hover{filter:brightness(1.08)}
+.lp-go:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.lp-suggest{box-sizing:border-box;max-width:62ch;margin:8px auto 0;padding:0 20px 16px;text-align:center}
+.lp-foot{margin-top:auto;padding:12px 20px;display:flex;justify-content:center}
+@media (max-width:1000px){.lp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:768px){
+  .lp .fw-title{font-size:30px}
+  .lp-cards{grid-template-columns:1fr;padding:0 12px 24px;gap:12px}
+  .lp-list.lp-page-list{padding:0 12px 24px}
+}
+@media (prefers-reduced-motion:reduce){.lp-item,.lp-card{transition:none}}

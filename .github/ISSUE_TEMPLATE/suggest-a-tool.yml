@@ -1,0 +1,91 @@
+name: Suggest a tool
+description: A tool that does one of the techniques in the OSINT tree and is not there yet.
+title: "Tool: "
+labels: ["tool suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sending a tool. Before you fill this in, please use Search on the page to check the tool is not there already.
+
+        Each tool sits under one technique: the one that is its main job. A tool is not listed twice.
+  - type: input
+    id: tool-name
+    attributes:
+      label: Name of the tool
+    validations:
+      required: true
+  - type: input
+    id: tool-link
+    attributes:
+      label: Link to the tool's own site
+      description: The maker's own page or repository, not a review or a list.
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: input
+    id: technique
+    attributes:
+      label: Which technique does it belong under?
+      description: The name as it reads in the tree, for example "Reverse image search". Pick the one that is the tool's main job.
+    validations:
+      required: true
+  - type: textarea
+    id: what-it-does
+    attributes:
+      label: What does it do?
+      description: Two or three plain sentences. What do you give it, and what do you get back?
+    validations:
+      required: true
+  - type: dropdown
+    id: price
+    attributes:
+      label: Price
+      options:
+        - Free
+        - Freemium
+        - Paid
+        - API key
+        - I am not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: form
+    attributes:
+      label: Form
+      options:
+        - Website
+        - Command line
+        - API
+        - Browser extension
+        - Desktop program
+        - I am not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: active
+    attributes:
+      label: Can it contact the person or company you are researching directly?
+      description: That is what the Active label means. The label is only added when this is confirmed, so say how you know in the box below.
+      options:
+        - "Yes"
+        - "No"
+        - I am not sure
+    validations:
+      required: true
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else I should know?
+      description: How you know the answers above, any limits you have run into, and whether you make or sell the tool.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I used Search on the page and the tool is not there yet.
+          required: true
+        - label: I have opened the link above and it goes to the tool's own site.
+          required: true

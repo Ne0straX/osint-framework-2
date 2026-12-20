@@ -1,0 +1,33 @@
+{
+  "name": "osint-framework-2",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OSINT Framework 2.0: a free, structured map of open source intelligence, for anyone.",
+  "author": "Neostrax",
+  "license": "MIT",
+  "homepage": "https://neostrax.com/osint-framework-2/",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "astro": "7.4.11",
+    "d3-force": "3.0.1",
+    "d3-hierarchy": "3.1.3",
+    "d3-selection": "3.0.1",
+    "d3-shape": "3.2.1",
+    "d3-transition": "3.0.2",
+    "d3-zoom": "3.0.1"
+  },
+  "devDependencies": {
+    "@types/d3-force": "3.0.10",
+    "@types/d3-hierarchy": "3.1.7",
+    "@types/d3-selection": "3.0.14",
+    "@types/d3-shape": "3.2.0",
+    "@types/d3-transition": "3.0.9",
+    "@types/d3-zoom": "3.0.9"
+  }
+}

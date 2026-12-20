@@ -1,0 +1,55 @@
+/* Neostrax palette. Lava, brick, redaction red
+   (the bar in the Neostrax avatar), papaya whip, deep space blue, steel blue. Font: Inter (SIL OFL, public/fonts). */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}
+/* Arial sized to Inter's own metrics (read with Capsize), so text does not move when Inter arrives. */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT");ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;size-adjust:107.119%}
+
+:root{
+  --lava:#780000;--brick:#c1121f;--redact:#960300;--whip:#fdf0d5;--space:#003049;--steel:#669bbc;
+  --bg:var(--whip);
+  --surface:color-mix(in srgb,#fff 55%,var(--whip));
+  --fg:var(--space);
+  --muted:color-mix(in srgb,var(--space) 78%,var(--whip));
+  --faint:color-mix(in srgb,var(--space) 70%,var(--whip));
+  --line:color-mix(in srgb,var(--space) 12%,var(--whip));
+  --accent:var(--brick);--accent-hover:var(--lava);--on-accent:var(--whip);
+  /* link text: red reads on cream; on navy it does not (2.7:1), so dark uses cream text under a red line */
+  --link:var(--accent);--link-hover:var(--accent-hover);
+  --cta:var(--brick);--cta-hover:var(--lava);--cta-rim:transparent;--bar:var(--redact);--on-bar:var(--whip);
+  --soft:color-mix(in srgb,var(--steel) 14%,var(--whip));
+  --shadow-ink:0,48,73;
+  --shade:.25;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:var(--space);
+  --surface:color-mix(in srgb,var(--steel) 9%,var(--space));
+  --fg:var(--whip);
+  --muted:color-mix(in srgb,var(--whip) 80%,var(--space));
+  --faint:color-mix(in srgb,var(--whip) 70%,var(--space));
+  --line:color-mix(in srgb,var(--whip) 12%,var(--space));
+  --accent:color-mix(in srgb,var(--brick) 85%,var(--whip));--accent-hover:var(--brick);
+  --link:var(--fg);--link-hover:var(--whip);
+  --cta:#a80f1c;--cta-hover:var(--brick);--cta-rim:#ff6a5c;--bar:var(--redact);--on-bar:var(--space);
+  --soft:color-mix(in srgb,var(--steel) 18%,var(--space));
+  --shadow-ink:0,14,22;
+  --shade:.8;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:var(--space);
+  --surface:color-mix(in srgb,var(--steel) 9%,var(--space));
+  --fg:var(--whip);
+  --muted:color-mix(in srgb,var(--whip) 80%,var(--space));
+  --faint:color-mix(in srgb,var(--whip) 70%,var(--space));
+  --line:color-mix(in srgb,var(--whip) 12%,var(--space));
+  --accent:color-mix(in srgb,var(--brick) 85%,var(--whip));--accent-hover:var(--brick);
+  --link:var(--fg);--link-hover:var(--whip);
+  --cta:#a80f1c;--cta-hover:var(--brick);--cta-rim:#ff6a5c;--bar:var(--redact);--on-bar:var(--space);
+  --soft:color-mix(in srgb,var(--steel) 18%,var(--space));
+  --shadow-ink:0,14,22;
+  --shade:.8;
+  color-scheme:dark;
+}

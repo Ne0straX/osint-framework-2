@@ -1,0 +1,55 @@
+name: Fix a fact
+description: Something on a page is wrong, out of date or missing its other side.
+title: "Fact: "
+labels: ["fact fix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. A fix needs a source I can open and read: the original paper, the maker's own documentation or an official record is best.
+
+        If good sources disagree, send both. The entry can then carry the Disputed label, which on the page means: "The sources disagree. Both accounts are given."
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Which framework is it in?
+      options:
+        - OSINT Framework 2.0
+        - Steganography Framework
+        - Forensics Framework
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry?
+      description: The name as it reads on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: says-now
+    attributes:
+      label: What does the page say now?
+      description: Copy the sentence or the line that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: should-say
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Your source
+      description: A link, and where in it to look (a page number, a section or a quote). One source a line.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I have opened the source myself and it says what I describe.
+          required: true

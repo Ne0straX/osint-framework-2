@@ -1,0 +1,521 @@
+/* OSINT Framework 2.0 (src/pages/osint-framework-2). The parts of the page and their order follow the OSINT
+   Framework's arf.css and panel.css (Copyright (c) 2017 Justin Nordine, MIT licence:
+   public/licences/osint-framework.txt), in this site's colours, type and sizes. Where the look leaves the
+   original it is to mend something a reader would trip on: names that overlap, a panel that hides the tree. */
+.fw{
+  --fw-stroke:var(--steel);
+  --fw-branch:color-mix(in srgb,var(--steel) 50%,var(--bg));
+  --fw-leaf:var(--bg);
+  --fw-line:color-mix(in srgb,var(--fg) 22%,var(--bg));
+  --fw-edge:color-mix(in srgb,var(--fg) 22%,var(--bg));
+  --fw-glass:color-mix(in srgb,var(--surface) 84%,transparent);
+  --fw-shadow:0 6px 24px rgba(var(--shadow-ink),.18);
+  /* the grey of a grey area (an entry or a tool that contacts the target directly): 5:1 or better on either ground */
+  --fw-grey:light-dark(#62676b,#a4a9ac);
+  position:relative;overflow:hidden;
+}
+
+/* the way home on the left, the title in the middle, the theme switch on the right */
+.fw-home{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+.fw-home:hover{color:var(--fg)}
+.fw-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:8px 16px;text-align:center}
+/* the three frameworks, side by side under the title: the one shown is marked */
+.fw-sisters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:14px}
+.fw-sisters a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.fw-sisters a:hover{color:var(--fg)}
+.fw-sisters a[aria-current=page]{color:var(--fg);border-bottom-color:var(--accent)}
+.fw-sisters a:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+.fw-title{font-size:40px;line-height:1.2}
+.fw-actions{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;gap:8px;align-items:center}
+
+/* the search box; its results hang under it, over the tree */
+.fw-search{position:relative;text-align:center;padding:8px 0 4px;z-index:6}
+.fw-q{width:400px;max-width:90vw;padding:8px 12px;font:inherit;font-size:14px;background:var(--surface);color:var(--fg);border:1px solid var(--fw-edge);border-radius:8px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fw-q::placeholder{color:var(--muted);opacity:1}
+.fw-q:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.fw-results{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;width:600px;max-width:90vw;max-height:400px;overflow-y:auto;text-align:left;background:var(--surface);border:1px solid var(--fw-edge);border-radius:10px;box-shadow:var(--fw-shadow)}
+.fw-result{padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4;cursor:pointer}
+.fw-result:last-child{border-bottom:0}
+.fw-result:hover,.fw-result:focus-visible{background:var(--soft)}
+.fw-result:focus-visible{outline-offset:-2px}
+.fw-result-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fw-result-name{font-weight:600}
+.fw-result .fw-pill{flex-shrink:0;padding:0 8px}
+.fw-result:hover .fw-pill,.fw-result:focus-visible .fw-pill{background:color-mix(in srgb,var(--fg) 14%,var(--surface))}
+.fw-result-path{color:var(--muted);font-size:12px;margin-top:2px}
+.fw-none{margin:0;padding:12px;color:var(--muted);text-align:center;font-size:13px}
+.fw-missing{margin:0;padding:10px 12px;color:var(--muted);text-align:center;font-size:13px}
+.fw-result+.fw-missing,[role=listbox]+.fw-missing{border-top:1px solid var(--line)}
+.fw-missing a{color:var(--link);text-underline-offset:3px}
+/* what the same search finds in the other two frameworks, under the box */
+.fw-also{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.fw-also a{color:var(--link);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.fw-also a:hover{color:var(--link-hover)}
+/* the two other ways in, under the search: the Pivot finder and the Library */
+.fw-start{margin:5px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.fw-also:not([hidden])+.fw-start{display:none}
+/* an open panel would cut the second half short; a phone has room for one line only */
+@media (min-width:769px){.fw.is-reading .fw-start-more{visibility:hidden}}
+@media (max-width:768px){.fw-start-more{display:none}}
+@media (max-width:360px){.fw-start{font-size:12px}}
+.fw-start a,.fw-onward a,.fw-hand a{color:var(--link);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.fw-start a:hover,.fw-onward a:hover,.fw-hand a:hover{color:var(--link-hover)}
+/* a tool of the library that is not in the tree, among the results */
+.fw-lib{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid var(--line);color:var(--fg);font-size:13px;font-weight:600;line-height:1.4;text-decoration:none}
+.fw-lib:hover,.fw-lib:focus-visible{background:var(--soft);color:var(--fg)}
+.fw-lib:focus-visible{outline-offset:-2px}
+.fw-lib .fw-pill{flex-shrink:0;padding:0 8px}
+.fw-lib+.fw-missing{border-top:1px solid var(--line)}
+.fw-shelf{margin:0;padding:9px 12px 6px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.fw-hand{margin:0;padding:12px;font-size:13px;text-align:center}
+.fw-hand+[role=listbox]{border-top:1px solid var(--line)}
+.fw-onward{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.fw-said{margin:0;padding:4px 16px;text-align:center;color:var(--muted);font-size:13px}
+.fw-said:empty{display:none}
+/* the theme switch lights up as the pills do: a red edge and a lighter fill */
+.fw-actions .theme-btn:hover{border-color:var(--accent);background:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.fw-actions .theme-btn{transition:color .15s,border-color .15s,background .15s}}
+/* until the tree is drawn (and with scripts off) the theme switch, the search box and the zoom buttons would do
+   nothing: the search box keeps its room, so nothing moves when it appears */
+.fw:not(.is-live) .fw-actions,.fw:not(.is-live) .fw-zoom{display:none}
+.fw:not(.is-live) .fw-search{visibility:hidden}
+
+/* the tree: it fills the window below what is above it (measured by the script) */
+.fw-stage{position:relative}
+/* With scripts on, the box holds the drawing's height from the first paint, so the page below does not move when the
+   tree file arrives and the short list gives way to the drawing. Without scripts the list keeps its own height. */
+@media (scripting:enabled){.fw-stage{min-height:max(420px,calc(100dvh - var(--fw-above,186px)))}}
+.fw-svg{display:block;width:100%;height:max(420px,calc(100dvh - var(--fw-above,186px)));cursor:grab;touch-action:none}
+.fw-svg:active{cursor:grabbing}
+/* a press with the mouse draws no frame round the drawing; the keyboard still gets one */
+.fw-svg:focus:not(:focus-visible){outline:none}
+.fw-node{cursor:pointer;outline:none}
+.fw-node circle,.fw-key circle{fill:var(--fw-leaf);stroke:var(--fw-stroke);stroke-width:1.5px}
+.fw-node circle{transition:fill .2s,stroke .2s,stroke-width .2s,opacity .15s}
+.fw-node.is-closed circle,.fw-key circle.is-closed{fill:var(--fw-branch)}
+/* A name is outlined in the page colour, so if a line ever passes behind it the letters stay clear. Branches are
+   darker than the leaves under them. */
+.fw-node text{font-size:13px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;transition:fill .15s,opacity .15s}
+.fw-node.is-branch text{fill:color-mix(in srgb,var(--fg) 84%,var(--bg))}
+.fw-node:hover text{fill:var(--fg)}
+.fw-node:hover circle{stroke:var(--fg)}
+/* found by the search: a larger, filled circle. Shown in the panel: a ring. Reached by keyboard: a heavier ring and
+   an underlined name (no box round the whole node) */
+.fw-node.is-found circle{fill:var(--accent);stroke:var(--accent)}
+.fw-node.is-found text,.fw-node.is-picked text{fill:var(--fg)}
+.fw-node.is-picked circle{stroke:var(--accent);stroke-width:2.5px}
+.fw-node:focus-visible circle{stroke:var(--fg);stroke-width:3px}
+.fw-node:focus-visible text{fill:var(--fg);text-decoration:underline;text-underline-offset:3px}
+/* the root, OSINT Framework 2.0: cream on a red mark (5.5:1 on brick in light, 6.7:1 on the darker red in dark) */
+.fw-root-mark{fill:var(--cta);stroke:none}
+.fw-node.is-root text,.fw-node.is-root:hover text,.fw-node.is-root:focus-visible text,.fw-node.is-root.is-thread text,
+.fw-node.is-root.is-found text,.fw-node.is-root.is-picked text{fill:var(--whip);stroke:none;stroke-width:0}
+.fw-node.is-root circle{display:none}
+/* a tool of the library: a smaller, square mark, so a tool never passes for a technique */
+.fw-node.is-tool circle{display:none}
+.fw-node.is-tool .fw-tool-mark{fill:var(--fw-leaf);stroke:var(--fw-stroke);stroke-width:1.5px}
+.fw-node.is-tool:hover .fw-tool-mark,.fw-node.is-tool:focus-visible .fw-tool-mark{stroke:var(--fg)}
+.fw-node.is-tool text{font-size:12.5px}
+/* a grey area: a dashed circle and a grey name, so it is not told by colour alone; found, shown or pointed at, it comes forward */
+/* a grey area (passwords, password resets): grey and dotted, the line into it too, so it is not colour alone */
+.fw-node.is-grey circle{stroke:var(--fw-grey);stroke-dasharray:3 2}
+.fw-node.is-grey.is-closed circle{fill:color-mix(in srgb,var(--fw-grey) 45%,var(--bg))}
+.fw-node.is-grey text,.fw-node.is-grey.is-branch text{fill:var(--fw-grey)}
+.fw-node.is-grey .fw-tool-mark{stroke:var(--fw-grey);stroke-dasharray:2 1.5}
+.fw-node.is-grey:hover text,.fw-node.is-grey:focus-visible text,.fw-node.is-grey.is-thread text,.fw-node.is-grey.is-picked text,.fw-node.is-grey.is-found text{fill:var(--fg)}
+.fw-node.is-grey.is-thread circle,.fw-node.is-grey.is-picked circle{stroke:var(--accent)}
+.fw-node.is-grey.is-found circle{fill:var(--accent);stroke:var(--accent)}
+.fw-link{fill:none;stroke:var(--fw-line);stroke-width:1px;transition:stroke .2s,stroke-width .2s,opacity .15s}
+/* the way from the root to the node whose details are shown */
+.fw-link.is-path{stroke:color-mix(in srgb,var(--accent) 62%,var(--bg));stroke-width:1.5px}
+
+/* the thread to the node under the pointer or the keyboard: its lines in the accent and its names at full strength,
+   the rest of the tree stepped back */
+.fw-tool-mark{transition:opacity .15s}
+.is-threading .fw-link:not(.is-thread){opacity:.3}
+.is-threading .fw-node:not(.is-thread)>*{opacity:.45}
+/* the dotted swatch beside Grey area in the Key is the tree's look: shown in Tree only */
+.fw.is-map .fw-keybox .fw-key:has(.is-grey){display:none}
+.fw-link.is-grey{stroke:var(--fw-grey);stroke-dasharray:4 3}
+.fw-link.is-thread{stroke:var(--accent);stroke-width:2px}
+.fw-node.is-thread text{fill:var(--fg)}
+.fw-node.is-thread circle{stroke:var(--accent)}
+
+/* nearer, further, everything: at the foot of the drawing */
+.fw-zoom{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;border:1px solid var(--fw-edge);border-radius:14px;overflow:hidden;background:var(--fw-glass);backdrop-filter:saturate(1.3) blur(10px);box-shadow:0 2px 8px rgba(var(--shadow-ink),.1)}
+.fw-zoom-btn{min-width:36px;height:34px;padding:0 10px;border:0;border-left:1px solid var(--fw-edge);background:none;color:var(--muted);font:inherit;font-size:16px;line-height:1;cursor:pointer;transition:color .15s,background .15s}
+.fw-zoom:hover{border-color:var(--accent)}
+.fw-zoom-btn:first-child{border-left:0}
+.fw-zoom-btn:hover{color:var(--fg);background:var(--soft)}
+.fw-zoom-btn:focus-visible{outline-offset:-3px}
+.fw-zoom-fit{font-size:13px}
+/* Reset is there only while a branch of the tree is open */
+[data-reset][hidden],.fw.is-map [data-reset]{display:none}
+.fw-spin svg{display:block;width:12px;height:12px;fill:currentColor}
+.fw-spin[aria-pressed="false"] .fw-spin-play,.fw-spin[aria-pressed="true"] .fw-spin-pause{display:none}
+.fw-spin[hidden],.fw:not(.is-map) [data-spin]{display:none}
+/* the mouse hint in the mind map: thin text in the bottom right corner (Learn OSINT has the top one), for a fine pointer only (a touch screen moves the
+   map with one finger and has no right button); it never takes a click, and goes while the details panel is there */
+.fw-map-hint{position:absolute;bottom:14px;right:14px;z-index:2;display:flex;gap:12px;margin:0;padding:4px 9px;border-radius:6px;background:var(--fw-glass);color:var(--muted);font-size:12px;font-weight:300;line-height:1;letter-spacing:.02em;white-space:nowrap;pointer-events:none;transition:opacity .15s}
+.fw-map-hint span{display:flex;align-items:center;gap:5px}
+.fw-map-hint svg{width:11px;height:15px;overflow:visible}
+.fw-mouse{fill:none;stroke:currentColor;stroke-width:1}
+.fw-mouse-lit{fill:var(--accent)}
+.fw:not(.is-map) .fw-map-hint,.fw:not(.is-live) .fw-map-hint{display:none}
+.fw-stage:has(.fw-panel.open) .fw-map-hint{opacity:0}
+@media (hover:none),(pointer:coarse){.fw-map-hint{display:none}}
+
+/* Tree or mind map: a switch at the top left of the drawing (top right on a phone, where the zoom buttons have
+   the left). The two drawings share the box; one is shown at a time. */
+.fw-view{position:absolute;left:12px;top:12px;z-index:2;display:flex;padding:3px;gap:2px;border:1px solid var(--fw-edge);border-radius:14px;background:var(--fw-glass);backdrop-filter:saturate(1.3) blur(10px);box-shadow:0 2px 8px rgba(var(--shadow-ink),.1)}
+.fw-view-btn{height:28px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--muted);font:inherit;font-size:13px;line-height:1;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
+.fw-view:hover{border-color:var(--accent)}
+.fw-view-btn:hover{color:var(--fg);background:var(--soft)}
+/* the way to Learn OSINT, its own page: a small pill at the right end of the view row */
+.fw-learn-pill{position:absolute;right:12px;top:12px;z-index:2;display:flex;padding:3px;border:1px solid var(--fw-edge);border-radius:14px;background:var(--fw-glass);backdrop-filter:saturate(1.3) blur(10px);box-shadow:0 2px 8px rgba(var(--shadow-ink),.1);text-decoration:none;transition:border-color .15s}
+.fw-learn-pill>span{display:flex;align-items:center;height:28px;padding:0 12px;border-radius:11px;color:var(--fg);font-size:13px;line-height:1;white-space:nowrap;transition:background .15s}
+.fw-learn-pill:hover{border-color:var(--accent)}
+.fw-learn-pill:hover>span{background:var(--soft)}
+.fw-learn-pill:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.fw-view-btn[aria-pressed="true"]{background:var(--steel);color:var(--space);font-weight:600}
+.fw-view-btn:focus-visible{outline-offset:1px}
+.fw:not(.is-live) .fw-view{display:none}
+/* the Learn tab takes the drawing's place: its list, under the switch, is as tall as the drawing and scrolls */
+.fw.is-map .fw-svg:not(.fw-map),.fw:not(.is-map) .fw-map,.fw:not(.is-map) .fw-map-key{display:none}
+
+/* The mind map's colours and lines: each field's colour, and a short line of each kind. Their key is in the Key box,
+   shown in the mind map only. */
+.fw{
+  --fw-osint:color-mix(in srgb,var(--steel) 80%,var(--fg));
+  --fw-stego:var(--accent);
+  --fw-forensics:color-mix(in srgb,var(--fg) 82%,var(--bg));
+}
+/* the key's lines, one of each kind */
+.fw-mline{vector-effect:non-scaling-stroke;fill:none;stroke:var(--fg);stroke-width:1px;transition:opacity .15s,stroke-width .15s}
+.fw-mline.is-tree{opacity:.16}
+.fw-mline.is-lineage{opacity:.22}
+.fw-mline.is-related{stroke-dasharray:4 3;opacity:.26}
+/* a line that joins two fields */
+.fw-mline.is-bridge{opacity:.6;stroke-width:1.6px}
+.fw:not(.is-map) [data-turn]{display:none}
+/* The orbs lie on a dark ground in both themes, in colours of their own taken from the site's palette. The whole page
+   takes that ground while the map is shown, so the map has no edge, as the tree has none: the page's
+   own colours are the dark theme's (tokens.css) whichever theme is on, and the theme switch, which would change
+   nothing, waits for the tree. */
+.fw.is-map{
+  --bg:#04141f;--surface:color-mix(in srgb,var(--steel) 9%,var(--space));--fg:var(--whip);
+  --muted:color-mix(in srgb,var(--whip) 80%,var(--space));--faint:color-mix(in srgb,var(--whip) 70%,var(--space));
+  --line:color-mix(in srgb,var(--whip) 12%,var(--space));--accent:color-mix(in srgb,var(--brick) 85%,var(--whip));--accent-hover:var(--brick);
+  --link:var(--fg);--link-hover:var(--whip);--cta:#a80f1c;--cta-hover:var(--brick);--cta-rim:#ff6a5c;--on-bar:var(--space);
+  --soft:color-mix(in srgb,var(--steel) 18%,var(--space));--shadow-ink:0,14,22;--shade:.8;
+  color-scheme:dark;color:var(--fg);background:#04141f;
+}
+body:has(.fw.is-map){background:#04141f}
+.fw.is-map .theme-btn{visibility:hidden}
+.fw.is-map .fw-credit.is-own{color:var(--fg);font-weight:500;background:none;padding:0}
+.fw-svg.fw-map{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+/* a drag moves the view (a closed hand) or turns the orbs (a turning arrow) */
+.fw-svg.fw-map.is-moving{cursor:grabbing}
+.fw-svg.fw-map.is-turning{cursor:url("/cursors/turn.svg") 12 12,move}
+/* while a drag lasts nothing on the page is selected, wherever the pointer goes */
+.fw-dragging,.fw-dragging *{-webkit-user-select:none!important;user-select:none!important}
+.fw-orb-dot{stroke:none;cursor:pointer}
+/* each field's colour runs from a darker shade of it to a lighter one, a group at each step: the site's steel, its
+   brick lifted to stand out on the dark ground, and its cream; the darkest shade keeps 3:1 against the ground, even at the faintest a dot is drawn (0.9) */
+.fw-orb-dot.is-osint{--orb-c:#669bbc;--orb-dark:#3d7aa6;--orb-light:#b8e3f2}
+.fw-orb-dot.is-stego{--orb-c:#e5484d;--orb-dark:#d0303a;--orb-light:#ffb199}
+.fw-orb-dot.is-forensics{--orb-c:#fdf0d5;--orb-dark:#c9a46a;--orb-light:#fffaf0}
+.fw-orb-dot:focus{outline:none}
+.fw-orb-ring{fill:none;stroke:#e8eef2;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
+.fw-orb-ring.is-found{stroke-dasharray:3 2}
+.fw-orb-ring.is-picked{stroke:#fdf0d5;stroke-width:2px}
+.fw-orb-ring.is-key{stroke:#fff;stroke-width:2.5px}
+/* a chosen or pointed-at technique: everything not in its line of descent fades back */
+.fw-map.is-lit .fw-orb-dot:not(.is-on){opacity:.18}
+.fw-map.is-lit .fw-orb-line:not(.is-on){opacity:.25}
+.fw-orb-line.is-on{stroke:#fff;stroke-width:1.4px}
+#fw-orb-arrow path{fill:#fff}
+/* the names: white on the dark ground, with a ring of the ground round each letter so no line runs through them */
+.fw-orb-names{pointer-events:none}
+.fw-orb-name{fill:#d7e1e8;font-weight:500;paint-order:stroke;stroke:#04141f;stroke-width:3.5px;stroke-linejoin:round}
+.fw-orb-label.is-strong .fw-orb-name{fill:#fff;font-weight:600}
+.fw-orb-label.is-pill .fw-orb-name{stroke:none;fill:#eef3f6;font-weight:600}
+.fw-orb-pill{fill:rgba(4,20,31,.88);stroke:var(--orb-c);stroke-width:1px}
+.fw-orb-pill-dot{fill:var(--orb-c)}
+.fw-orb-back{fill:rgba(4,20,31,.82)}
+.fw-orb-label.is-osint{--orb-c:#669bbc}.fw-orb-label.is-stego{--orb-c:#e5484d}.fw-orb-label.is-forensics{--orb-c:#fdf0d5}
+.fw-orb-line{stroke:#c9d6df;stroke-width:1px;vector-effect:non-scaling-stroke;pointer-events:none}
+.fw-orb-line.is-cross{stroke:#e8eef2}
+/* what spots or counters a technique: dashed, in a colour none of the three fields uses */
+.fw-orb-line.is-counter{stroke:#7fd6b0;stroke-dasharray:4 3}
+/* a short line out to a technique of another framework, ending in a hollow dot of that framework's colour */
+.fw-orb-line.is-away{stroke-dasharray:1.5 2}
+.fw-orb-dot.is-away{fill:var(--bg);stroke:var(--orb-c);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+/* the tools of the library round the technique picked */
+.fw-orb-dot.is-tool{fill:color-mix(in oklch,var(--orb-c),var(--fg) 25%)}
+/* a grey area, on the map: a grey dot with a pale rim, whatever field it is in (set after the tools, so a grey tool is grey) */
+.fw-orb-line.is-tool{stroke-dasharray:none}
+.fw-key-head{fill:var(--accent)}
+/* the Key shows only what the open view draws: the tree's marks in Tree, the map's in Mind map, neither in Learn */
+.fw.is-map .fw-keytree,.fw:not(.is-map) .fw-keymap{display:none}
+.fw-map-key{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.fw-map-key li{display:flex;align-items:baseline}
+.fw-map-key svg{width:30px;height:10px;margin-right:6px;overflow:visible;flex-shrink:0;align-self:center}
+.fw:not(.is-map) .fw-keymap{display:none}
+.fw-map-key .fw-mline{opacity:1}
+.fw-map-key .fw-mline.is-lineage{stroke:var(--accent)}
+.fw-map-key .fw-mline.is-bridge{stroke-width:1.6px}
+.fw-map-key .fw-mline.is-counter{stroke:#2f9e74;stroke-dasharray:4 3}
+.fw-map-key .fw-mline.is-away{stroke-dasharray:1.5 2}
+.fw-map-key circle.fw-key-tool{fill:var(--fg);stroke:none;opacity:.7}
+.fw-map-key circle.fw-key-variant{fill:var(--muted);stroke:none}
+.fw-map-key circle{stroke:var(--bg);stroke-width:1px}
+.fw-key-osint{fill:var(--fw-osint)}.fw-key-stego{fill:var(--fw-stego)}.fw-key-forensics{fill:var(--fw-forensics)}
+
+/* without scripts, or if the tree file does not load: every technique as a list */
+.fw-static{max-width:1040px;margin:0 auto;padding:8px 24px 24px}
+/* with scripts on, the plain list and the plain credits stay out of sight while the tree loads, so a slow load never shows
+   a long page that then jumps; they come back if the tree fails to load (.is-failed) */
+@media (scripting:enabled){.fw:not(.is-live):not(.is-failed) .fw-static,.fw:not(.is-live):not(.is-failed) .fw-credits-box{display:none}}
+.fw-static details{border-top:1px solid var(--line);padding:10px 0}
+.fw-static summary{cursor:pointer;font-weight:600}
+.fw-static ul{margin:6px 0 0;padding-left:22px}
+.fw-static li{margin:2px 0;font-size:14.5px}
+.fw-count{font-family:var(--mono);font-size:12px;color:var(--faint);font-weight:400;margin-left:6px}
+
+/* The details panel. On a phone it is a sheet along the bottom of the tree (set again in the phone block below). On a desk
+   it is a drawer: down the whole right side of the window, with its own scroll, above the Key and the buttons. It slides
+   in. It is no dialog: nothing is shut off behind it, and no layer catches a click; the page is only dimmed (.is-reading). */
+.fw-panel{position:absolute;top:12px;right:12px;width:340px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);z-index:8;display:flex;flex-direction:column;
+  background:var(--fw-glass);backdrop-filter:saturate(1.3) blur(12px);border:1px solid var(--fw-edge);border-radius:14px;box-shadow:var(--fw-shadow);
+  opacity:0;transform:translateX(12px);visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility 0s .18s}
+.fw-panel.open{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .18s ease}
+@media (min-width:769px){
+  .fw-panel{position:fixed;top:0;bottom:0;right:0;width:380px;max-width:100vw;max-height:none;border-width:0 0 0 2px;border-color:color-mix(in srgb,var(--fg) 30%,var(--bg));border-radius:0;background:var(--surface);backdrop-filter:none;box-shadow:-14px 0 36px rgba(0,0,0,.38);
+    opacity:1;transform:translateX(100%);transition:transform .24s ease,visibility 0s .24s}
+  .fw-panel.open{transform:none;transition:transform .24s ease}
+  .fw-panel-body{overscroll-behavior:contain}
+}
+
+/* While the drawer is out (.is-reading on the framework's box) the page behind it is dimmed so the eye stays on the drawer:
+   the page's ground sinks toward black, the tree's lines and marks fade almost out, and the names fade to a medium. The head, the
+   search and the buttons stay as they are. The way from the root to the picked item stays at full
+   strength, and thicker. Nothing is laid over the page: no layer catches a click. Names are set in the text colour at .6, which
+   reads better against the sunk ground than the muted colour would (light 3.9:1, dark 5.3:1 or better). */
+.fw{--fw-sunk:light-dark(color-mix(in srgb,#000 14%,var(--bg)),color-mix(in srgb,#000 46%,var(--bg)));transition:background-color .2s}
+.fw.is-reading{background-color:var(--fw-sunk)}
+.fw.is-reading .fw-link:not(.is-path):not(.is-near):not(.is-thread){opacity:.22}
+.fw.is-reading .fw-node:not(.is-path):not(.is-near):not(.is-thread)>:not(text){opacity:.25}
+.fw.is-reading .fw-node:not(.is-path):not(.is-near):not(.is-thread)>text{opacity:.55;fill:var(--fg)}
+/* the names' outline is drawn in the dimmed ground, not the page's own, or it shows as a pale ring */
+.fw.is-reading .fw-node text{stroke:var(--fw-sunk)}
+/* light: a clear fade at about 3:1 (plainly visible); dark: a deeper fade that stays above 4.5:1 */
+:root[data-theme="dark"] .fw.is-reading .fw-node:not(.is-path):not(.is-near):not(.is-thread)>text{opacity:.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fw.is-reading .fw-node:not(.is-path):not(.is-near):not(.is-thread)>text{opacity:.5}}
+@media (max-width:768px){.fw.is-tucked .fw-panel{visibility:hidden}}
+.fw.is-reading .fw-node.is-near text{fill:var(--fg)}
+.fw.is-reading .fw-node.is-path text{fill:var(--fg)}
+.fw.is-reading .fw-link.is-path{stroke:var(--accent);stroke-width:2px}
+/* the head, the search and the buttons still work, so they do not fade with the tree */
+.fw-view,.fw-zoom{transition:border-color .15s}
+
+.fw-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--fw-edge);flex-shrink:0}
+/* Copy link, beside the cross: wide enough for each thing it says, so the title never moves */
+.fw-copy{flex-shrink:0;min-width:84px;padding:3px 10px;border:1px solid var(--fw-edge);border-radius:12px;background:none;color:var(--fg);font:inherit;font-size:12px;font-weight:600;line-height:1.5;cursor:pointer;transition:border-color .15s,background .15s}
+.fw-copy:hover{border-color:var(--accent);background:var(--soft)}
+.fw-grow{display:none}
+.fw-panel-head-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.fw-panel-title{font-size:20px;line-height:1.25;letter-spacing:0;overflow-wrap:anywhere}
+.fw-panel-title:focus-visible{outline:none}
+.fw-crumb{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.fw-x{background:none;border:0;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:6px;flex-shrink:0;transition:color .15s,background .15s}
+.fw-x:hover{color:var(--fg);background:var(--soft)}
+.fw-panel-body{flex:1;min-height:0;padding:16px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;font-size:14px;line-height:1.5}
+.fw-panel-body [hidden]{display:none}
+/* an entry's parts, or a tool's: one of the two is shown */
+.fw-entry,.fw-tool{display:flex;flex-direction:column;gap:16px}
+/* "led to" and "similar" say how each is decided, in one short line under the heading */
+.fw-how{font-size:13px;line-height:1.45;color:var(--muted)}
+/* a tool's panel: the way back to its entry, and the one red button to the tool's own site, in the middle */
+.fw-back{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--link);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:pointer;text-align:left}
+.fw-back:hover{color:var(--link-hover)}
+.fw-tool-cta .btn{padding:11px 28px;font-size:15.5px}
+.fw-library{align-self:center;text-align:center}
+/* a grey area: a grey card and one line saying why */
+.fw-pill.is-grey{background:var(--fw-grey);color:var(--bg)}
+.fw-cta{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.fw-host{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.fw-rule{border:0;border-top:1px solid var(--fw-edge);margin:0;width:100%;flex-shrink:0}
+.fw-cta[hidden]+.fw-rule{display:none}
+.fw-badges{display:flex;flex-wrap:wrap;gap:8px}
+/* more space above a heading than below it, so it reads with its own text */
+.fw-part{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.fw-part p{margin:0}
+.fw-lbl{margin:0 0 -2px;font-size:17px;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--fg)}
+.fw-small{font-size:13px;color:var(--muted)}
+.fw-facts{margin:0;display:flex;flex-direction:column;gap:4px}
+.fw-facts div{display:grid;grid-template-columns:92px 1fr;gap:8px}
+.fw-facts dt{color:var(--muted);font-size:13px}
+.fw-facts dd{margin:0}
+.fw-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fw-links li{display:flex;flex-direction:column;gap:2px}
+/* how it works: numbered steps */
+.fw-steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.fw-steps li::marker{color:var(--faint)}
+/* spotting or countering it: two short lists, each under a small heading of its own */
+.fw-sublbl{display:block;font-size:13px;font-weight:400;color:var(--muted);margin:2px 0 6px}
+[data-p="counters-s"]{margin-top:6px}
+.fw-go{background:none;border:0;padding:0;font:inherit;color:var(--link);text-align:left;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:pointer}
+.fw-go:hover{color:var(--link-hover)}
+.fw-go-why{font-size:13px;color:var(--muted)}
+/* a technique in another framework: a link to its page, with the framework named after it */
+.fw-go.is-away{align-self:flex-start}
+.fw-where{font-size:12px;color:var(--muted);border:1px solid var(--fw-edge);border-radius:999px;padding:0 7px;align-self:flex-start}
+.fw-links li:has(.is-away){flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.fw-links li:has(.is-away) .fw-go-why{flex-basis:100%}
+.fw-ext{color:var(--link);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.fw-ext:hover{color:var(--link-hover)}
+/* how to suggest a change: the last line of every panel, of Credits and of the Learn pages */
+.fw-suggest{margin:0;font-size:13px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+.fw-suggest b{font-weight:600;color:var(--fg)}
+.fw-suggest a{color:var(--link);text-decoration-color:currentColor;text-underline-offset:3px}
+.fw-suggest a:hover{color:var(--link-hover)}
+.fw-suggest.is-panel{margin-top:12px;padding-top:16px;border-top:1px solid var(--fw-edge)}
+.fw-cite{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.fw-cite:hover{color:var(--link-hover)}
+
+.fw-pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;background:var(--soft);color:var(--fg)}
+.fw-pill.is-disputed{background:var(--cta);color:var(--whip)}
+/* a price, on the right of its badges, each kind in its own colour */
+.fw-pill.is-price{margin-left:auto}
+.fw-pill.is-free{background:#7ed6a0;color:var(--space)}
+.fw-pill.is-freemium{background:#f2b84b;color:var(--space)}
+.fw-pill.is-paid{background:var(--cta);color:var(--whip)}
+.fw-pill.is-apikey{background:#bda8e6;color:var(--space)}
+/* a price nobody has checked yet is grey: it is not a price */
+.fw-pill.is-price.is-unknown{background:var(--fw-grey);color:light-dark(var(--whip),var(--space))}
+
+.fw-key{width:16px;height:16px;vertical-align:-3px;margin-right:4px;flex-shrink:0}
+
+/* The Key: a wide sheet over the drawing, opened from the Key button at the end of the view switch, which is at the top left
+   (top right on a phone) and is there in all three views. It has three columns, so all of it shows at once with no scrolling:
+   the marks of the open view, what each entry is, and the labels, with how to get around in a row beneath. While the details drawer is out it
+   sits in the room left of the drawer. (It scrolls only as a last resort, in a window too small for it.) */
+.fw-keybtn{margin-left:4px}
+.fw-keybtn[aria-expanded="true"]{color:var(--fg);background:var(--soft)}
+.fw-keybox{position:absolute;left:12px;top:56px;z-index:4;box-sizing:border-box;width:min(920px,calc(100% - 24px));max-height:calc(100% - 68px);overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(228px,calc(100% / 3 - 1px)),1fr));padding:12px 0 14px;font-size:13px;line-height:1.45;color:var(--muted);border:1px solid var(--fw-edge);border-radius:10px;background:var(--fw-glass);backdrop-filter:saturate(1.3) blur(10px);box-shadow:var(--fw-shadow)}
+.fw-keybox[hidden]{display:none}
+@media (min-width:769px){
+  .fw.is-reading .fw-keybox{width:min(920px,calc(100% - 404px))}
+  /* Learn has two columns to show, so the sheet is narrower */
+}
+.fw-keycol{min-width:0;padding:0 16px}
+.fw-keycol+.fw-keycol{border-left:1px solid var(--fw-edge)}
+.fw-keyget{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:12px 0 0;padding:10px 16px 0;border-top:1px solid var(--fw-edge);font-size:12px;color:var(--muted)}
+.fw-keygo{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.fw-keyget .fw-pill{padding:0 8px;font-size:12px}
+.fw-keyx{display:none;position:absolute;top:6px;right:8px;font-size:20px;padding:6px 10px}
+.fw-keyh{margin:8px 0 4px;font-size:13px;font-weight:700;line-height:1.4;color:var(--fg)}
+.fw-keycol>.fw-keyh:first-child,.fw-keycol>div:first-child>.fw-keyh,.fw-keymap>.fw-keyh{margin-top:0}
+.fw-keylist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.fw-keylist li{display:flex;gap:6px;align-items:baseline}
+.fw-keylist li>svg.fw-key{align-self:center}
+.fw-keylist .fw-pill{padding:0 8px;font-size:12px;flex-shrink:0}
+.fw-keybox .fw-pill.is-price{margin-left:0}
+.fw-keylabels li>.fw-pill:first-child{min-width:58px;text-align:center}
+.fw-keylist li.fw-keyflow{flex-wrap:wrap;gap:4px;align-items:center}
+.fw-keycap{width:100%;font-size:12px;color:var(--faint)}
+.fw-keymap{margin-top:2px}
+
+/* under the tree: where the page comes from */
+.fw-credit{color:var(--faint);font-size:13px;line-height:1.6;margin:20px 0 0;max-width:86ch}
+.fw-credit a{color:var(--muted)}
+.fw-credit a:hover{color:var(--fg)}
+/* the credits fold away: closed, only "Credits" and its arrow show */
+/* the note, highlighted in red: red text on a pale red band in light; in dark, red text or a red slab is too loud on navy, so plain cream text with no band, and red only in the link's underline */
+.fw-credit.is-own{color:var(--cta);font-weight:600;font-size:14px;background:color-mix(in srgb,var(--brick) 10%,transparent);border-radius:8px;padding:10px 14px}
+:root[data-theme="dark"] .fw-credit.is-own{color:var(--fg);font-weight:500;background:none;padding:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fw-credit.is-own{color:var(--fg);font-weight:500;background:none;padding:0}}
+.fw-credit.is-own a{color:inherit;text-decoration-color:currentColor;text-underline-offset:3px}
+:root[data-theme="dark"] .fw-credit.is-own a{text-decoration-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fw-credit.is-own a{text-decoration-color:var(--accent)}}
+.fw-credit.is-own a:hover{color:inherit;opacity:.85}
+/* The foot of the page: a strip with the Credits button and the sign-off, and the credits. In the one-screen shell (below) the
+   credits open upward over the tree; everywhere else (no scripts, a window under 520px tall, or the tree not drawn) the
+   page scrolls as an ordinary page does and the credits are simply there, above the sign-off. */
+.fw-foot{position:relative;display:flex;flex-direction:column-reverse}
+.fw-strip{display:flex;align-items:center;gap:14px;padding:8px 16px 12px;font-size:13px;color:var(--muted)}
+.fw-strip .foot-made{flex-basis:auto;justify-content:flex-start;font-size:13px;white-space:nowrap}
+/* a phone: Credits, the sign-off and Suggest a change keep to one line; the narrowest leave the sign-off out */
+@media (max-width:480px){.fw-strip{gap:8px}.fw-strip .foot-made{font-size:11px;letter-spacing:0;gap:4px}}
+@media (max-width:374px){.fw-strip .foot-made{display:none}}
+.fw-credits-open{display:none;background:none;border:0;border-radius:6px;padding:2px 8px;margin-left:-8px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;align-items:center;gap:6px}
+.fw-credits-open::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.fw-credits-open[aria-expanded="true"]::before{transform:rotate(135deg)}
+.fw-credits-open:hover,.fw-credits-open[aria-expanded="true"]{color:var(--fg);background:var(--soft)}
+.fw-credits-box{padding:0 16px 4px}
+/* Suggest a change, at the right end of the strip. Its box is only for the one-screen shell: elsewhere the
+   same line is in plain sight at the end of the credits */
+.fw-suggest-open{margin:0 -8px 0 auto;white-space:nowrap}
+.fw-suggest-box{display:none}
+.fw-credits-box:focus-visible{outline-offset:-3px}
+.fw-credits-title{color:var(--muted);font-size:14px;font-weight:600;margin:20px 0 0}
+.fw-credits-title + .fw-credit,.fw-credit + .fw-credit{margin-top:8px}
+
+/* The one-screen shell: with scripts running, the tree drawn and a window at least 520px tall, the page does not scroll. The
+   head and the search stay where they are, the drawing takes all the rest, and a thin strip at the foot holds Credits and the
+   sign-off, so nothing has to be scrolled back to. A short window, or none of this, keeps the page that scrolls. */
+@media (min-height:520px){
+  .fw.is-live{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .fw.is-live>.fw-head,.fw.is-live>.fw-search,.fw.is-live>.fw-said,.fw.is-live>.fw-foot{flex:none}
+  .fw.is-live .fw-stage{flex:1 1 0;min-height:0}
+  .fw.is-live .fw-svg{height:100%}
+  .fw.is-live .fw-strip{box-sizing:border-box;height:28px;padding:0 12px;border-top:1px solid var(--fw-edge)}
+  .fw.is-live .fw-credits-open{display:inline-flex}
+  .fw.is-live .fw-credits-box{position:absolute;left:12px;bottom:100%;margin-bottom:6px;z-index:7;box-sizing:border-box;width:min(720px,calc(100% - 24px));max-height:min(70dvh,calc(100dvh - 200px));overflow:auto;padding:0 16px 14px;background:var(--surface);border:1px solid var(--fw-edge);border-radius:10px;box-shadow:var(--fw-shadow)}
+  .fw.is-live .fw-credits-box:not(.is-open){display:none}
+  .fw.is-live .fw-credits-title{margin-top:12px}
+  .fw.is-live .fw-suggest-box{left:auto;right:12px;width:min(440px,calc(100% - 24px));padding:12px 16px}
+  .fw.is-live .fw-suggest-box.is-open{display:block}
+}
+
+/* phones: a smaller title; the details are a sheet along the bottom of the tree, so the tree above it stays in view and in
+   use (and is only dimmed); the Key takes the whole screen, with a cross of its own */
+@media (max-width:768px){
+  .fw-head{padding:8px 12px;justify-content:space-between;gap:12px;text-align:left}
+  .fw-title{font-size:20px}
+  .fw-actions{position:static;transform:none}
+  .fw-home{position:static;transform:none;align-self:flex-start;font-size:13px}
+  .fw-search{padding:4px 0}
+  .fw-q{padding:7px 10px}
+  .fw-zoom{left:8px;top:8px;bottom:auto}
+  /* the mind map's turn buttons make the group too wide to share the top row with the views: it goes to the foot */
+  .fw.is-map .fw-zoom{top:auto;bottom:8px}
+  .fw-view{left:auto;right:8px;top:8px}
+  .fw-learn-pill{right:8px;top:auto;bottom:8px}
+  .fw-view-btn{padding:0 9px}
+  .fw-keybtn{margin-left:2px}
+  .fw-keybox{position:fixed;inset:0;z-index:62;display:block;width:auto;max-height:none;padding:34px 16px 10px;border:0;border-radius:0;background:var(--surface);backdrop-filter:none;box-shadow:none;font-size:12px;line-height:1.35}
+  .fw-keylist,.fw-map-key{gap:3px}
+  .fw-keycap{width:auto;margin-right:2px}
+  .fw-keyx{display:block}
+  .fw-keycol{padding:0}
+  .fw-keycol+.fw-keycol{border-left:0;margin-top:6px}
+  .fw-keyget{margin-top:8px;padding:6px 0 0;gap:4px 14px}
+  .fw-keygo{white-space:normal;flex-wrap:wrap}
+  .fw-keyh{margin:4px 0 2px}
+  /* Learn OSINT has the bottom right corner here */
+  .fw-map-hint{display:none}
+  .fw-panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-width:none;max-height:46%;transform:translateY(12px)}
+  /* opened out by its handle: nearly the whole screen, with the way home still showing above it */
+  .fw-panel.is-tall{position:fixed;z-index:20;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);background:var(--surface);backdrop-filter:none}
+  .fw-panel.can-grow .fw-grow{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:100%;height:28px;margin-bottom:-8px;padding:0;border:0;border-radius:13px 13px 0 0;background:none;color:var(--muted);cursor:pointer;touch-action:none}
+  .fw-grow:focus-visible{outline-offset:-3px}
+  .fw-grow svg{width:24px;height:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .fw-panel.is-tall .fw-grow svg{transform:rotate(180deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .fw-node circle,.fw-node text,.fw-tool-mark,.fw-link,.fw-panel,.fw-panel.open,.fw-copy,.fw-view,.fw-zoom,.fw-q,.fw-zoom-btn,.fw-x,.fw-view-btn,.fw-mline,.fw-map-hint,.fw-learn-pill,.fw-credits-open::before{transition:none}
+}
+/* the narrowest phones: the zoom and view groups no longer fit side by side, so zoom goes to the foot */
+@media (max-width:374px){.fw-zoom{top:auto;bottom:8px}}

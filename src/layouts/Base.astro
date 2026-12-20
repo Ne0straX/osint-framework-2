@@ -1,0 +1,41 @@
+---
+// The page shell for the frameworks: the page alone, full screen, with nothing around it. The live copy at
+// neostrax.com is served inside the Neostrax site; this repository has only what the framework pages need.
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** kept so the framework pages read the same here and on the live site: the frameworks are always shown alone */
+  bare?: boolean;
+}
+const { title, description = 'OSINT Framework 2.0: a free, structured map of open source intelligence, by Neostrax.' } = Astro.props;
+const fullTitle = `${title} · Neostrax`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+---
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <script is:inline src="/theme-init.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="referrer" content="no-referrer" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Neostrax" />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body class="is-bare">
+    <main id="main"><slot /></main>
+    <script>
+      import '../scripts/page';
+    </script>
+  </body>
+</html>
