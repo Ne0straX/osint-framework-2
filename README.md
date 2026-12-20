@@ -31,11 +31,7 @@ It is free, it needs no account, and it is written in plain words. It is an open
 
 **Watch the film.** A walk through the tree, the mind map and the learning pages, in just under two minutes, with sound.
 
-<p align="center">
-  <a href="media/osint-framework-2-film.mp4"><img src="media/osint-framework-2-film.png" width="100%" alt="A scene from the film: the whole mind map as a ball of dots, with the words 1,209 dots on the map, 454 entries, 723 tools and 32 links to the other two frameworks."></a>
-  <br>
-  <a href="media/osint-framework-2-film.mp4">Play the film</a>
-</p>
+https://github.com/user-attachments/assets/ac8c8e6b-aa0e-464e-ad24-f4b9906565dd
 
 ## What is inside
 
@@ -68,10 +64,10 @@ The three frameworks are linked. When a technique links to one in another framew
 **Watch the short film.** It shows what is inside, in 42 seconds, with sound.
 
 <p align="center">
-  <a href="media/osint-framework-2-short.mp4"><img src="media/osint-framework-2-short.gif" width="100%" alt="A short silent preview of the film: the title, the 723 tools, a branch of the tree opening, and the three frameworks side by side."></a>
-  <br>
-  <a href="media/osint-framework-2-short.mp4">Play the short film</a>
+  <img src="media/osint-framework-2-short.gif" width="100%" alt="A short silent preview of the film: the title, the 723 tools, a branch of the tree opening, and the three frameworks side by side.">
 </p>
+
+https://github.com/user-attachments/assets/0a6a7447-cd84-4314-b92f-f70493fafc24
 
 **Pick a technique** and its panel opens beside the tree, with what it is, what it led to, what is similar and the tools that do the job.
 
