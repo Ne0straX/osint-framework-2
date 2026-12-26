@@ -329,6 +329,26 @@ test('a chosen node is moved only as far as it takes to be in sight and clear of
   assert.deepEqual(view.intoView({ x: 300, y: 100 }, { width: 340, height: 600, right: 340 }), { x: 0, y: 0 });
 });
 
+test('a small sheet on a phone always shows some of the entry, whatever the length of its name', () => {
+  // usual height, name, text, suggestion line, least text
+  assert.deepEqual(view.smallSheet(320, 130, 900, 40, 72), { line: true, height: null }, 'room for both');
+  assert.deepEqual(view.smallSheet(240, 130, 900, 40, 72), { line: false, height: null }, 'room for the text only: no line');
+  assert.deepEqual(view.smallSheet(157, 157, 900, 40, 72), { line: false, height: 229 }, 'the name fills the sheet: it is made higher');
+  // a short text needs no more than its own height
+  assert.deepEqual(view.smallSheet(240, 150, 50, 40, 72), { line: true, height: null });
+  assert.deepEqual(view.smallSheet(157, 157, 50, 40, 72), { line: false, height: 207 });
+});
+
+test('a chosen name is moved out from under the buttons that float in the corners', () => {
+  const seen = { width: 1041, height: 727, right: 480 };
+  const buttons = [{ left: 12, right: 262, top: 90, bottom: 134 }, { left: 12, right: 220, top: 670, bottom: 714 }];
+  assert.equal(view.offControls({ left: 60, right: 200, y: 400 }, buttons, seen), 0, 'clear of them: left where it is');
+  assert.equal(view.offControls({ left: 60, right: 200, y: 120 }, buttons, seen), 134 + 12 - 120, 'under the upper ones: below them');
+  assert.equal(view.offControls({ left: 28, right: 190, y: 695 }, buttons, seen), 670 - 12 - 695, 'under the lower ones: above them');
+  assert.equal(view.offControls({ left: 300, right: 420, y: 120 }, buttons, seen), 0, 'beside them: left where it is');
+  assert.equal(view.offControls({ left: 60, right: 200, y: 20 }, [{ left: 12, right: 262, top: 4, bottom: 48 }], { width: 375, height: 100, bottom: 60 }), 0, 'no room: not moved');
+});
+
 test('the open-and-close move starts fast and comes gently to rest', () => {
   assert.equal(view.easeOut(0), 0);
   assert.equal(view.easeOut(1), 1);
@@ -378,6 +398,8 @@ test('a branch that has just opened makes room for what came out of it, without 
   assert.equal(view.roomFor(500, 0, seen, 2000, 80), view.EDGE + 80 - 500, 'no further than keeps its own name in sight');
   assert.equal(view.roomFor(100, 0, seen, 2000, 80), 0, 'a name already at the edge is not pushed further');
   assert.equal(view.roomFor(10, 18, seen, 100, 4), 18, 'the move already owed to bring the branch into view is kept');
+  assert.equal(view.roomFor(239, 0, { width: 1041, height: 700, right: 396 }, 500, 280), view.EDGE + 280 - 239, 'a name cut off at the left is brought in whole');
+  assert.equal(view.roomFor(239, 0, { width: 780, height: 700, right: 396 }, 500, 400), 780 - 396 - view.EDGE - 239, 'but its circle stays clear of the panel');
 });
 
 test('the mind map: the web has a line to what each item sits under, each lineage link, and each related pair once', () => {

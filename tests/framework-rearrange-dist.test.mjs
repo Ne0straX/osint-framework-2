@@ -19,19 +19,12 @@ const script = () => {
 const flatten = (n, out = []) => { out.push(n); (n.children ?? []).forEach((c) => flatten(c, out)); return out; };
 const project = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 
-test('every entry\'s panel reads description, led to, similar, tools, in that order, with a short line under led to and similar', () => {
+test('every entry\'s panel explains the entry first, then shows similar and tools, then reading and practice, with a short line under led to', () => {
   for (const dir of ['osint-framework-2', 'stego-framework', 'forensics-framework']) {
     const entry = panelOf(page(dir)).match(/<div class="fw-entry"[\s\S]*?<div class="fw-tool"/)?.[0] ?? '';
     assert.ok(entry, `${dir}: the entry part of the panel`);
-    const marks = ['Description', 'Led to', 'Similar'].map((l) => entry.indexOf(`<h3 class="fw-lbl">${l}</h3>`));
-    const tools = entry.indexOf('data-p="tools-lbl"');
-    assert.ok(marks.every((m) => m > 0) && tools > 0, `${dir}: all four parts are there`);
-    assert.ok(marks[0] < marks[1] && marks[1] < marks[2] && marks[2] < tools, `${dir}: order ${marks} ${tools}`);
-    // the rest of the parts come after the four
-    for (const later of ['What sets it apart', 'How it works', 'Where it came from', 'Grew out of', 'What became of it', 'Spotting or countering it', 'Little-known facts', 'Further reading', 'Practise it']) {
-      const i = entry.indexOf(`<h3 class="fw-lbl">${later}</h3>`);
-      assert.ok(i > tools, `${dir}: "${later}" comes after the tools`);
-    }
+    const heads = [...entry.matchAll(/<h3 class="fw-lbl"[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
+    assert.deepEqual(heads, ['Description', 'What sets it apart', 'Led to', 'How it works', 'Where it came from', 'Grew out of', 'What became of it', 'Spotting or countering it', 'Little-known facts', 'Similar', 'Tools in the library', 'Further reading', 'Practise it'], `${dir}: the order of the parts`);
     assert.doesNotMatch(entry, /The same idea elsewhere/, 'it is called Similar now');
     // a line for each, under its heading and above its list
     assert.match(entry, /<h3 class="fw-lbl">Led to<\/h3>\s*<span class="fw-how" data-p="to-how"><\/span>\s*<ul class="fw-links" data-p="to">/);

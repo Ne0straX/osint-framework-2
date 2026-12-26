@@ -37,8 +37,8 @@ https://github.com/user-attachments/assets/ac8c8e6b-aa0e-464e-ad24-f4b9906565dd
 
 | What | What it covers |
 | --- | --- |
-| **454 entries** in the OSINT tree | fields, families, techniques, variants, concepts and milestones |
-| **723 tools** placed under the techniques they do | each with its price, its form and a link to its own site |
+| **520 entries** in the OSINT tree | fields, families, techniques, variants, concepts and milestones |
+| **1,325 tools** placed under the techniques they do | each with its price, its form and a link to its own site |
 | **A source for every OSINT technique** | where it began, who began it and its older roots, where these are known |
 | **Learn OSINT** | courses, CTFs, books, newsletters, guides and research papers worth your time |
 | **Two sister frameworks** | steganography (153 entries) and digital forensics (199 entries) |

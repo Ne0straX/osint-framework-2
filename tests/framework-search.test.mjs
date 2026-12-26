@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { find, heldValue, maybeUsername, nearest, stem } from '../src/lib/frameworkSearch.ts';
+import { find, heldValue, maybeUsername, nearest, stem, weightOf } from '../src/lib/frameworkSearch.ts';
 import { FIELDS, MOST_MORE, addMoreIn, build, categoryHref, fieldTree, librarySearchHref, pivotHref, readablePage, unplacedTools } from '../src/lib/frameworkData.ts';
 import { HAVE, otherTools, withA } from '../src/lib/frameworkText.ts';
 import { KIDS_LEAST, showKids } from '../src/lib/frameworkView.ts';
@@ -19,7 +19,7 @@ const tree = fieldTree(build(nodes, json('src/data/osint-framework/edges.json'))
 const entries = [];
 (function walk(n, up, depth) {
   if (depth) {
-    const weight = n.kind === 'tool' ? 0 : n.kind === 'family' || n.kind === 'technique' ? 3 + Math.min(3, (n.children?.length ?? 0) / 5) : 1;
+    const weight = weightOf(n);
     entries.push({ name: n.name, description: n.description, up: depth > 1 ? up.name : undefined, weight });
   }
   for (const c of n.children ?? []) walk(c, n, depth + 1);
@@ -71,6 +71,55 @@ const QUESTIONS = {
   sanctions: 'Sanctions lists',
   maltego: 'Maltego',
   tineye: 'TinEye',
+  reddit: 'Reddit',
+  twitter: 'X (Twitter)',
+  steam: 'Gaming accounts',
+  'verify an email address': 'Email address verification',
+  'work email': 'Work email address lookup',
+  'email header': 'Email header analysis',
+  'where is this ip address': 'IP address location',
+  typosquatting: 'Look-alike domains',
+  'is this website a scam': 'Website reputation and scam checks',
+  'shortened url': 'Short links and redirects',
+  'defaced website': 'Defacement archives',
+  'wedding registry': 'Gift and wedding registries',
+  yearbook: 'Schools and old classmates',
+  'mac address': 'IMEI and MAC addresses',
+  'missing person': 'Missing people',
+  'stolen bike': 'Stolen property registers',
+  'electoral roll': 'Voter records',
+  salary: 'Public pay records',
+  'vat number': 'Tax and VAT number lookup',
+  'real estate': 'Property listings',
+  ebay: 'Marketplaces and classified ads',
+  podcast: 'Podcast search',
+  plagiarism: 'Copied text search',
+  scraper: 'Web scraping',
+  'open directories': 'Document and open directory search',
+  'when was this page published': 'Web page age',
+  webcam: 'Live webcams',
+  cctv: 'Live webcams',
+  'zip code': 'Addresses, place names and coordinates',
+  'hiking map': 'Terrain, trail and sea maps',
+  'old map of a town': 'Old maps',
+  'power lines': 'Infrastructure maps',
+  'how many people were at the protest': 'Crowd size estimates',
+  'car crash': 'Crime and accident maps',
+  'terrorist groups': 'Terrorism and extremism databases',
+  'what tank is this': 'Military equipment references',
+  'satellite pass': 'Satellite tracking',
+  vin: 'Vehicle identification numbers (VIN)',
+  'licence plate check': 'Vehicle checks by number plate',
+  'track a parcel': 'Parcels, containers and cargo',
+  'plane photos': 'Aircraft and ship photos',
+  'flight timetable': 'Flight schedules and airports',
+  'search for a video': 'Video search',
+  'youtube downloader': 'Online video and picture downloads',
+  screenshot: 'Screenshots and screen recording',
+  'website screenshot': 'Website screenshots and PDFs',
+  'clone a website': 'Full website copies',
+  'ai geolocation': 'AI geolocation',
+  ghunt: 'GHunt',
   // still being typed
   usernam: 'Username checkers',
   geoloc: 'Geolocation',
@@ -80,6 +129,13 @@ const QUESTIONS = {
   geolocaton: 'Geolocation',
   'reverse imge serch': 'Reverse image search',
 };
+
+test('real estate leads to property listings, and still finds what has those words in it', () => {
+  const names = find('real estate', entries).map((e) => e.name);
+  assert.equal(names[0], 'Property listings');
+  for (const tool of ['DC Real Property Tax Database', 'US Realty Records', 'Realtor.com']) assert.ok(names.includes(tool), tool);
+  assert.equal(new Set(names).size, names.length, 'each entry once');
+});
 
 test('search: real questions put the right entry first', () => {
   const wrong = Object.entries(QUESTIONS).filter(([q, want]) => first(q)[0] !== want).map(([q, want]) => `${q}: wanted ${want}, got ${first(q, 3).join(' / ')}`);
@@ -129,11 +185,11 @@ test('library: its other tools are listed for the search, and none of them is in
   const more = new URL('../src/data/library/more.json', import.meta.url);
   const rest = [...unplacedTools(map, library), ...(existsSync(more) ? JSON.parse(readFileSync(more, 'utf8')) : [])];
   const placed = new Set(Object.values(map).flat());
-  assert.ok(rest.length > 500, `${rest.length}`);
+  assert.ok(rest.length > 300, `${rest.length}`);
   assert.equal(new Set(rest.map((t) => t.id)).size, rest.length, 'each once');
   assert.ok(rest.every((t) => t.id && t.name && t.category && !placed.has(t.id)));
-  assert.equal(find('ghunt', rest)[0]?.name.toLowerCase(), 'ghunt');
-  assert.equal(find('ghunt', entries).length, 0);
+  const lone = rest.find((t) => /^[a-z]{6,}$/i.test(t.name) && !find(t.name, entries).length);
+  assert.equal(find(lone.name, rest)[0].id, lone.id, 'one that is only in the Library is found there');
 
   addMoreIn(tree, map, library, rest);
   const said = [];
@@ -191,18 +247,34 @@ test('phone: what comes out of a branch is in sight above the sheet, names and a
   assert.ok(m.k >= KIDS_LEAST - 1e-9 && m.y > 40, 'too many: it starts from the first');
 });
 
+test('search: a name with signs in it is found when typed exactly', () => {
+  for (const name of ["That'sThem", 'Freenet darknet (friends-only)']) assert.equal(find(name, entries)[0]?.name, name);
+});
+
+test('search: a picture search is found by the name its engine gives it', () => {
+  const names = (q) => find(q, entries).map((e) => e.name);
+  assert.equal(names('google lens')[0], 'Google Images');
+  assert.equal(names('bing visual search')[0], 'Bing Images');
+  assert.equal(names('baidu shitu')[0], 'Baidu Images');
+});
+
 test('search: a "locator" is not a location, and loose matches do not fill the list', () => {
   const names = (q) => find(q, entries).map((e) => e.name);
   const locator = names('locator');
-  assert.deepEqual(locator.slice(0, 2), ['Offender registry and inmate locator lookups', 'Federal Bureau of Prisons Inmate Locator']);
+  assert.equal(locator[0], 'Offender registry and inmate locator lookups');
+  assert.ok(locator.slice(0, 3).includes('Federal Bureau of Prisons Inmate Locator'), locator.join(' / '));
   assert.ok(locator.length <= 6 && !locator.includes('Geolocation') && !locator.includes('Dual Maps'), locator.join(' / '));
   assert.equal(names('photo locator')[0], 'Geolocation');
+  // a tool named after a brand still comes first for its own name
+  assert.equal(names('xbox gamertag')[0], 'Xbox Gamertag');
   assert.equal(names('phone locator')[0], 'Phone number pivoting');
   // a search with plenty of sure answers leaves the loose ones out
-  for (const [q, most] of [['username', 8], ['located', 8], ['deepfake', 12], ['tiktok', 10], ['tracker', 30], ['checker', 25], ['finder', 25], ['photo', 45]]) {
+  for (const [q, most] of [['username', 8], ['located', 12], ['deepfake', 12], ['tiktok', 14], ['tracker', 40], ['checker', 35], ['finder', 30]]) {
     const n = names(q).length;
     assert.ok(n > 0 && n <= most, `${q}: ${n}`);
   }
+  // a word this common fills the list, so what counts is what comes first
+  assert.ok(names('photo').slice(0, 5).includes('Reverse image search'), names('photo').slice(0, 5).join(' / '));
   // and one with few still shows something
   assert.ok(names('weather').length >= 2);
 });

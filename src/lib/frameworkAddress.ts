@@ -46,6 +46,13 @@ export function parseAddress(hash: string): Address | null {
   return known ? out : null;
 }
 
+/** What is left of an address when the reader refreshes: the view they chose. What was open, picked or searched for goes. */
+export function refreshedHash(hash: string): string {
+  const a = parseAddress(hash);
+  if (!a) return hash.startsWith('#q=') ? '' : hash;
+  return writeAddress({ view: a.view, open: [], pick: null });
+}
+
 /** The address for a state: empty for the tree with nothing open and nothing selected. */
 export function writeAddress(a: Address): string {
   const parts: string[] = [];

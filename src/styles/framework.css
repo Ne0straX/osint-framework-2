@@ -168,6 +168,8 @@
 /* Tree or mind map: a switch at the top left of the drawing (top right on a phone, where the zoom buttons have
    the left). The two drawings share the box; one is shown at a time. */
 .fw-view{position:absolute;left:12px;top:12px;z-index:2;display:flex;padding:3px;gap:2px;border:1px solid var(--fw-edge);border-radius:14px;background:var(--fw-glass);backdrop-filter:saturate(1.3) blur(10px);box-shadow:0 2px 8px rgba(var(--shadow-ink),.1)}
+/* a soft patch of the page's own colour round the buttons, so a label of the tree fades out before it runs under them */
+.fw:not(.is-map) .fw-view{box-shadow:0 0 10px 12px var(--fw-ground,var(--bg))}
 .fw-view-btn{height:28px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--muted);font:inherit;font-size:13px;line-height:1;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
 .fw-view:hover{border-color:var(--accent)}
 .fw-view-btn:hover{color:var(--fg);background:var(--soft)}
@@ -291,7 +293,7 @@ body:has(.fw.is-map){background:#04141f}
   opacity:0;transform:translateX(12px);visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility 0s .18s}
 .fw-panel.open{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .18s ease}
 @media (min-width:769px){
-  .fw-panel{position:fixed;top:0;bottom:0;right:0;width:380px;max-width:100vw;max-height:none;border-width:0 0 0 2px;border-color:color-mix(in srgb,var(--fg) 30%,var(--bg));border-radius:0;background:var(--surface);backdrop-filter:none;box-shadow:-14px 0 36px rgba(0,0,0,.38);
+  .fw-panel{position:fixed;top:0;bottom:0;right:0;width:380px;max-width:100vw;max-height:none;border:0;border-radius:0;background:var(--surface);backdrop-filter:none;box-shadow:-14px 0 36px rgba(0,0,0,.38);
     opacity:1;transform:translateX(100%);transition:transform .24s ease,visibility 0s .24s}
   .fw-panel.open{transform:none;transition:transform .24s ease}
   .fw-panel-body{overscroll-behavior:contain}
@@ -303,7 +305,7 @@ body:has(.fw.is-map){background:#04141f}
    strength, and thicker. Nothing is laid over the page: no layer catches a click. Names are set in the text colour at .6, which
    reads better against the sunk ground than the muted colour would (light 3.9:1, dark 5.3:1 or better). */
 .fw{--fw-sunk:light-dark(color-mix(in srgb,#000 14%,var(--bg)),color-mix(in srgb,#000 46%,var(--bg)));transition:background-color .2s}
-.fw.is-reading{background-color:var(--fw-sunk)}
+.fw.is-reading{background-color:var(--fw-sunk);--fw-ground:var(--fw-sunk)}
 .fw.is-reading .fw-link:not(.is-path):not(.is-near):not(.is-thread){opacity:.22}
 .fw.is-reading .fw-node:not(.is-path):not(.is-near):not(.is-thread)>:not(text){opacity:.25}
 .fw.is-reading .fw-node:not(.is-path):not(.is-near):not(.is-thread)>text{opacity:.55;fill:var(--fg)}
@@ -375,12 +377,13 @@ body:has(.fw.is-map){background:#04141f}
 .fw-links li:has(.is-away) .fw-go-why{flex-basis:100%}
 .fw-ext{color:var(--link);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
 .fw-ext:hover{color:var(--link-hover)}
-/* how to suggest a change: the last line of every panel, of Credits and of the Learn pages */
+/* how to suggest a change: held at the bottom of every panel, and the last line of Credits and of the Learn pages */
 .fw-suggest{margin:0;font-size:13px;line-height:1.6;color:var(--muted);text-wrap:pretty}
 .fw-suggest b{font-weight:600;color:var(--fg)}
 .fw-suggest a{color:var(--link);text-decoration-color:currentColor;text-underline-offset:3px}
 .fw-suggest a:hover{color:var(--link-hover)}
-.fw-suggest.is-panel{margin-top:12px;padding-top:16px;border-top:1px solid var(--fw-edge)}
+.fw-suggest.is-panel{flex-shrink:0;padding:12px 16px 14px;background:var(--bg)}
+.fw-suggest-line{display:none}
 .fw-cite{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .fw-cite:hover{color:var(--link-hover)}
 
@@ -460,7 +463,15 @@ body:has(.fw.is-map){background:#04141f}
 .fw-suggest-box{display:none}
 .fw-credits-box:focus-visible{outline-offset:-3px}
 .fw-credits-title{color:var(--muted);font-size:14px;font-weight:600;margin:20px 0 0}
-.fw-credits-title + .fw-credit,.fw-credit + .fw-credit{margin-top:8px}
+.fw-credits-title + .fw-credit{margin-top:8px}
+/* calmer: a small label over the two code credits, set as a short list, and more room between groups */
+.fw-credit-label{color:var(--muted);font-size:13px;font-weight:600;margin:16px 0 0}
+.fw-credits-title + .fw-credit-label{margin-top:8px}
+.fw-credit-list{margin:4px 0 0;padding-left:18px;color:var(--faint);font-size:13px;line-height:1.6;max-width:86ch}
+.fw-credit-list li + li{margin-top:4px}
+.fw-credit-list a{color:var(--muted)}
+.fw-credit-list a:hover{color:var(--fg)}
+.fw-credit-list + .fw-credit,.fw-credit + .fw-credit{margin-top:16px}
 
 /* The one-screen shell: with scripts running, the tree drawn and a window at least 520px tall, the page does not scroll. The
    head and the search stay where they are, the drawing takes all the rest, and a thin strip at the foot holds Credits and the
@@ -477,6 +488,8 @@ body:has(.fw.is-map){background:#04141f}
   .fw.is-live .fw-credits-title{margin-top:12px}
   .fw.is-live .fw-suggest-box{left:auto;right:12px;width:min(440px,calc(100% - 24px));padding:12px 16px}
   .fw.is-live .fw-suggest-box.is-open{display:block}
+  /* Suggest a change has its own button here, so the Credits box need not repeat it */
+  .fw.is-live #fw-credits .fw-suggest{display:none}
 }
 
 /* phones: a smaller title; the details are a sheet along the bottom of the tree, so the tree above it stays in view and in
@@ -513,6 +526,12 @@ body:has(.fw.is-map){background:#04141f}
   .fw-grow:focus-visible{outline-offset:-3px}
   .fw-grow svg{width:24px;height:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .fw-panel.is-tall .fw-grow svg{transform:rotate(180deg)}
+  .fw-suggest.is-panel{border-radius:0 0 13px 13px}
+  .fw-panel:not(.is-tall) .fw-suggest.is-panel{display:none}
+  .fw-panel.is-snug [data-p="crumb"]{display:none}
+  /* has-line: there is room for it (frameworkPanel.ts); without it the handle leads to the suggestions */
+  .fw-panel.has-line:not(.is-tall) .fw-suggest-line{display:block;flex-shrink:0;width:100%;min-height:40px;padding:0 16px;border:0;border-radius:0 0 13px 13px;background:var(--bg);color:var(--link);font:inherit;font-size:13px;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .fw-suggest-line:focus-visible{outline-offset:-3px}
 }
 @media (prefers-reduced-motion:reduce){
   .fw-node circle,.fw-node text,.fw-tool-mark,.fw-link,.fw-panel,.fw-panel.open,.fw-copy,.fw-view,.fw-zoom,.fw-q,.fw-zoom-btn,.fw-x,.fw-view-btn,.fw-mline,.fw-map-hint,.fw-learn-pill,.fw-credits-open::before{transition:none}

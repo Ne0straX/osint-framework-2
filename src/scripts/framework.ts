@@ -4,9 +4,11 @@
 // The search box is adapted from the OSINT Framework's arf.js (lines 296 to 415 and 655 to 665). Copyright (c) 2017 Justin Nordine, MIT licence: public/licences/osint-framework.txt.
 import { FRAMEWORKS, libraryHref, libraryIdOf, librarySearchHref, partOf, pivotHref } from '../lib/frameworkData';
 import type { Details, ToolDetails, TreeItem } from '../lib/frameworkData';
-import { deepestOpen, parseAddress, writeAddress } from '../lib/frameworkAddress';
+import { deepestOpen, parseAddress, refreshedHash, writeAddress } from '../lib/frameworkAddress';
+import { SHORT_SHEET } from '../lib/frameworkView';
+import { keepPlaces } from '../lib/frameworkPlace';
 import type { Address, ViewName } from '../lib/frameworkAddress';
-import { find, heldValue, maybeUsername, nearest, pathLine } from '../lib/frameworkSearch';
+import { find, heldValue, maybeUsername, nearest, pathLine, weightOf } from '../lib/frameworkSearch';
 import { KIND_WORD, withA } from '../lib/frameworkText';
 import { suggestLinks } from '../lib/suggest';
 import { EXAMPLES_BY_FIELD } from '../lib/frameworkHint';
@@ -22,8 +24,20 @@ import type { TreeNode, TreeView } from './frameworkTree';
 const SEARCH_WAIT = 200;
 /** milliseconds after the last change before the page's address is brought up to date */
 const ADDRESS_WAIT = 150;
-/** how much of the drawing the details cover on a phone before the reader opens them out (framework.css has the same 46%) */
-const SHORT_SHEET = 0.46;
+
+/**
+ * True once, when the reader has just refreshed this page: it then starts clean. Opening a shared link and coming back
+ * with the Back button are not a refresh, nor is a phone's browser loading a tab again that it had put to sleep.
+ */
+let firstRun = true;
+function refreshed(): boolean {
+  if (!firstRun) return false;
+  firstRun = false;
+  const load = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (load?.type !== 'reload' || (document as { wasDiscarded?: boolean }).wasDiscarded) return false;
+  // moving between the site's pages does not load them anew, so it may be another page that was refreshed
+  return new URL(load.name).pathname === location.pathname;
+}
 
 export async function initFramework(el: HTMLElement): Promise<() => void> {
   const q = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)!;
@@ -91,6 +105,8 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
   const isTool = (d: TreeNode) => d.data.kind === 'tool';
   /** the entry whose branch a node is drawn on: a tool stands on the dot of the technique it hangs under */
   const upOf = (d: TreeNode): TreeNode => (isTool(d) && d.parent ? d.parent as TreeNode : d);
+  /** what was last read inside each branch */
+  const places = keepPlaces<TreeNode>();
   /** fetches one part's details file, once */
   let details: (part: string) => Promise<void> = () => Promise.resolve();
   // The details panel lies over the drawing: on a desk it is a drawer down the right of the window (its width, and a
@@ -98,7 +114,9 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
   // under it. (offsetWidth, not the drawn box: the drawer is still sliding in when the tree is asked.)
   const cover = () => {
     if (!panelEl.classList.contains('open')) return { right: 0, bottom: 0 };
-    return matchMedia('(max-width:768px)').matches ? { right: 0, bottom: Math.min(panelEl.offsetHeight, Math.round(stage.clientHeight * SHORT_SHEET)) } : { right: panelEl.offsetWidth + 16, bottom: 0 };
+    // (opened out over the tree, it counts at its small height; with its details still on their way, at its full one)
+    const usual = Math.round(stage.clientHeight * SHORT_SHEET);
+    return matchMedia('(max-width:768px)').matches ? { right: 0, bottom: panelEl.classList.contains('is-tall') ? usual : Math.max(panelEl.offsetHeight, panelEl.hasAttribute('aria-busy') ? usual : 0) } : { right: panelEl.offsetWidth + 16, bottom: 0 };
   };
   try {
     view = createTree(stage, data, {
@@ -106,15 +124,20 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
       shortRoot: FRAMEWORKS.find((f) => f.field === el.dataset.field)?.short,
       // arf.js 137 to 145. There a click opens the panel for a tool and opens or closes anything else. Here every
       // technique has details, so a click on a branch does both, in one redraw: a second click on the same branch
-      // closes it and its details together. A tool opens a panel of its own.
+      // closes it and its details together. A tool opens a panel of its own. A branch closed with one of its tools
+      // open shows its own details meanwhile, and brings the tool back when it is opened again.
       node(d) {
         const branch = hasKids(d);
         if (branch) view.toggle(d);
-        const open = panel.pick(d);
+        let on: TreeNode | null = d;
+        // a branch that opens always has details beside it, so the tree and the panel cannot fall out of step
+        if (branch && d.children) panel.show(on = places.within(d));
+        else if (!panel.pick(d)) on = null;
         // the node stays where the reader clicked it, and clear of the panel, while the tree moves round it
         view.update(d);
-        announce.textContent = open ? `Details shown: ${d.data.name}` : 'Details closed';
-        changed();
+        announce.textContent = on ? `Details shown: ${on.data.name}` : 'Details closed';
+        // closing a branch is not reading it: what was open inside it is kept
+        if (branch && !d.children) requestSync(); else changed();
       },
       // (no click on the background closes the drawer: it stays out until its cross or Escape)
       // the pointer or the keyboard resting on a node: its details are fetched now, so its card is whole when opened
@@ -243,6 +266,7 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
     hideResults();
     hint.wake();
     if (panel.current()) panel.close();
+    places.clear();
     map?.pick(null);
     map?.found(null);
     view.reset();
@@ -294,8 +318,8 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
   }
   /** Reset is offered only while there is something to close */
   function showReset() { q('[data-reset]').hidden = !view.openBranches().length; }
-  /** something the address records has changed */
-  function changed() { requestSync(); }
+  /** something the address records has changed, or what the reader is on */
+  function changed() { places.read(panel.current()); requestSync(); }
 
   // --- tree or mind map: two views in the same box, one shown at a time (Learn has its own page). ---
   const viewBtns = [...el.querySelectorAll<HTMLButtonElement>('[data-view]')];
@@ -371,6 +395,7 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
     if (sel && sel !== view.root) {
       view.openTo(sel);
       panel.show(sel);
+      places.read(sel);
     }
     view.update();
     return sel && sel !== view.root ? sel : null;
@@ -400,6 +425,7 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
       else changed();
     } else if (!location.hash && mapOn) setView('tree');
   }, { signal: stop.signal });
+  if (refreshed()) try { history.replaceState(history.state, '', location.pathname + refreshedHash(location.hash)); } catch { /* the page then opens as its address says */ }
   const asked0 = parseAddress(location.hash);
   // the page is leaving for Learn OSINT: nothing more to set up
   if (learnMoved(asked0)) return () => stop.abort();
@@ -416,9 +442,9 @@ export async function initFramework(el: HTMLElement): Promise<() => void> {
   const input = q<HTMLInputElement>('[data-search]');
   const results = q('[data-results]');
   const entries = view.all.map((node) => {
-    const { kind, name, description } = node.data;
+    const { name, description } = node.data;
     // of two that answer as well, the technique comes before a tool, and the larger subject before the smaller
-    const weight = kind === 'tool' ? 0 : kind === 'family' || kind === 'technique' ? 3 + Math.min(3, (node.data.children?.length ?? 0) / 5) : 1;
+    const weight = weightOf(node.data);
     const up = node.parent && node.parent !== view.root ? (node.parent as TreeNode).data.name : undefined;
     return { name, description, up, weight, node };
   });

@@ -7,6 +7,9 @@ export interface Entry {
   /** the name of the entry it sits under */ up?: string;
   /** a nudge up the list for the larger subjects, 0 to 6 */ weight?: number;
 }
+/** How large a subject an item is, for `weight`. Past a dozen things under it size says no more, so an entry with many tools does not pass the one it sits under. */
+export const weightOf = (n: { kind?: string; children?: readonly unknown[] }): number =>
+  n.kind === 'tool' ? 0 : n.kind === 'family' || n.kind === 'technique' ? 3 + Math.min(3, (n.children?.length ?? 0) / 4) : 1;
 /** the most results shown */
 export const MAX_RESULTS = 50;
 /** with fewer sure matches than this, the loose ones fill the list up to it; with more, they are left out */
@@ -57,7 +60,7 @@ const SAME: string[][] = [
   ['website', 'site', 'domain'],
   ['crypto', 'cryptocurrency', 'bitcoin', 'btc', 'ethereum', 'blockchain', 'wallet'],
   ['password', 'credential', 'breach', 'leak', 'hacked', 'pwned'],
-  ['fake', 'ai', 'synthetic', 'manipulated', 'deepfake', 'generated', 'edited', 'photoshopped', 'real', 'genuine', 'authentic'],
+  ['fake', 'synthetic', 'manipulated', 'deepfake', 'generated', 'edited', 'photoshopped', 'real', 'genuine', 'authentic'],
   ['dark', 'onion', 'tor', 'darknet', 'darkweb', 'deepweb'],
   ['dead', 'death', 'obituary', 'cemetery', 'grave'],
   ['ancestor', 'ancestry', 'genealogy', 'family'],
@@ -82,17 +85,26 @@ const SAME: string[][] = [
   ['charity', 'nonprofit', 'ngo'],
   ['fingerprint', 'fingerprinting'],
   ['ad', 'advert', 'advertising', 'advertisement'],
-  ['salary', 'tax', 'finance', 'financial'],
+  ['tax', 'finance', 'financial'],
+  ['salary', 'pay', 'payroll', 'wage', 'earnings'],
 ];
 const alike = new Map<string, Set<string>>();
 for (const group of SAME) {
   const stems = group.map(stem);
   for (const s of stems) { const set = alike.get(s) ?? new Set<string>(); stems.forEach((x) => { if (x !== s) set.add(x); }); alike.set(s, set); }
 }
+/** the words of those groups alone: a brand or a network that only leads somewhere is not an everyday word */
+const EVERYDAY = new Set(SAME.flat().map(stem));
 /** Words that lead to another word, but not back: one social network is no answer to a search for another. */
 const LEADS: Record<string, string[]> = {
   facebook: ['social'], instagram: ['social'], twitter: ['social'], tiktok: ['social'], linkedin: ['social'], snapchat: ['social'], tweet: ['twitter', 'social', 'content'], post: ['social', 'content'],
   handle: ['username'], nickname: ['username'], alias: ['username'], screenname: ['username'], safe: ['safety', 'security'],
+  typosquatting: ['alike'], typosquat: ['alike'], homograph: ['alike'], lookalike: ['alike'], defaced: ['defacement'],
+  steam: ['gaming'], xbox: ['gaming'], playstation: ['gaming'], game: ['gaming'], gamer: ['gaming'], gamertag: ['gaming'],
+  fugitive: ['wanted'], earn: ['pay'], ebay: ['marketplace'], craigslist: ['marketplace'], gumtree: ['marketplace'],
+  cctv: ['webcam'], gps: ['coordinates'], hiking: ['trail'], hike: ['trail'], undersea: ['cable'], submarine: ['cable'], tank: ['military'], drone: ['military'], weapon: ['military'], missile: ['military'],
+  ai: ['synthetic', 'generated', 'deepfake'],
+  clone: ['copy'], mirror: ['copy'], youtube: ['video'], parcel: ['shipment'], package: ['parcel'], timetable: ['schedule'],
   photo: ['media'], photograph: ['media'], picture: ['media'], pic: ['media'], image: ['media'], video: ['media'], website: ['web'], site: ['web'], verify: ['verification'],
 };
 for (const [w, to] of Object.entries(LEADS)) { const set = alike.get(stem(w)) ?? new Set<string>(); to.forEach((x) => set.add(stem(x))); alike.set(stem(w), set); }
@@ -101,8 +113,17 @@ const JOINED: Array<[RegExp, string]> = [
   [/\be[\s-]mails?\b/g, 'email'], [/\buser[\s-]names?\b/g, 'username'], [/\bgeo[\s-]?locat(?:e|ion|ing)\b/g, 'geolocation'], [/\bmeta[\s-]data\b/g, 'metadata'],
   [/\bsub[\s-]domains?\b/g, 'subdomain'], [/\bdata[\s-]?bases?\b/g, 'database'], [/\bdeep[\s-]fakes?\b/g, 'deepfake'], [/\bblock[\s-]chains?\b/g, 'blockchain'],
   [/\bnumber plates?\b|\blicen[cs]e plates?\b/g, 'plate'], [/\bdark[\s-]?(?:web|net)\b/g, 'dark web'], [/\bwi[\s-]?fi\b/g, 'wifi'], [/\bsock[\s-]?puppets?\b/g, 'sock puppet'],
-  [/\bfamily (?:tree|history)\b/g, 'genealogy'], [/\bopsec\b/g, 'operational security'], [/\b(?:photo|image|picture) locators?\b/g, 'photo location'],
+  [/\b(?:short|shortened|tiny) (?:url|link)s?\b|\b(?:url|link) shorteners?\b/g, 'short link'],
+  [/\belectoral (?:roll|register)s?\b/g, 'voter records'], [/\bsecond[\s-]?hand\b/g, 'marketplace'],
+  [/\bplagiaris(?:m|ed|e|ing)\b/g, 'copied text'],
+  [/\b(?:zip|post(?:al)?)[\s-]?codes?\b/g, 'address coordinates'], [/\b(?:car|road|traffic) (?:crash|accident|collision)(?:es|s)?\b/g, 'road crash'], [/\bdownloaders?\b/g, 'download'],
+  [/\bfamily (?:tree|history)\b/g, 'genealogy'], [/\bopsec\b/g, 'operational security'], [/\b(?:photo|image|picture) locat(?:or|ion)s?\b/g, 'photo geolocation'],
+  // engines by the name of their picture search
+  [/\bgoogle lens\b/g, 'google images'], [/\bbing visual search\b/g, 'bing images'], [/\bbaidu shitu\b/g, 'baidu images'],
 ];
+
+/** Words for a subject whose entry has another name. That entry comes first, and what holds the words as typed after it. */
+const RENAMED: [RegExp, string] = [/\breal estate\b|\bestate agents?\b/g, 'property listings'];
 
 /** The words a query is judged on: those an entry has to hold, and those that only help it up the list. */
 function askedFor(query: string): { must: string[]; may: string[] } {
@@ -167,16 +188,23 @@ function judge(asked: { must: string[]; may: string[] }, phrase: string, e: Entr
   for (const w of asked.may) { const m = meets(w, r); score += m.sure >= MEANT ? m.score / 3 : m.score / 6; }
   // the query as typed
   const typed = wordsOf(phrase);
-  if (r.name === phrase || (typed.length && typed.length === r.names.length && holds(r.names, typed) === 0)) score += 60;
+  // a tool named with everyday words only, such as Photo Location, does not pass the entry about the subject
+  const everyday = e.weight === 0 && r.names.length > 1 && r.names.every((w) => EVERYDAY.has(stem(w)));
+  if (r.name === phrase || (typed.length && typed.length === r.names.length && holds(r.names, typed) === 0)) score += everyday ? 0 : 60;
   else if (typed.length) {
     const at = holds(r.names, typed);
-    if (at === 0) score += typed.length > 1 ? 14 : 3;
-    else if (at > 0) score += typed.length > 1 ? 9 : 1;
+    // a tool that starts with the words (its weight is 0) stays behind the entry about them
+    if (at === 0) score += typed.length > 1 ? (e.weight === 0 ? 8 : 14) : 3;
+    else if (at > 0) score += typed.length > 1 ? (e.weight === 0 ? 5 : 9) : 1;
+    // the same words with another ending: "wedding registry" and "Gift and wedding registries"
+    else if (typed.length > 1 && e.weight !== 0 && holds(r.nameStems, typed.map(stem)) >= 0) score += 6;
     else if (phrase.length > 2 && r.name.startsWith(phrase)) score += 2;
     else if (phrase.length > 3 && r.text.includes(phrase)) score += 1;
   }
+  // its own name, letter for letter, whatever its signs do to the words: "That'sThem"
+  if (r.name === phrase) sure = NAMED;
   // a name that is about the query and little else, then the larger subjects, ahead of the rest
-  if (named) score += 6 * (named / Math.max(r.names.length, asked.must.length)) + Math.min(6, e.weight ?? 0);
+  if (named && !everyday) score += 6 * (named / Math.max(r.names.length, asked.must.length)) + Math.min(6, e.weight ?? 0);
   // of several words, one in the name carries the others
   if (sure && named && asked.must.length > 1) sure = Math.max(sure, TOLD);
   return { score, sure, missed, named };
@@ -192,7 +220,14 @@ function judge(asked: { must: string[]; may: string[] }, phrase: string, e: Entr
 export function find<T extends Entry>(query: string, entries: readonly T[]): T[] {
   const phrase = plain(query).trim().replace(/\s+/g, ' ');
   if (!phrase) return [];
-  const asked = askedFor(phrase);
+  const renamed = phrase.replace(...RENAMED);
+  if (renamed === phrase) return look(phrase, phrase, entries);
+  return [...new Set([...look(renamed, phrase, entries), ...look(phrase, phrase, entries)])].slice(0, MAX_RESULTS);
+}
+
+/** `words` are what an entry is judged on, `phrase` is the query as it was typed. */
+function look<T extends Entry>(words: string, phrase: string, entries: readonly T[]): T[] {
+  const asked = askedFor(words);
   const out: Array<{ e: T; score: number; sure: number; at: number }> = [];
   entries.forEach((e, at) => {
     if (!asked.must.length) {

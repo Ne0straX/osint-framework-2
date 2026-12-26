@@ -75,15 +75,15 @@ export interface TreeItem {
   /** listed in the Learn tab under this kind */
   learn?: Learn;
   /** what spots or counters this one, and how */
-  counteredBy?: Array<{ id: string; why: string }>;
+  counteredBy?: Array<{ id: string; why?: string }>;
   /** what this one spots or counters, and how */
-  counters?: Array<{ id: string; why: string }>;
+  counters?: Array<{ id: string; why?: string }>;
   /** the techniques this one grew out of */
   from?: string[];
   /** the techniques that grew out of this one */
   to?: string[];
   /** the same idea in another field, and why the two are linked */
-  related?: Array<{ id: string; why: string }>;
+  related?: Array<{ id: string; why?: string }>;
   /** a tool: its entry in the site's tool library, and how it is used (form and access, the library's own words) */
   link?: string; form?: string; access?: string;
   /** a technique: the part of the library most of its tools are in, and how many tools there are not in the tree */
@@ -456,7 +456,9 @@ export function build(techniques: Technique[], edges: Edge[]): TreeItem {
  * alone; the details are small files of their own, one for each part, loaded as a card needs them.
  */
 export const DETAIL_KEYS = ['why', 'year', 'who', 'origin', 'source', 'roots', 'headed', 'more', 'rare', 'steps', 'stepsSource', 'practice'] as const;
-export type Details = Partial<Pick<TreeItem, (typeof DETAIL_KEYS)[number]>>;
+/** Links that give a reason. The tree file keeps where they lead, for the map; the reasons are details, read on a card. */
+export const REASONED = ['related', 'counters', 'counteredBy'] as const;
+export type Details = Partial<Pick<TreeItem, (typeof DETAIL_KEYS)[number] | (typeof REASONED)[number]>>;
 
 /** How deep a family lies under the root: root, field, top branch, family. */
 export const PART_DEPTH = 3;
@@ -478,6 +480,7 @@ export function splitTree(root: TreeItem): { tree: TreeItem; details: Record<str
     const out: TreeItem = { ...n };
     const kept: Record<string, unknown> = {};
     for (const k of DETAIL_KEYS) if (out[k] !== undefined) { kept[k] = out[k]; delete out[k]; }
+    for (const k of REASONED) if (out[k]) { kept[k] = out[k]; out[k] = out[k]!.map(({ id }) => ({ id })); }
     const part = partOf(path);
     if (part !== null && (path.length === 2 || path.length === PART_DEPTH + 1)) details[part] ??= {};
     if (part !== null && Object.keys(kept).length) (details[part] ??= {})[n.id] = kept as Details;

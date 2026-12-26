@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { find, lettersApart, nearest, MAX_NEAREST } from '../src/lib/frameworkSearch.ts';
-import { briefName, columns, curveFor, rowSpread, rootFits, rowsFor, CURVE_NARROW, ROW, ROWS_LEAST } from '../src/lib/frameworkView.ts';
+import { briefName, columns, curveFor, rowSpread, rootFits, rootSet, rowsFor, CURVE_NARROW, ROW, ROWS_LEAST } from '../src/lib/frameworkView.ts';
 
 const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const names = (list) => list.map((e) => e.name);
@@ -61,7 +61,13 @@ test('a phone: the sheet opens out to nearly the whole screen, and the tree stan
   assert.equal(briefName('People'), 'People');
   assert.equal(briefName('(all)'), '(all)');
   assert.equal(rootFits(390, 45, 200), true);
-  assert.equal(rootFits(390, 95, 260), false, 'the mark stands alone when its name would shrink the rest');
+  assert.equal(rootFits(390, 95, 260), false, 'the name is set smaller when it would shrink the rest');
+  // the red mark always carries a word: full size where it fits, smaller where it does not, never under 10
+  assert.deepEqual(rootSet(390, 45, 200), { size: 13, curve: CURVE_NARROW });
+  for (const w of [320, 360, 390, 412]) for (const [root, first] of [[92, 233], [62, 268]]) {
+    const { size, curve } = rootSet(w, root, first);
+    assert.ok(size >= 10 && size <= 13 && curve <= CURVE_NARROW, `${w} ${root}: ${size}`);
+  }
 });
 
 test('Copy link is in the panel, and every section title there is a real heading', () => {

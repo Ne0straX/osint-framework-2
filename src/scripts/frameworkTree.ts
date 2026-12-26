@@ -21,8 +21,8 @@ import { zoom as zoomBehaviour, zoomIdentity, zoomTransform } from 'd3-zoom';
 import type { D3ZoomEvent } from 'd3-zoom';
 import 'd3-transition';
 import type { TreeItem } from '../lib/frameworkData';
-import { DURATION, EDGE, HEIGHT, NAME_GAP, NARROW, PAN, RADIUS, ROOT_PAD, ROW, RADIUS_FOUND, WIDTH, ZOOM_RANGE, briefName, centreOn, columns, curveFor, easeOut, fit, intoView, lineStop, rootFits, rootMark, rowSpread, rowsFor, roomFor, showKids, wayTo } from '../lib/frameworkView';
-import type { Seen, Spot } from '../lib/frameworkView';
+import { DURATION, EDGE, HEIGHT, NAME_GAP, NAME_SIZE, NARROW, PAN, RADIUS, ROW, RADIUS_FOUND, WIDTH, ZOOM_RANGE, briefName, centreOn, columns, curveFor, easeOut, fit, intoView, lineStop, offControls, rootSet, rootMark, rowSpread, rowsFor, roomFor, showKids, wayTo } from '../lib/frameworkView';
+import type { Control, Seen, Spot } from '../lib/frameworkView';
 
 export type TreeNode = HierarchyPointNode<TreeItem> & {
   /** where the node was drawn last, for the next move to start from */
@@ -74,6 +74,8 @@ export interface TreeView {
 
 export const hasKids = (d: TreeNode): boolean => !!(d.children || d._children);
 
+/** how wide the Reset button is, before it shows */
+const RESET = 64;
 /** `cover` says how much of the drawing's box a panel is hiding, on the right or along the bottom. */
 export function createTree(host: HTMLElement, data: TreeItem, on: { node(d: TreeNode): void; background?(): void; cover(): { right: number; bottom: number }; hover?(d: TreeNode): void; /** the drawing has been redrawn: which branches are open may have changed */ changed?(): void; /** the root's name in a narrow window */ shortRoot?: string }): TreeView {
   // opening and closing is a move, unless the reader has asked for less motion
@@ -154,20 +156,30 @@ export function createTree(host: HTMLElement, data: TreeItem, on: { node(d: Tree
   const setMain = () => { for (const m of main) m.d.w = narrow ? m.brief : m.full; };
   setMain();
   const first = Math.max(0, ...(via?._children ?? via?.children ?? root.children ?? []).map((d) => (d as TreeNode).w));
-  // where even the short name would push the others under a readable size the mark stands alone: the page's title and tabs say it
-  const bare = () => narrow && !rootFits(box.width, rootW.short, first);
-  const rootName = () => (bare() ? '' : narrow && on.shortRoot ? on.shortRoot : root.data.name);
-  /** the root's mark: round its name, or a dot of its own without one */
+  // where even the short name would push the others under a readable size it is set smaller
+  const set = () => (narrow ? rootSet(box.width, rootW.short, first) : { size: NAME_SIZE, curve: curveFor(box.width) });
+  const rootName = () => (narrow && on.shortRoot ? on.shortRoot : root.data.name);
+  /** the root's mark, round its name */
   const markShape = (mark: Selection<SVGRectElement, TreeNode, SVGGElement, unknown>) => {
-    const tall = bare() ? 2 * ROOT_PAD : 24;
-    mark.attr('y', -tall / 2).attr('height', tall).attr('rx', bare() ? ROOT_PAD : 10);
+    const tall = set().size + 11;
+    mark.attr('x', rootMark(root.w).x).attr('width', rootMark(root.w).width).attr('y', -tall / 2).attr('height', tall).attr('rx', 10);
   };
-  const setRoot = () => { root.w = bare() ? 0 : narrow ? rootW.short : rootW.full; };
+  const placeName = (name: Selection<SVGTextElement, TreeNode, SVGGElement, unknown>) => {
+    name.attr('x', rootMark(root.w).textX).style('font-size', `${set().size}px`);
+  };
+  const setRoot = () => { root.w = narrow ? rootW.short * set().size / NAME_SIZE : rootW.full; };
   setRoot();
   /** what the reader can see of the drawing: not the part below the window, nor what a panel covers */
   const seen = (): Seen => {
     const below = window.innerHeight - svgEl.getBoundingClientRect().top;
     return { width: box.width, height: below > 0 ? Math.min(box.height, below) : box.height, ...on.cover() };
+  };
+
+  /** the buttons that float in the corners of the drawing. (Reset joins the others once a branch is open, so its room is kept.) */
+  const controls = (): Control[] => {
+    const at = svgEl.getBoundingClientRect();
+    return [...(host.closest('.fw') ?? host).querySelectorAll('.fw-view, .fw-zoom')].map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ r }) => r.width)
+      .map(({ e, r }) => ({ left: r.left - at.left, right: r.right - at.left + (e.querySelector('[data-reset][hidden]') ? RESET : 0), top: r.top - at.top, bottom: r.bottom - at.top }));
   };
 
   // arf.js 96 to 98 and 125 to 127, with room made for the names: the rows are spread until none is closer than
@@ -180,7 +192,7 @@ export function createTree(host: HTMLElement, data: TreeItem, on: { node(d: Tree
     const spread = rows * rowSpread(nodes, ROW / rows);
     const widest: number[] = [];
     nodes.forEach((d) => { widest[d.depth] = Math.max(widest[d.depth] ?? 0, d.w); });
-    const col = columns(widest, curveFor(box.width));
+    const col = columns(widest, set().curve);
     nodes.forEach((d) => {
       d.x = HEIGHT / 2 + (d.x - HEIGHT / 2) * spread;
       d.y = col.at[d.depth];
@@ -234,7 +246,7 @@ export function createTree(host: HTMLElement, data: TreeItem, on: { node(d: Tree
 
     // The rows and columns make room for what has opened, which would carry the node the reader chose away from
     // under the pointer: the whole drawing moves the other way by as much, in step, so that node stays put. If a
-    // panel would cover it, or it is at the very edge, it is brought clear as well.
+    // panel or a button would cover it, or it is at the very edge, it is brought clear as well.
     if (hold && narrow && hold.children) {
       // a phone has no room for the branch and what came out of it: what came out is shown, and the branch slides away
       toKids(hold);
@@ -244,11 +256,11 @@ export function createTree(host: HTMLElement, data: TreeItem, on: { node(d: Tree
       const at = { x: t.x + was.y * t.k, y: t.y + was.x * t.k };
       const nudge = intoView(at, s);
       // a branch that has just opened makes room on its right for what came out of it, as long as its own name
-      // stays in sight
-      if (hold.children) {
-        const far = (Math.max(...hold.children.map((c) => c.y)) - hold.y) * t.k;
-        nudge.x = roomFor(at.x, nudge.x, s, far, (NAME_GAP + hold.w) * t.k);
-      }
+      // stays in sight; an entry with nothing under it only needs its own name in sight
+      const far = hold.children ? (Math.max(...hold.children.map((c) => c.y)) - hold.y) * t.k : -RADIUS;
+      nudge.x = roomFor(at.x, nudge.x, s, far, (NAME_GAP + hold.w) * t.k);
+      const x = at.x + nudge.x;
+      nudge.y += offControls({ left: x - (NAME_GAP + hold.w) * t.k, right: x + RADIUS_FOUND * t.k, y: at.y + nudge.y }, controls(), s);
       const dx = was.y - hold.y + nudge.x / t.k, dy = was.x - hold.x + nudge.y / t.k;
       // The drawing moves in a straight line and in step with the nodes, a little at each tick, so the two cancel
       // all the way and a turn of the wheel meanwhile is kept. (A transition handed to d3-zoom flies there on its
@@ -322,11 +334,9 @@ export function createTree(host: HTMLElement, data: TreeItem, on: { node(d: Tree
 
     // the root's name, the framework's, sits on a red mark of its own, behind its text
     const rootEnter = nodeEnter.filter((d) => !d.parent).classed('is-root', true);
-    rootEnter.select('text').attr('x', (d) => rootMark(d.w).textX);
+    rootEnter.select<SVGTextElement>('text').call(placeName);
     rootEnter.insert('rect', 'text')
       .attr('class', 'fw-root-mark')
-      .attr('x', (d) => rootMark(d.w).x)
-      .attr('width', (d) => rootMark(d.w).width)
       .call(markShape);
 
     // a tool of the library is a leaf of its own look; what it is is in the library, where a click takes the reader
@@ -460,8 +470,8 @@ export function createTree(host: HTMLElement, data: TreeItem, on: { node(d: Tree
     setMain();
     for (const m of main) vis.selectAll<SVGGElement, TreeNode>('g.fw-node').filter((d) => d === m.d).select('text').text(nameOf(m.d));
     const g = vis.selectAll<SVGGElement, TreeNode>('g.fw-node.is-root');
-    g.select('text').attr('x', rootMark(root.w).textX).text(rootName());
-    g.select<SVGRectElement>('.fw-root-mark').attr('x', rootMark(root.w).x).attr('width', rootMark(root.w).width).call(markShape);
+    g.select<SVGTextElement>('text').text(rootName()).call(placeName);
+    g.select<SVGRectElement>('.fw-root-mark').call(markShape);
     update();
   }
   const openBranches = () => root.descendants().filter((d) => d.children && d !== root && d !== via) as TreeNode[];

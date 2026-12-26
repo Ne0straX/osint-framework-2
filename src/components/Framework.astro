@@ -164,7 +164,7 @@ const forms = Object.values(TOOL_FORM);
           <button type="button" class="fw-x" data-panel-close aria-label="Close details">&#x2715;</button>
         </div>
         <div class="fw-panel-body" data-p="body">
-          <!-- an entry: description, led to, similar and tools, in that order, then the rest -->
+          <!-- an entry: what it is and how it works first, then similar and tools, then reading and practice -->
           <div class="fw-entry" data-p="entry">
             <div class="fw-cta" data-p="cta" hidden>
               <a class="btn btn-main" data-p="open" target="_blank" rel="noopener noreferrer"></a>
@@ -180,27 +180,15 @@ const forms = Object.values(TOOL_FORM);
               <span data-p="desc"></span>
             </div>
 
+            <div class="fw-part" data-p="why-s" hidden>
+              <h3 class="fw-lbl">What sets it apart</h3>
+              <span data-p="why"></span>
+            </div>
+
             <div class="fw-part" data-p="to-s" hidden>
               <h3 class="fw-lbl">Led to</h3>
               <span class="fw-how" data-p="to-how"></span>
               <ul class="fw-links" data-p="to"></ul>
-            </div>
-
-            <div class="fw-part" data-p="related-s" hidden>
-              <h3 class="fw-lbl">Similar</h3>
-              <ul class="fw-links" data-p="related"></ul>
-            </div>
-
-            <div class="fw-part" data-p="tools-s" hidden>
-              <h3 class="fw-lbl" data-p="tools-lbl">Tools in the library</h3>
-              <ul class="fw-links fw-tools" data-p="tools"></ul>
-              <p class="fw-onward" data-p="more-in" hidden></p>
-              <p class="fw-onward" data-p="pivot" hidden></p>
-            </div>
-
-            <div class="fw-part" data-p="why-s" hidden>
-              <h3 class="fw-lbl">What sets it apart</h3>
-              <span data-p="why"></span>
             </div>
 
             <div class="fw-part" data-p="steps-s" hidden>
@@ -245,6 +233,18 @@ const forms = Object.values(TOOL_FORM);
             <div class="fw-part" data-p="rare-s" hidden>
               <h3 class="fw-lbl">Little-known facts</h3>
               <ul class="fw-links fw-extras" data-p="rare"></ul>
+            </div>
+
+            <div class="fw-part" data-p="related-s" hidden>
+              <h3 class="fw-lbl">Similar</h3>
+              <ul class="fw-links" data-p="related"></ul>
+            </div>
+
+            <div class="fw-part" data-p="tools-s" hidden>
+              <h3 class="fw-lbl" data-p="tools-lbl">Tools in the library</h3>
+              <ul class="fw-links fw-tools" data-p="tools"></ul>
+              <p class="fw-onward" data-p="more-in" hidden></p>
+              <p class="fw-onward" data-p="pivot" hidden></p>
             </div>
 
             <div class="fw-part" data-p="more-s" hidden>
@@ -295,8 +295,12 @@ const forms = Object.values(TOOL_FORM);
 
           </div>
 
-          <SuggestChange class="is-panel" where={fw.name} />
         </div>
+
+        <!-- below the part that scrolls, so it is always in view at the bottom of the panel; a phone's small sheet has room
+             for one line, which opens the sheet out -->
+        <button type="button" class="fw-suggest-line" data-panel-suggest>Suggest a fix or a change</button>
+        <SuggestChange class="is-panel" where={fw.name} />
       </aside>
     </div>
 
@@ -314,8 +318,13 @@ const forms = Object.values(TOOL_FORM);
       <div class="fw-credits-box" id="fw-credits" data-credits role="region" aria-label="Credits" tabindex="0">
         <h2 class="fw-credits-title">Credits</h2>
         {fw.field === 'osint' && <p class="fw-credit is-own">Everything here is what I have gathered over years of studying, researching and practising OSINT. My reads and favourite books are all in the <a href="/osint-framework-2/learn/">Learn OSINT</a> page, for you to have a look.</p>}
-        <p class="fw-credit">The tree, the search, the panels and the layout of this page are adapted from the <a href="https://osintframework.com/" rel="noopener noreferrer">OSINT Framework</a> by Justin Nordine (<a href="https://github.com/lockfale/OSINT-Framework" rel="noopener noreferrer">its source</a>), used under the MIT licence (<a href="/licences/osint-framework.txt">licence notices</a>). The techniques and everything written about them are my own. This is my own project and is not affiliated with or endorsed by the OSINT Framework.</p>
-        <p class="fw-credit">The tree and the mind map are drawn with <a href="https://d3js.org/" rel="noopener noreferrer">D3</a> by Mike Bostock (<a href="https://github.com/d3/d3" rel="noopener noreferrer">its source</a>), used under the ISC licence (<a href="/licences/osint-framework.txt">licence notices</a>).</p>
+        <!-- the code this page uses, one line each: author, source, licence and its notice (both licences ask for the notice) -->
+        <p class="fw-credit-label">Code used</p>
+        <ul class="fw-credit-list">
+          <li>The tree, the search, the panels and the layout: adapted from the <a href="https://osintframework.com/" rel="noopener noreferrer">OSINT Framework</a> by Justin Nordine (<a href="https://github.com/lockfale/OSINT-Framework" rel="noopener noreferrer">its source</a>), used under the MIT licence (<a href="/licences/osint-framework.txt">licence notices</a>).</li>
+          <li>Drawing the tree and the mind map: <a href="https://d3js.org/" rel="noopener noreferrer">D3</a> by Mike Bostock (<a href="https://github.com/d3/d3" rel="noopener noreferrer">its source</a>), used under the ISC licence (<a href="/licences/osint-framework.txt">licence notices</a>).</li>
+        </ul>
+        <p class="fw-credit">The techniques and everything written about them are my own. This is my own project and is not affiliated with or endorsed by the OSINT Framework.</p>
         <p class="fw-credit">Each technique's sources are in its panel.</p>
         <SuggestChange class="fw-credit" where={fw.name} />
       </div>

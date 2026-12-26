@@ -7,7 +7,7 @@
 import { categoryHref, isWebLink, pivotHref } from '../lib/frameworkData';
 import type { Away, ToolDetails, TreeItem } from '../lib/frameworkData';
 import { pathLine } from '../lib/frameworkSearch';
-import { newest } from '../lib/frameworkView';
+import { SHORT_SHEET, newest, smallSheet } from '../lib/frameworkView';
 import { suggestLinks } from '../lib/suggest';
 import { ACTIVE_BADGE, ACTIVE_MEANS, GREY_BADGE, HAVE, KIND_WORD, LED_TO_HOW, STATUS_MEANS, STATUS_WORD, hostOf, moreTools, otherTools, priceLook, toolMarks, toolPanel, withA } from '../lib/frameworkText';
 import type { TreeNode } from './frameworkTree';
@@ -30,6 +30,8 @@ export interface Panel {
 const COPIED_FOR = 2000;
 /** a drag up or down the sheet's handle of at least this many pixels opens it out or brings it back */
 const DRAG = 24;
+/** in px: the least of an entry that a small sheet shows, the line about suggestions, and the sheet's two edges (framework.css) */
+const ENTRY_LEAST = 64, LINE_HIGH = 40, EDGES = 2;
 interface Closer { onclose: (() => void) | null; destroy(): void }
 
 /**
@@ -312,8 +314,25 @@ export function createPanel(el: HTMLElement, byId: ReadonlyMap<string, TreeNode>
   const grow = el.querySelector<HTMLButtonElement>('[data-panel-grow]')!;
   let closer: Closer | null = null;
   const isTall = () => el.classList.contains('is-tall');
-  /** the handle is there only when there is more to show, or to put back */
-  const canGrow = () => { const b = part('body'); el.classList.toggle('can-grow', isTall() || b.scrollHeight > b.clientHeight + 4); };
+  const phone = matchMedia('(max-width:768px)');
+  /** the handle is there only when there is more to show, or to put back; the small sheet's height, and whether it has
+   *  the line about suggestions, depend on how long the entry's name is. While the details are still `coming`, the text counts as long, so
+   *  the sheet does not grow over the tree once they are here */
+  const canGrow = (coming = false) => {
+    const b = part('body'), stage = el.offsetParent;
+    el.style.removeProperty('max-height');
+    el.classList.remove('is-snug');
+    // measured with the handle there, which takes some of the room
+    el.classList.add('can-grow');
+    const measure = () => phone.matches && !isTall() && stage
+      ? smallSheet(Math.round(stage.clientHeight * SHORT_SHEET) - EDGES, b.offsetTop, coming ? Infinity : b.scrollHeight, LINE_HIGH, ENTRY_LEAST) : null;
+    let sheet = measure();
+    // a long name on a small phone: the line about where the entry sits makes room first, and is there when it opens out
+    if (sheet?.height) { el.classList.add('is-snug'); sheet = measure(); }
+    el.classList.toggle('has-line', !!sheet?.line);
+    if (sheet?.height) el.style.maxHeight = `${sheet.height + EDGES}px`;
+    el.classList.toggle('can-grow', isTall() || b.scrollHeight > b.clientHeight + 4);
+  };
   function setTall(on: boolean) {
     el.classList.toggle('is-tall', on);
     grow.setAttribute('aria-expanded', String(on));
@@ -338,6 +357,11 @@ export function createPanel(el: HTMLElement, byId: ReadonlyMap<string, TreeNode>
   grow.addEventListener('pointercancel', () => { from = null; }, { signal: stop.signal });
   // the click that ends a drag is not a press (a key press has no pointer before it)
   grow.addEventListener('click', (e) => { if (dragged && e.detail) { dragged = false; return; } setTall(!isTall()); }, { signal: stop.signal });
+  // the one line about suggestions in a small sheet: the sheet opens out, with the whole of it at the bottom
+  el.querySelector('[data-panel-suggest]')?.addEventListener('click', () => {
+    setTall(true);
+    el.querySelector<HTMLAnchorElement>('[data-suggest] a')?.focus({ preventScroll: true });
+  }, { signal: stop.signal });
 
   // --- Copy link: where the panel's red button goes, the tool's own site or a technique's source, on the clipboard
   //. Without such a link the button is not shown. ---
@@ -365,9 +389,9 @@ export function createPanel(el: HTMLElement, byId: ReadonlyMap<string, TreeNode>
     fill(d);
     el.classList.add('open');
     reading(true);
-    canGrow();
     // the details of its field still on their way: the name and what it is are shown now, the rest when they come
     const coming = on.need?.(d);
+    canGrow(!!coming);
     // only the newest card's wait may end the busy mark, so one opened from a part already here clears it at once
     const wait = waits.next();
     if (!coming) { el.removeAttribute('aria-busy'); return; }

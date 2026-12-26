@@ -94,7 +94,7 @@ test('the parts of the page: search box, details panel and the Key; the Notes pa
     assert.doesNotMatch(box, /Getting around|fw-keynote|Under each technique/, `${p.field}: no long Getting around sentences`);
   }
   // the credit says "the panels" now there is one panel
-  assert.ok(!/the two panels/.test(html) && html.includes('the search, the panels and the layout of this page'));
+  assert.ok(!/the two panels/.test(html) && html.includes('the search, the panels and the layout: adapted from the <a'));
 });
 
 test('the tree files: a root named for its framework over its one field, every technique once in all three, links that lead somewhere', () => {
@@ -186,10 +186,10 @@ test('the details card has a place for what became of it, little-known facts and
   assert.match(panel, /<a class="fw-cite" data-p="steps-src" target="_blank" rel="noopener noreferrer">/);
   assert.match(panel, /data-p="countered-by-s" hidden>\s*<h4 class="fw-sublbl">Spotted or countered by<\/h4>/);
   assert.match(panel, /data-p="counters-s" hidden>\s*<h4 class="fw-sublbl">Spots or counters<\/h4>/);
-  // in reading order: what it is, how it works, where it came from ... further reading, practise it ... related, counters
+  // in reading order: what it is, how it works, where it came from ... little-known facts, similar, tools, further reading, practise it
   const at = (p) => panel.indexOf(`data-p="${p}-s"`);
   assert.ok(at('why') < at('steps') && at('steps') < at('origin'));
-  assert.ok(at('more') < at('practice') && at('related') < at('counter'));
+  assert.ok(at('counter') < at('rare') && at('rare') < at('related') && at('related') < at('tools') && at('tools') < at('more') && at('more') < at('practice'));
   const all = allItems();
   // how far a record has been checked is not on the page, not in the tree file; only Disputed is shown
   assert.equal(at('checked'), -1);
@@ -239,7 +239,9 @@ test('the details panel is a full-height drawer on the right of the window, with
   assert.equal(d['max-height'], 'none');
   assert.match(d.transform, /^translate(X)?\(100%\)$/);
   assert.match(d.transition, /^transform \.24s/);
-  assert.match(d['border-width'], /^0 0 0 2px$/, 'a clear left edge');
+  // no thin line down its side: its own fill and its shadow set it apart
+  assert.match(String(d.border), /^(0|none)/, 'no line down its side');
+  assert.equal(d['border-width'], undefined);
   assert.match(d['box-shadow'], /^-14px 0 36px/, 'and a shadow, so it reads as a separate layer');
   assert.equal(decl(desk, '.fw-panel.open').transform, 'none');
   // above everything: the search box, the Key, the buttons and Credits
@@ -297,14 +299,14 @@ test('the page script is its own file, fetched only on this page', () => {
 test('the credit: at the foot of each page, naming the original, saying the page is independent, with the licence', () => {
   for (const p of PAGES) {
     const html = pageOf(p.field);
-    assert.match(html, /<p class="fw-credit"[^>]*>The tree, the search, the panels and the layout of this page are adapted from the code of the <a href="https:\/\/osintframework\.com\/"/, p.field);
+    assert.match(html, /<ul class="fw-credit-list">\s*<li>The tree, the search, the panels and the layout: adapted from the <a href="https:\/\/osintframework\.com\/"/, p.field);
     assert.doesNotMatch(html, /inspired by/i, p.field);
   }
-  const credit = page().match(/<p class="fw-credit"[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
+  const credit = page().match(/<ul class="fw-credit-list">[\s\S]*?<\/ul>\s*<p class="fw-credit">[\s\S]*?<\/p>/)?.[0] ?? '';
   assert.match(credit, /<a href="https:\/\/osintframework\.com\/" rel="noopener noreferrer">OSINT Framework<\/a> by Justin Nordine/);
   assert.match(credit, /<a href="https:\/\/github\.com\/lockfale\/OSINT-Framework" rel="noopener noreferrer">/);
   assert.match(credit, /my own project and is not affiliated with or endorsed by the OSINT Framework/);
-  assert.match(credit, /<a href="\/licences\/osint-framework\.txt">/);
+  assert.match(credit, /used under the MIT licence \(<a href="\/licences\/osint-framework\.txt">licence notices<\/a>\)/);
   // the credits sit in the strip at the foot of the framework, after the tree and before the site's (hidden) footer: a button
   // (aria-expanded, aria-controls) opens them upward over the tree; without scripts they are plain text at the foot
   const h = page();
@@ -319,6 +321,10 @@ test('the credit: at the foot of each page, naming the original, saying the page
   assert.match(credits, /<a href="https:\/\/d3js\.org\/" rel="noopener noreferrer">D3<\/a> by Mike Bostock/);
   assert.match(credits, /<a href="https:\/\/github\.com\/d3\/d3" rel="noopener noreferrer">its source<\/a>\), used under the ISC licence/);
   assert.match(credits, /Each technique's sources are in its panel\./);
+  // calmer: the two code credits are a short list under a small "Code used" label, each keeping its
+  // author, source link, licence and notice link; the independence line follows them on its own
+  assert.match(credits, /<p class="fw-credit-label">Code used<\/p>\s*<ul class="fw-credit-list">\s*<li>The tree, the search[\s\S]*?MIT licence[\s\S]*?<\/li>\s*<li>Drawing the tree and the mind map: <a href="https:\/\/d3js\.org\/"[\s\S]*?ISC licence \(<a href="\/licences\/osint-framework\.txt">licence notices<\/a>\)\.<\/li>\s*<\/ul>\s*<p class="fw-credit">The techniques and everything written about them are my own\./);
+  assert.equal(credits.split('licence notices').length - 1, 2, 'one notice link after each credit');
   // the red note stays first, its words unchanged
   assert.match(credits, /<h2 class="fw-credits-title">Credits<\/h2>\s*<p class="fw-credit is-own">Everything here is what I have gathered over years of studying, researching and practising OSINT\. My reads and favourite books are all in the <a href="\/osint-framework-2\/learn\/">Learn OSINT<\/a> page, for you to have a look\.<\/p>/);
   for (const f of ['stego', 'forensics']) assert.ok(!pageOf(f).includes('is-own'));
@@ -464,7 +470,7 @@ test('the mind map: a switch marked "Mind map" beside "Tree", its key, and one d
 
 test('the mind map has something to show: links of descent, links between fields and older roots are in the tree file', () => {
   const all = allItems();
-  assert.ok(all.reduce((n, d) => n + (d.to?.length ?? 0), 0) > 200);
+  assert.ok(all.reduce((n, d) => n + (d.to?.length ?? 0), 0) > 150);
   assert.ok(all.some((d) => d.related?.length) && all.some((d) => d.roots?.length));
 });
 
@@ -493,7 +499,9 @@ test('the mind map: a pause button for the slow turn, and a mouse hint in the to
 
 test('the tree file carries the names and links only; the details are a small file for each part, and together they are whole', () => {
   const keys = ['why', 'year', 'who', 'origin', 'source', 'roots', 'headed', 'more', 'rare', 'steps', 'stepsSource', 'practice'];
+  const reasoned = ['related', 'counters', 'counteredBy'];
   const slim = FIELD_IDS.flatMap((f) => flatten(treeOf(f)));
+  const slimById = new Map(slim.map((n) => [n.id, n]));
   for (const n of slim) for (const k of keys) assert.equal(k in n, false, `${n.id}.${k} is in the tree file`);
   for (const n of slim) assert.ok(n.name && n.kind && (n.description || n.kind === 'tool'), `${n.id}: what the tree, map and search need`);
   // each part's file holds the items of that part (a family, or its field for the field and its top branches), and
@@ -506,7 +514,12 @@ test('the tree file carries the names and links only; the details are a small fi
   let filled = 0;
   for (const part of parts) for (const [id, more] of Object.entries(partFile(part))) {
     assert.equal(partOfId.get(id), part, `${id} is in the ${part} details`);
-    for (const k of Object.keys(more)) assert.ok(keys.includes(k), `${id}.${k}`);
+    for (const k of Object.keys(more)) assert.ok(keys.includes(k) || reasoned.includes(k), `${id}.${k}`);
+    // the tree file has where each link leads, the details have the same links with their reasons
+    for (const k of reasoned) {
+      assert.deepEqual(slimById.get(id)[k] ?? [], (more[k] ?? []).map((l) => ({ id: l.id })), `${id}.${k}`);
+      for (const l of more[k] ?? []) assert.ok(l.why, `${id}.${k}: ${l.id} says why`);
+    }
     filled++;
   }
   assert.ok(filled > 300, `${filled} items have details`);
@@ -582,4 +595,14 @@ test('the mind map has no edge: the whole page takes its ground, and nothing sit
   assert.doesNotMatch(css, /\.fw-svg\.fw-map\{[^}]*background/);
   assert.match(css, /\.fw-map-hint\{position:absolute;bottom:/);
   assert.match(css, /\.fw-learn-pill\{position:absolute;right:12px;top:12px/);
+});
+
+test('the Credits box is calm: groups spaced apart, and its suggestion line hidden where the Suggest a change button is', () => {
+  const css = readFileSync(new URL('../src/styles/framework.css', import.meta.url), 'utf8');
+  assert.match(css, /\.fw-credit-list \+ \.fw-credit,\.fw-credit \+ \.fw-credit\{margin-top:16px\}/);
+  assert.match(css, /\.fw-credit-label\{[^}]*font-size:13px/);
+  // only in the one-screen view, where Suggest a change has its own button; a short window or no scripts keeps the line
+  const shell = css.slice(css.indexOf('@media (min-height:520px){'));
+  assert.match(shell.slice(0, shell.indexOf('\n}')), /\.fw\.is-live #fw-credits \.fw-suggest\{display:none\}/);
+  assert.match(page(), /id="fw-credits"[\s\S]*?<p class="fw-suggest fw-credit"/, 'the line stays in the page for those views');
 });

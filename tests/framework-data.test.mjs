@@ -22,6 +22,13 @@ test('a record holds only the fields the page knows', () => {
   }
 });
 
+test('a link between two entries never leans on a source the reader cannot see', () => {
+  // the reason beside a link stands alone in the panel, with no source under it: "The course says" leaves the reader
+  // asking which course. The fact is given on its own, or whoever said it is named.
+  const unnamed = /\b(the|this|that) (?:[\w-]+ )?(course|book|authors?|guide|article|page|paper|post|video|talk|report|lesson|lecture|tutorial|manual|study|survey|blog|write-?up|handbook|readme|standard) (says?|said|lists?|listed|shows?|gives?|calls?|warns?|suggests?|advises?|recommends?|describes?|finds?|found|notes?|cites?|does)\b|\b(source|page) read\b|\b(this record|in a different family|in two (branches|families))\b/i;
+  for (const e of edges) assert.doesNotMatch(String(e.why ?? ''), unnamed, `${e.from} -> ${e.to}`);
+});
+
 test('no working remark reaches a reader', () => {
   const remark = /\b(Part [AB]|root node|family node|umbrella node|this node|domain root|openQuestions|from memory|search[- ]result snippet|not fetched|unsourced)\b|[—–]/i;
   for (const m of techniques) for (const k of ['title', 'summary', 'why', 'origin']) assert.doesNotMatch(String(m[k] ?? ''), remark, `${m.id}.${k}`);

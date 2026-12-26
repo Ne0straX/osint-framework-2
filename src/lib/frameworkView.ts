@@ -145,6 +145,23 @@ export const rootFits = (width: number, root: number, first: number): boolean =>
   return (width - 2 * padFor(width) - RADIUS) / need >= READS;
 };
 
+/** the size of the names, and the smallest the root's name is set in */
+export const NAME_SIZE = 13;
+export const ROOT_LEAST = 10;
+/** the curve of the lines where the root's name leaves little room */
+export const CURVE_TIGHT = 24;
+/**
+ * How the root's name is set on a phone `width` wide, and how wide the lines curve. Where it would push the first
+ * level under a readable size the lines curve shorter and the name is set smaller, down to ROOT_LEAST: the red mark
+ * always carries the framework's name.
+ */
+export function rootSet(width: number, root: number, first: number): { size: number; curve: number } {
+  if (rootFits(width, root, first)) return { size: NAME_SIZE, curve: curveFor(width) };
+  const room = (width - 2 * padFor(width) - RADIUS) / READS - NAME_GAP - 2 * ROOT_PAD - Math.max(LEVEL, RADIUS + CURVE_TIGHT + lineStop(first));
+  const size = Math.floor((NAME_SIZE * room / root) * 10) / 10;
+  return { size: Math.min(NAME_SIZE, Math.max(ROOT_LEAST, size)), curve: CURVE_TIGHT };
+}
+
 /** The shift that brings a node to the middle of what the reader can see, at the zoom already set (arf.js 283 to 291). */
 export function centreOn(d: Spot, k: number, seen: Seen): Shift {
   return { x: (seen.width - (seen.right ?? 0)) / 2 - d.y * k, y: (seen.height - (seen.bottom ?? 0)) / 2 - d.x * k, k };
@@ -161,6 +178,38 @@ export function intoView(at: { x: number; y: number }, seen: Seen, edge = EDGE):
   return { x: right < edge ? 0 : dx, y: bottom < edge ? 0 : dy };
 }
 
+/** How much of the drawing's height a phone's small sheet takes (the panel's max-height at 768px in framework.css). */
+export const SHORT_SHEET = 0.46;
+
+/**
+ * A phone's small sheet, in px: `cap` is its usual height, `head` what the entry's name takes of it, `entry` the whole text,
+ * `line` the line about suggestions, `least` the text that has to show. The line is there only when the text keeps that
+ * much. A long name on a small phone can fill the sheet: then it is made higher, and `height` says how high.
+ */
+export function smallSheet(cap: number, head: number, entry: number, line: number, least: number): { line: boolean; height: number | null } {
+  const enough = (room: number) => room >= Math.min(entry, least);
+  if (enough(cap - head - line)) return { line: true, height: null };
+  return { line: false, height: enough(cap - head) ? null : head + Math.min(entry, least) };
+}
+
+/** a control that floats over the drawing, in the drawing's own pixels */
+export interface Control { left: number; right: number; top: number; bottom: number }
+
+/**
+ * How far up or down a chosen name still has to move to be clear of the controls that float in the corners. `at` is
+ * where the name will be: its two ends and the middle of its row. Under a control in the upper half it goes below it, under
+ * one in the lower half above it. Nothing where the panel leaves no room for that.
+ */
+export function offControls(at: { left: number; right: number; y: number }, controls: readonly Control[], seen: Seen): number {
+  const foot = seen.height - (seen.bottom ?? 0), half = ROW / 2;
+  for (const c of controls) {
+    if (at.right < c.left || at.left > c.right || at.y + half < c.top || at.y - half > c.bottom) continue;
+    const y = (c.top + c.bottom) / 2 < foot / 2 ? c.bottom + half : c.top - half;
+    return y > half && y < foot - half ? y - at.y : 0;
+  }
+  return 0;
+}
+
 /**
  * How far, in window pixels, to move the drawing sideways when a branch has just opened: enough that what came out
  * of it (`far` to its right) is in sight and clear of a panel, but never so far that the branch's own name (`reach`
@@ -168,7 +217,8 @@ export function intoView(at: { x: number; y: number }, seen: Seen, edge = EDGE):
  */
 export function roomFor(atX: number, nudge: number, seen: Seen, far: number, reach: number, edge = EDGE): number {
   const room = seen.width - (seen.right ?? 0) - edge - RADIUS - far;
-  const least = Math.min(atX, edge + reach);
+  // (a name cut off at the left is brought in whole, as far as a panel leaves room for its circle)
+  const least = atX - reach < 0 ? Math.max(atX, Math.min(edge + reach, seen.width - (seen.right ?? 0) - edge)) : Math.min(atX, edge + reach);
   return Math.max(Math.min(atX + nudge, room), least) - atX;
 }
 

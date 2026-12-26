@@ -1,4 +1,8 @@
 {
+  "ad-libraries": [
+    "facebook-ad-library",
+    "snap-political-ads-library"
+  ],
   "address-clustering": [
     "wallet-explorer"
   ],
@@ -6,6 +10,9 @@
     "is-it-ai",
     "isgen-ai",
     "sightengine"
+  ],
+  "ai-photo-geolocation": [
+    "where-is-the-picture"
   ],
   "air-band-listening": [
     "liveatc-net"
@@ -103,6 +110,13 @@
   "breach-search-engines": [
     "dehashed"
   ],
+  "broadcast-press-archives": [
+    "american-archive-of-public-broadcasting",
+    "ap-newsroom",
+    "canadian-press-images",
+    "smugmug",
+    "tv-news-archive"
+  ],
   "builtwith-wappalyzer": [
     "builtwith",
     "genelify-technology-lookup",
@@ -170,6 +184,13 @@
     "ancestry",
     "national-records-of-scotland"
   ],
+  "chat-history-export": [
+    "discord-history-tracker",
+    "discordchatexporter",
+    "informer",
+    "save-telegram-chat-history",
+    "telegram-history-dump"
+  ],
   "cloud-storage-discovery": [
     "cloudscraper",
     "grayhat-warfare"
@@ -200,6 +221,10 @@
     "gps-visualizer",
     "grid-reference-finder",
     "what3words"
+  ],
+  "copied-text-search": [
+    "copyscape",
+    "scribbr-plagiarism-checker"
   ],
   "court-hearing-lists": [
     "case-tracker-justice-uk",
@@ -243,6 +268,12 @@
     "trustonline",
     "unicourt"
   ],
+  "crime-maps": [
+    "cityprotect",
+    "crimemapping-com",
+    "police-uk-crime-map",
+    "vision-zero-view"
+  ],
   "criminal-record-checks": [
     "ny-courts-records-search"
   ],
@@ -266,6 +297,14 @@
     "opencorporates",
     "opencorporates-cli"
   ],
+  "cross-platform-search": [
+    "reaper",
+    "ultimate-social-scrapers",
+    "uvrx-social-search"
+  ],
+  "crowd-size-estimation": [
+    "mapchecking"
+  ],
   "crowdsourced-street-imagery": [
     "hivemapper",
     "kartaview",
@@ -282,11 +321,18 @@
   "declassified-recon-imagery": [
     "corona-cast"
   ],
+  "defacement-archives": [
+    "defacer-id",
+    "zone-h-archive"
+  ],
   "deleted-content-tracking": [
     "4plebs",
     "altcensored",
     "reveddit",
     "twayback-machine"
+  ],
+  "device-identifiers": [
+    "imei-info"
   ],
   "dns-record-lookup": [
     "dnsutils-dig",
@@ -294,6 +340,14 @@
   ],
   "email-hash-avatar": [
     "gravatar"
+  ],
+  "email-header-analysis": [
+    "dnschecker-email-header-analyzer",
+    "gaijin-e-mail-header-analyzer",
+    "ip2location-email-tracer",
+    "iptrackeronline-email-header-analysis",
+    "mx-toolbox-email-headers",
+    "whatismyip-email-header-analyzer"
   ],
   "email-pivot": [
     "buster",
@@ -306,6 +360,25 @@
   "email-reputation": [
     "emailrep-io"
   ],
+  "email-verification": [
+    "byteplant-email-validator",
+    "checktls",
+    "clearout",
+    "email-checker",
+    "email-hippo",
+    "emailable",
+    "emaillistverify",
+    "infobyip-verify-email",
+    "mailboxvalidator",
+    "mailtester-com",
+    "millionverifier",
+    "myemailverifier",
+    "service-objects-quick-lookups",
+    "uhoh365",
+    "validate-email-address",
+    "verifalia",
+    "zerobounce"
+  ],
   "enforcement-misconduct-records": [
     "good-jobs-first-violation-tracker"
   ],
@@ -314,6 +387,9 @@
     "forensically",
     "fotoforensics",
     "sherloq"
+  ],
+  "evidence-preservation": [
+    "yt-dlp"
   ],
   "exif-metadata": [
     "exif-hound",
@@ -331,6 +407,7 @@
     "jpegsnoop",
     "metadata-extraction-tool",
     "metadata-extractor",
+    "photo-location",
     "photome",
     "photosint",
     "pic2map",
@@ -341,7 +418,15 @@
   "exploit-database-search": [
     "cxsecurity"
   ],
+  "extremism-datasets": [
+    "global-terrorism-database",
+    "mapping-militants-project",
+    "south-asia-terrorism-portal",
+    "splc-hate-map",
+    "tracking-terrorism"
+  ],
   "face-search": [
+    "deepface",
     "facecheck",
     "pimeyes",
     "social-finder",
@@ -349,17 +434,70 @@
     "wwww"
   ],
   "facebook-graph-search": [],
+  "facebook-research": [
+    "facebook-people-directory",
+    "le-tools",
+    "lookup-id"
+  ],
   "feed-monitoring": [
     "politepaul",
     "rss-app",
     "rss-bridge"
   ],
+  "file-search": [
+    "docjax",
+    "findpdfdoc",
+    "nzbindex",
+    "od-finder",
+    "odcrawler",
+    "open-directory-finder",
+    "open-directory-search",
+    "palined-search",
+    "search-shared",
+    "searchfiles-de",
+    "xdcc-eu"
+  ],
+  "flight-schedules": [
+    "airnav",
+    "airportia",
+    "aviation-edge",
+    "flightconnections",
+    "flightstats",
+    "flightwise"
+  ],
   "foia-requests": [
     "asktheeu-org"
+  ],
+  "forum-research": [
+    "4chan-search",
+    "blog-search",
+    "board-reader",
+    "google-groups",
+    "proboards-forum-directory"
+  ],
+  "gaming-accounts": [
+    "fortnite-tracker",
+    "psnprofiles",
+    "steamid",
+    "twitchtools",
+    "xbox-gamertag"
   ],
   "genealogy-record-databases": [
     "familysearch",
     "the-genealogist"
+  ],
+  "geocoding": [
+    "batch-geocoding",
+    "falling-rain-global-gazetteer",
+    "find-latitude-and-longitude",
+    "geonames",
+    "gps-coordinates",
+    "gps-koordinaten",
+    "itouchmap",
+    "latlong-net",
+    "mapit",
+    "maps-ie-gps-coordinates",
+    "mapseasy"
   ],
   "geotagged-social-search": [
     "flickr",
@@ -371,17 +509,32 @@
     "vk-geosearch",
     "youtube-geo-search-tool"
   ],
+  "gift-registries": [
+    "checkedtwice",
+    "ikea-gift-registry",
+    "macy-s-registry-search",
+    "myregistry",
+    "registry-finder",
+    "the-bump-registry-search",
+    "the-knot-registry-search",
+    "walmart-wedding-registry-search"
+  ],
+  "gis-spatial-analysis": [
+    "geoclustering"
+  ],
+  "google-account-research": [
+    "ghunt",
+    "xeuledoc"
+  ],
   "google-dorks": [
     "0xdork",
     "dorks-collections-list",
     "fast-google-dorks-scan",
+    "goofuzz",
     "pydork"
   ],
   "google-operators": [
     "google-advanced-search"
-  ],
-  "google-search-by-image": [
-    "google-images"
   ],
   "grey-literature": [
     "refworld"
@@ -395,6 +548,10 @@
     "historic-aerials",
     "planet-explorer",
     "world-imagery-wayback"
+  ],
+  "historical-maps": [
+    "old-maps-online",
+    "perry-casta-eda-library-map-collection"
   ],
   "humanitarian-situation-reports": [
     "reliefweb-maps"
@@ -417,6 +574,33 @@
   "infrastructure-hunting": [
     "mihari"
   ],
+  "infrastructure-maps": [
+    "intermodal-map",
+    "oilmap-xyz",
+    "open-infrastructure-map",
+    "openrailwaymap",
+    "submarine-cable-map-2019",
+    "world-association-of-nuclear-operators-wano-world-map"
+  ],
+  "instagram-research": [
+    "imginn",
+    "instagram-crawler",
+    "instagram-scraper-apify",
+    "instaloader",
+    "instaloctrack",
+    "noinstagram",
+    "osi-ig",
+    "snoopreport",
+    "soig",
+    "toutatis",
+    "webstagram"
+  ],
+  "instant-messaging": [
+    "discord-lookup",
+    "discordleaks",
+    "kikfriender",
+    "kikusernames-com"
+  ],
   "intellectual-property-registers": [
     "dpma-ip-search",
     "j-platpat",
@@ -437,6 +621,32 @@
     "osirt-browser",
     "singlefile",
     "webrecorder"
+  ],
+  "ip-geolocation": [
+    "db-ip",
+    "geo-ip-tool",
+    "geobytes",
+    "geolite2",
+    "infobyip-bulk-lookup",
+    "infosniper",
+    "ip-address-guide",
+    "ip-address-location",
+    "ip-address-org",
+    "ip-adress-com",
+    "ip2geolocation",
+    "ipalyzer",
+    "ipapi",
+    "ipbase",
+    "ipdata",
+    "ipip",
+    "iplocation",
+    "ipstack",
+    "ipv6-locator",
+    "maxmind",
+    "myip-ms",
+    "pygeoipmap",
+    "server-ip",
+    "utrace"
   ],
   "ip-reputation-lookup": [
     "abuseipdb",
@@ -473,12 +683,81 @@
     "lampyre",
     "maltego"
   ],
+  "linkedin-research": [
+    "crosslinked",
+    "inspy",
+    "linkedin",
+    "linkedin-profile-scraper",
+    "linkedin-search-tgc",
+    "lk-scraper",
+    "osint-spider",
+    "raven",
+    "recruitin",
+    "recruitment-geek-linkedin-x-ray-search",
+    "scrapedin"
+  ],
   "live-incident-maps": [
     "act-incident-map",
     "liveuamap"
   ],
+  "live-webcams": [
+    "airlive",
+    "airportwebcams-net",
+    "cams-collection",
+    "city-webcams",
+    "earthcam",
+    "explore-org-live-cams",
+    "holiday-live-cam",
+    "ip-live-cams",
+    "motorway-cameras",
+    "railcam",
+    "railwebcams-net",
+    "resort-cams",
+    "see-cam",
+    "snoweye",
+    "traffic-cameras-uk",
+    "uk-weather-cams",
+    "webcam-galore",
+    "webcam-network",
+    "webcamlocator",
+    "webcams-travel",
+    "webviewcams",
+    "what-s-up-cams",
+    "world-webcams",
+    "worldcam"
+  ],
+  "lookalike-domains": [
+    "dns-twister",
+    "dnstwist",
+    "hold-integrity-idn-checker",
+    "immuniweb-radar"
+  ],
   "malware-sample-search": [
     "team-cymru-malware-hash-registry"
+  ],
+  "marketplace-search": [
+    "automatedsearches-com",
+    "picclick",
+    "search-tempest",
+    "searchalljunk",
+    "searchdome"
+  ],
+  "media-download": [
+    "bulk-media-downloader",
+    "dezoomify",
+    "downthemall",
+    "extract-pics",
+    "gallery-dl",
+    "get-iplayer",
+    "ripme",
+    "slideshare-go",
+    "stream-detector",
+    "streamlink",
+    "syc-pro",
+    "vdownloader",
+    "video-downloadhelper",
+    "you-get",
+    "youtube-dlc"
   ],
   "media-monitoring": [
     "webz-io"
@@ -488,6 +767,26 @@
     "checkleaked-whatsapp",
     "whatsfoto"
   ],
+  "messaging-channel-search": [
+    "disboard",
+    "discord-center",
+    "discord-me",
+    "discordservers",
+    "efnet-channel-search",
+    "kiwiirc-search",
+    "lyzem",
+    "mibbit-irc-search",
+    "netsplit-irc-channels",
+    "telegram-channels",
+    "telegram-directory",
+    "telegram-group",
+    "telegram-im-tools",
+    "telegram-list",
+    "tgram-io",
+    "tgstat",
+    "tlgrm-telegram-channels",
+    "xtea"
+  ],
   "metagoofil": [
     "foca",
     "metadetective",
@@ -496,8 +795,37 @@
     "pymeta",
     "spiderpig"
   ],
+  "metasearch-engines": [
+    "bing-vs-google",
+    "dogpile",
+    "etools-ch",
+    "falla",
+    "info-com",
+    "metacrawler",
+    "metager",
+    "myallsearch",
+    "searxng",
+    "whoogle-search"
+  ],
+  "military-equipment": [
+    "cnas-drone-database",
+    "deagel",
+    "drone-wars-drone-crash-database",
+    "military-factory"
+  ],
   "military-service-records": [
     "fold3"
+  ],
+  "missing-people": [
+    "global-missing-kids",
+    "missing-people",
+    "namus",
+    "national-center-for-missing-exploited-children",
+    "national-missing-persons-australia",
+    "national-missing-persons-helpline",
+    "restoring-family-links",
+    "sacmec",
+    "the-doe-network"
   ],
   "multi-map-comparison": [
     "bbbike-map-compare",
@@ -526,9 +854,6 @@
     "newspapers-com",
     "old-fulton",
     "proquest"
-  ],
-  "non-western-platform-research": [
-    "lyzem"
   ],
   "nonprofit-filings": [
     "benefacts",
@@ -582,6 +907,25 @@
     "cloudfail",
     "fav-up"
   ],
+  "osint-resources": [
+    "apis-for-osint-repository",
+    "bellingcat-s-online-investigation-toolkit",
+    "deepdarkcti",
+    "distroforensics-repository",
+    "frenchpi-dating-apps-resource",
+    "official-usa",
+    "osintbrowser-com",
+    "ph055a-s-osint-collection",
+    "phonexicum-infosec-osint",
+    "public-apis-collection",
+    "public-records-online",
+    "reuser-osint-repertorium",
+    "search-engine-colossus",
+    "searchsystems-net",
+    "state-agency-links-brb",
+    "telefoongids",
+    "terrorism-radicalisation-research-dashboard"
+  ],
   "osm-overpass-queries": [
     "overpass-turbo"
   ],
@@ -593,10 +937,6 @@
     "realtime-trains",
     "spoorkaart",
     "track-trace-train-radar"
-  ],
-  "other-visual-search": [
-    "baidu-images",
-    "bing-images"
   ],
   "page-change-detection": [
     "browse-ai",
@@ -638,6 +978,13 @@
     "uspto-patent-search",
     "wipo-patentscope"
   ],
+  "pay-records": [
+    "afl-cio-executive-paywatch",
+    "federalpay",
+    "fedsdatacenter",
+    "open-payrolls",
+    "transparent-california"
+  ],
   "people-search-engines": [
     "beenverified",
     "idcrawl",
@@ -654,6 +1001,10 @@
     "ufind",
     "webmii",
     "yasni"
+  ],
+  "pgp-keys": [
+    "keybase",
+    "mit-pgp-key-server"
   ],
   "phishing-url-lookup": [
     "checkphish",
@@ -687,10 +1038,28 @@
   "platform-search-operators": [
     "hacker-news-search"
   ],
+  "podcast-search": [
+    "fyyd",
+    "podchaser"
+  ],
   "political-finance-filings": [
     "federal-election-commission-fec-disclosure-database",
     "followthemoney-org",
     "opensecrets"
+  ],
+  "property-listings": [
+    "domain-property-profile",
+    "funda",
+    "houseshop",
+    "land-net",
+    "loopnet",
+    "realtor-com",
+    "redfin",
+    "remax",
+    "rightmove",
+    "streeteasy",
+    "trulia",
+    "zoopla"
   ],
   "property-records": [
     "acris",
@@ -744,9 +1113,40 @@
     "spiderfoot",
     "theharvester"
   ],
+  "reddit-research": [
+    "bdfr-bulk-downloader-for-reddit",
+    "finddit",
+    "koalabear-reddit-search",
+    "reddit-comment-search",
+    "reddit-profile",
+    "reddit-search-cemulate",
+    "reddit-search-react-app",
+    "reddit-search-realsrikar",
+    "reddit-search-surge",
+    "reddit-stream",
+    "reddit-user-analyser",
+    "sayit",
+    "search-reddit",
+    "subreddits",
+    "universal-reddit-scraper",
+    "wisdom-of-reddit"
+  ],
   "regional-panorama-services": [
     "tencent-maps",
     "yandex-maps"
+  ],
+  "regional-search-engines": [
+    "2lingual",
+    "360-search",
+    "alleba",
+    "c-c-c-c",
+    "daum",
+    "i-search-from",
+    "naver",
+    "parseek",
+    "rediff-search",
+    "seznam-cz",
+    "sogou"
   ],
   "reverse-dns-ip": [
     "at-same-ip",
@@ -757,8 +1157,11 @@
     "viewdns-info"
   ],
   "reverse-image-search": [
+    "baidu-images",
     "berify",
+    "bing-images",
     "duplichecker-reverse-image-search",
+    "google-images",
     "image-search-options",
     "imgops",
     "iqdb",
@@ -798,6 +1201,10 @@
     "hybrid-analysis",
     "joe-sandbox"
   ],
+  "satellite-tracking": [
+    "gpredict",
+    "n2yo-com"
+  ],
   "save-page-now": [
     "archive-today",
     "perma-cc",
@@ -806,6 +1213,41 @@
   "scanner-frequency-directories": [
     "digital-frequency-search",
     "scanner-frequencies"
+  ],
+  "school-alumni-records": [
+    "alumni-net",
+    "classmates",
+    "old-friends-co",
+    "reunion"
+  ],
+  "screen-capture": [
+    "awesome-screenshot",
+    "bandicam",
+    "camstudio",
+    "capturewizpro",
+    "droplr",
+    "fireshot",
+    "fraps",
+    "greenshot",
+    "kazam",
+    "licecap",
+    "lightshot",
+    "monosnap",
+    "n-studio",
+    "nimbus-screenshot-screen-video-recorder",
+    "obs-studio",
+    "picpick",
+    "quicksnip",
+    "recordmydesktop",
+    "screenflow",
+    "screenhunter",
+    "screenpresso",
+    "screenrec",
+    "sharex",
+    "shutter",
+    "snagit",
+    "snipaste",
+    "srecorder"
   ],
   "scripted-chain-tracing": [
     "blockcypher",
@@ -849,6 +1291,28 @@
     "equasis",
     "maritime-database"
   ],
+  "shipment-tracking": [
+    "17track",
+    "aftership",
+    "bureau-international-des-containers",
+    "canada-post-tracking",
+    "container-tracking",
+    "packagetrackr",
+    "royal-mail-tracking",
+    "shipit-container-tracking",
+    "shipmentlink-cargo-tracking",
+    "track-trace",
+    "tracking-ex",
+    "utopiax-airwaybill-awb-search"
+  ],
+  "short-link-expansion": [
+    "expandurl",
+    "httpstatus-io",
+    "linkexpander",
+    "unfurl",
+    "unshorten-it",
+    "wheredoesthislinkgo"
+  ],
   "signal-identification": [
     "signal-identification-wiki"
   ],
@@ -865,10 +1329,28 @@
   "sourcegraph-code-search": [
     "sourcegraph"
   ],
+  "spotter-photos": [
+    "airliners-net",
+    "jetphotos",
+    "plane-logger",
+    "planespotters-net",
+    "shipspotting-com"
+  ],
   "state-county-court-search": [
     "ny-webcivil",
     "pennsylvania-unified-judicial-system-ujs-portal",
     "trellis"
+  ],
+  "stolen-property-registers": [
+    "art-loss-register",
+    "cpic-stolen-property-search",
+    "immobilise",
+    "nicb-vincheck",
+    "scrap-theft-alert",
+    "stolen-911",
+    "stolen-boats-uk",
+    "stolen-register",
+    "the-watch-register"
   ],
   "subdomain-enum": [
     "censys-subdomain-finder",
@@ -894,8 +1376,22 @@
   "takedown-notice-databases": [
     "lumen-database"
   ],
+  "tax-number-lookup": [
+    "cuit-online",
+    "ein-tax-id",
+    "vat-lookup",
+    "vat-search-eu"
+  ],
   "telegram-phone-number-checker": [
-    "telegram-osint-lib"
+    "telegram-osint-lib",
+    "telegram-phone-number-checker"
+  ],
+  "terrain-trail-maps": [
+    "footpathmap",
+    "opencyclemap",
+    "openseamap",
+    "topography-maps",
+    "topozone"
   ],
   "threat-feed-use": [
     "blacklistalert-org",
@@ -912,6 +1408,10 @@
   "threat-intel-sharing": [
     "levelblue-open-threat-exchange",
     "misp"
+  ],
+  "tiktok-research": [
+    "tiktok-api",
+    "tiktok-scraper"
   ],
   "tor-exit-node-list": [
     "dan-me-uk-tor-node-list",
@@ -939,6 +1439,45 @@
   "unfiltered-adsb": [
     "ads-b-exchange"
   ],
+  "us-people-search": [
+    "411-info",
+    "absolute-people-search",
+    "addresssearch-com",
+    "advanced-background-checks",
+    "allpeople",
+    "arivify",
+    "backgroundcheckers",
+    "checkpeople",
+    "checksecrets",
+    "cocofinder",
+    "cyber-background-checks",
+    "dobsearch",
+    "family-tree-now",
+    "fast-people-search",
+    "findpeoplefast",
+    "free-people-search-tool",
+    "infotracer",
+    "intelius",
+    "itools-people-search",
+    "mylife",
+    "nuwber",
+    "people-search-expert",
+    "people-search-now",
+    "people-search-org",
+    "peoplefinders",
+    "peoplesearch123",
+    "peoplesearcher",
+    "privateeye",
+    "privaterecords-net",
+    "publicrecords-com",
+    "publicrecordsnow",
+    "search-people-free",
+    "searchquarry",
+    "skipease",
+    "smartbackgroundchecks",
+    "snoop-station",
+    "zabasearch"
+  ],
   "username-enumeration-tools": [
     "blackbird",
     "checkuser-org",
@@ -955,6 +1494,16 @@
     "socialscan",
     "usersearch",
     "whatsmyname-app"
+  ],
+  "vehicle-plate-checks": [
+    "car-tax-check",
+    "carnet-ai",
+    "faxvin-license-plate-lookup",
+    "gov-uk-check-mot-history",
+    "gov-uk-vehicle-enquiry",
+    "how-many-left",
+    "how-s-my-driving-ny",
+    "nomerogram"
   ],
   "vessel-tracking": [
     "ais-tracker",
@@ -973,8 +1522,46 @@
     "vesselfinder",
     "vesseltracker-com"
   ],
+  "vetted-people-data": [
+    "batchdata-skip-tracing",
+    "irbsearch",
+    "lexisnexis-accurint",
+    "tracers"
+  ],
+  "video-search": [
+    "bing-videos",
+    "google-video-search",
+    "sciencehack",
+    "videosearch",
+    "yahoo-video-search",
+    "yandex-video"
+  ],
+  "vin-lookup": [
+    "autocheck",
+    "autodna",
+    "big-rig-vin",
+    "car-detective-vin-decoder",
+    "carsowners",
+    "cycle-vin",
+    "decodethis",
+    "nhtsa-vin-decoder",
+    "poctra",
+    "sgi-vin-search",
+    "vehiclehistory-gov",
+    "vin-decoderz",
+    "vin-info",
+    "vincheck-info",
+    "vinfreecheck"
+  ],
   "virtual-globes": [
     "google-earth"
+  ],
+  "voter-records": [
+    "florida-voter-information-lookup",
+    "ohio-statewide-voter-file",
+    "voter-records",
+    "voterref",
+    "washington-voter-database-extract"
   ],
   "vulnerability-intelligence": [
     "cve",
@@ -987,6 +1574,11 @@
     "vulnerability-lookup",
     "vulners"
   ],
+  "wanted-lists": [
+    "dea-fugitives",
+    "eu-most-wanted",
+    "fbi-most-wanted"
+  ],
   "wayback-machine": [
     "australian-web-archive",
     "common-crawl",
@@ -997,12 +1589,53 @@
     "wayback-machine"
   ],
   "wayback-url-mining": [
+    "python-wayback-machine-downloader",
     "wayback-machine-downloader",
     "waybackpack",
     "waybackpy"
   ],
   "web-archiving": [
     "archive-it"
+  ],
+  "web-page-dating": [
+    "carbon-dating-the-web",
+    "carbon14"
+  ],
+  "web-scraping": [
+    "80legs",
+    "agenty",
+    "anypicker",
+    "beautifulsoup",
+    "cola",
+    "crawly",
+    "dataminer",
+    "demiurge",
+    "diffbot",
+    "downloadstar",
+    "free-url-extractor",
+    "google2csv",
+    "helium-scraper",
+    "import-io",
+    "instant-data-scraper",
+    "lassie",
+    "link-gopher",
+    "listly",
+    "mechanicalsoup",
+    "mozenda",
+    "new-sloth",
+    "octoparse",
+    "parsehub",
+    "pattern",
+    "phantombuster",
+    "scrapestack",
+    "scrapestorm",
+    "scrapy",
+    "screen-scraper",
+    "selenium",
+    "serpapi",
+    "simplescraper",
+    "webharvy",
+    "webscraper-io"
   ],
   "web-sdr-receivers": [
     "globaltuners",
@@ -1014,8 +1647,57 @@
     "webcrawler",
     "yandex-search"
   ],
+  "website-copying": [
+    "a1-website-download",
+    "cyotek-webcopy",
+    "httrack",
+    "sitesucker",
+    "website-downloader",
+    "website-ripper-copier"
+  ],
+  "website-reputation": [
+    "bbb-scam-tracker",
+    "desenmascara-me",
+    "dracoeye",
+    "fortiguard-web-filter-lookup",
+    "norton-safe-web",
+    "palo-alto-url-filtering",
+    "quttera",
+    "scamadviser",
+    "scamdex",
+    "symantec-sitereview",
+    "trend-micro-site-safety-center",
+    "urlquery",
+    "urlvoid",
+    "web-inspector",
+    "web-of-trust-wot",
+    "zulu-url-risk-analyzer",
+    "zvelolive"
+  ],
+  "website-screenshots": [
+    "blink",
+    "lazyshot",
+    "page2images",
+    "pdfmyurl",
+    "save-as-pdf-browser-addon",
+    "screenshot-machine",
+    "screenshotlayer",
+    "url2png",
+    "urlbox",
+    "web2pdf",
+    "webscreenshot"
+  ],
   "website-source-evaluation": [
     "media-bias-fact-check"
+  ],
+  "website-statistics": [
+    "cutestat",
+    "statvoo",
+    "w3snoop",
+    "website-informer"
+  ],
+  "whisper-transcription": [
+    "whisper"
   ],
   "white-pages": [
     "anywho"
@@ -1046,6 +1728,62 @@
   ],
   "wikileaks": [
     "wikileaks"
+  ],
+  "work-email-finding": [
+    "aeroleads",
+    "anymail-finder",
+    "apollo-io",
+    "ceoemail",
+    "contactout",
+    "datanyze",
+    "email-format",
+    "email-guesser",
+    "email-permutator",
+    "emailharvester",
+    "findemails",
+    "findthatlead",
+    "getprospect",
+    "hunter-io",
+    "leadfuze",
+    "lusha",
+    "mailsumo-email-extractor",
+    "name2email",
+    "nymeria",
+    "people-data-labs",
+    "peoplesmart",
+    "rocketreach",
+    "signalhire",
+    "simplyemail",
+    "skymem",
+    "snov-io",
+    "swordfish-ai",
+    "tomba",
+    "voilanorbert"
+  ],
+  "x-research": [
+    "bot-sentinel",
+    "dmi-tcat",
+    "memory-lol",
+    "oldtweetdeck",
+    "threadreader",
+    "tweeterid",
+    "tweetgenie",
+    "tweets-analyzer",
+    "twitwork",
+    "x-advanced-search",
+    "x-cli",
+    "x-pro"
+  ],
+  "youtube-research": [
+    "hadzy",
+    "polsy-youtube-restriction-checker",
+    "unlisted-videos",
+    "watannetwork-blocked-video-checker",
+    "youtube",
+    "youtube-channel-crawler",
+    "youtube-comment-finder",
+    "youtube-thumbnail-grabber",
+    "youtube-tool"
   ],
   "zoomeye-fofa": [
     "censys",
